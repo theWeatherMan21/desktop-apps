@@ -1,6 +1,6 @@
 /* Bundle name */
-"CFBundleName" = "صرف آفس";
+"CFBundleName" = "McAllister Doc Center";
 
 /* Copyright (human-readable) */
-"NSHumanReadableCopyright" = "کاپی رائٹ © 2026 Ascensio System SIA۔ جملہ حقوق محفوظ ہیں۔";
-
+"NSHumanReadableCopyright" = "Copyright © 2026 McAllister. Based on ONLYOFFICE Desktop Editors (AGPL-3.0).";
+"CFBundleDisplayName" = "McAllister Doc Center";

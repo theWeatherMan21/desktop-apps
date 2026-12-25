@@ -42,6 +42,7 @@
 //
 
 #import "ASCThemesController.h"
+#import "ASCHelper.h"
 #import "ASCConstants.h"
 #import "ASCSharedSettings.h"
 #import "NSColor+Extensions.h"
@@ -387,9 +388,7 @@ static NSString* jsonKeysForColorName(NSString *name) {
 }
 
 + (NSString*)userThemesPath {
-    NSString *appSupport = NSSearchPathForDirectoriesInDomains(
-        NSApplicationSupportDirectory, NSUserDomainMask, YES).firstObject;
-    return [appSupport stringByAppendingPathComponent:@"ONLYOFFICE/uithemes"];
+    return [[ASCHelper applicationDataPath] stringByAppendingPathComponent:@"uithemes"];
 }
 
 + (BOOL)validateTheme:(NSDictionary*)jsonObj {

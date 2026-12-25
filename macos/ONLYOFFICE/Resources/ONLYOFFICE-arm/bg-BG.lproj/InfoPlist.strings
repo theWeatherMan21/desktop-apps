@@ -1,6 +1,6 @@
 /* Bundle name */
-"CFBundleName" = "ONLYOFFICE";
+"CFBundleName" = "McAllister Doc Center";
 
 /* Copyright (human-readable) */
-"NSHumanReadableCopyright" = "Авторски права © 2026 Ascensio System SIA. Всички права запазени.";
-
+"NSHumanReadableCopyright" = "Copyright © 2026 McAllister. Based on ONLYOFFICE Desktop Editors (AGPL-3.0).";
+"CFBundleDisplayName" = "McAllister Doc Center";

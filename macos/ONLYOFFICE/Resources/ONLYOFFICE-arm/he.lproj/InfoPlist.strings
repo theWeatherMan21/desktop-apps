@@ -1,6 +1,6 @@
 /* Bundle name */
-"CFBundleName" = "ONLYOFFICE";
+"CFBundleName" = "McAllister Doc Center";
 
 /* Copyright (human-readable) */
 "NSHumanReadableCopyright" = "זכויות יוצרים © 2026 Ascensio מערכת SIA. כל הזכויות שמורות.";
-
+"CFBundleDisplayName" = "McAllister Doc Center";

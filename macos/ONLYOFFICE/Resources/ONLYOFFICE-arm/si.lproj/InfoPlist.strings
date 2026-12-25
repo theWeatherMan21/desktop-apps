@@ -1,6 +1,6 @@
 /* Bundle name */
-"CFBundleName" = "ඔන්ලිඔෆිස්";
+"CFBundleName" = "McAllister Doc Center";
 
 /* Copyright (human-readable) */
-"NSHumanReadableCopyright" = "ප්‍රකාශන අයිතිය © 2026 Ascensio System SIA. සියළුම හිමිකම් ඇවිරිණි.";
-
+"NSHumanReadableCopyright" = "Copyright © 2026 McAllister. Based on ONLYOFFICE Desktop Editors (AGPL-3.0).";
+"CFBundleDisplayName" = "McAllister Doc Center";

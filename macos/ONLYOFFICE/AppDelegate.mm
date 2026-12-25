@@ -151,7 +151,9 @@
     [self updateAppAppearance];
     
 #ifndef _MAS
-    PFMoveToApplicationsFolderIfNecessary();
+    if (!getenv("DOC_CENTER_SKIP_MOVE")) {
+        PFMoveToApplicationsFolderIfNecessary();
+    }
 #endif
     
     // Remove 'Start Dictation' and 'Special Characters' from menu
