@@ -42,6 +42,7 @@
 //
 
 #import "ASCSavePanelWithFormatController.h"
+#import "ASCSharedSettings.h"
 
 @interface ASCSavePanelWithFormatController()
 @property (nonatomic) NSPopUpButton * popupFormats;
@@ -53,6 +54,13 @@
     if (nil == _savePanel) {
         _savePanel = [NSSavePanel savePanel];
         [self initAccessoryView];
+    }
+    NSString * defaultDir = [[NSUserDefaults standardUserDefaults] stringForKey:kSettingsDefaultSaveDir];
+    if (defaultDir.length > 0) {
+        BOOL isDir = NO;
+        if ([[NSFileManager defaultManager] fileExistsAtPath:defaultDir isDirectory:&isDir] && isDir) {
+            [_savePanel setDirectoryURL:[NSURL fileURLWithPath:defaultDir isDirectory:YES]];
+        }
     }
     
     return _savePanel;

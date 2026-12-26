@@ -98,6 +98,11 @@ const routes = [
     component: lazy(() => import("./routes/settings/layout.jsx")),
     children: [
       { path: "/general", component: lazy(() => import("./routes/settings/general/index.jsx")) },
+      { path: "/appearance", component: lazy(() => import("./routes/settings/appearance/index.jsx")) },
+      { path: "/editing", component: lazy(() => import("./routes/settings/editing/index.jsx")) },
+      { path: "/saving", component: lazy(() => import("./routes/settings/saving/index.jsx")) },
+      { path: "/proofing", component: lazy(() => import("./routes/settings/proofing/index.jsx")) },
+      { path: "/plugins", component: lazy(() => import("./routes/settings/plugins/index.jsx")) },
       { path: "/plugin/:pluginId/:section", component: lazy(() => import("./routes/settings/plugin/index.jsx")) },
     ],
   },

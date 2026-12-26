@@ -1109,6 +1109,9 @@
     [json_langs setValue:detectkeyboard?@"auto":@"off" forKey:@"spellcheckdetect"];
     [json_langs setValue:@(editorinwindow) forKey:@"editorwindowmode"];
 
+    NSDictionary * dcPrefs = [[NSUserDefaults standardUserDefaults] dictionaryForKey:kSettingsDocCenterPrefs];
+    [json_langs setValue:(dcPrefs ?: @{}) forKey:@"docCenterPrefs"];
+
     NSEditorApi::CAscExecCommandJS * pCommand = new NSEditorApi::CAscExecCommandJS;
     pCommand->put_Command(L"settings:init");
     pCommand->put_Param([[json_langs jsonString] stdwstring]);

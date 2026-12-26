@@ -48,6 +48,8 @@ static NSString * const kSettingsLastOpenDirectory  = @"asc.onlyoffice.lastOpenD
 static NSString * const kSettingsHasExtraFeatures   = @"asc.onlyoffice.hasExtraFeatures";
 static NSString * const kSettingsOpenAppLinks       = @"asc.onlyoffice.openAppLinks";
 static NSString * const kSettingsColorScheme        = @"asc.onlyoffice.colorScheme";
+static NSString * const kSettingsDocCenterPrefs     = @"com.mcallister.doccenter.prefs";
+static NSString * const kSettingsDefaultSaveDir     = @"com.mcallister.doccenter.defaultSaveDir";
 
 @interface ASCSharedSettings : NSObject
 + (instancetype)sharedInstance;

@@ -1,5 +1,12 @@
 import { createEffect, createMemo, createSignal, onCleanup, batch } from "solid-js";
-import { settings, setSettings, themesMap, defs as settDefs } from "@/stores/settings";
+import {
+  settings,
+  setSettings,
+  themesMap,
+  defs as settDefs,
+  defaultDocCenterPrefs,
+  DOC_CENTER_PREF_KEYS,
+} from "@/stores/settings";
 import { getPluginSettings } from "@/stores/plugin-settings";
 import { onNativeMessage } from "@/sdk/events";
 import { applyLocale, getTranslationFor, isRTL } from "@/services/l10n";
@@ -10,7 +17,6 @@ import { aichat, closeSidePanel } from "@/stores/aichat";
 import { sendTemplatesCountry, sendTemplatesTheme } from "@/routes/templates";
 import { TemplatesCountrySet } from "@/data/countries";
 import { setAddonNeedRestart } from "./about";
-
 
 function injectCustomThemeCss(id, colors) {
   if (!id || !colors) return;
@@ -23,92 +29,72 @@ function injectCustomThemeCss(id, colors) {
   document.head.appendChild(el);
 }
 
-    const get_default_theme_for_type = type => type == settDefs.THEME_TYPE_DARK ? settDefs.THEME_ID_DEFAULT_DARK : settDefs.THEME_ID_DEFAULT_LIGHT;
+const get_default_theme_for_type = (type) =>
+  type == settDefs.THEME_TYPE_DARK ? settDefs.THEME_ID_DEFAULT_DARK : settDefs.THEME_ID_DEFAULT_LIGHT;
 
-    const get_system_theme_type = () => {
-        const nativevars = window.RendererProcessVariable;
-        if ( nativevars.theme && !!nativevars.theme.system ) {
-            return nativevars.theme.system !== 'disabled' ? nativevars.theme.system : settDefs.THEME_TYPE_LIGHT;
-        } else {
-            return window.matchMedia('(prefers-color-scheme: dark)').matches ? settDefs.THEME_TYPE_DARK : settDefs.THEME_TYPE_LIGHT;
-        }
-    }
+const get_system_theme_type = () => {
+  const nativevars = window.RendererProcessVariable;
+  if (nativevars?.theme && !!nativevars.theme.system) {
+    return nativevars.theme.system !== "disabled" ? nativevars.theme.system : settDefs.THEME_TYPE_LIGHT;
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? settDefs.THEME_TYPE_DARK
+    : settDefs.THEME_TYPE_LIGHT;
+};
 
-    const is_system_theme_dark = function () {
-        return get_system_theme_type() == 'dark';
-    }
+const is_system_theme_dark = () => get_system_theme_type() == "dark";
+const is_theme_system = (id) => id == "theme-system";
 
-    const is_theme_system = function (id) {
-        return id == 'theme-system'
-    }
-
-    const relevant_theme_id = function (id) {
-        if ( is_theme_system(id) )
-            return get_default_theme_for_type(is_system_theme_dark() ? settDefs.THEME_TYPE_DARK : settDefs.THEME_TYPE_LIGHT);
-        return id;
-    }
+const relevant_theme_id = (id) => {
+  if (is_theme_system(id)) {
+    return get_default_theme_for_type(
+      is_system_theme_dark() ? settDefs.THEME_TYPE_DARK : settDefs.THEME_TYPE_LIGHT,
+    );
+  }
+  return id;
+};
 
 function applyThemeToDom(id) {
   if (id) {
     const theme_id = relevant_theme_id(id);
-
     const el = document.body;
     el.className = el.className.replace(/theme-[\w-]+/gi, "").trim();
-    el.classList.add(theme_id, `theme-type-${!!themesMap[theme_id]?themesMap[theme_id].type:'light'}`);
+    el.classList.add(theme_id, `theme-type-${themesMap[theme_id] ? themesMap[theme_id].type : "light"}`);
   }
 }
 
-// function applyScaling(scaling) {
-  // const html = document.body;
-  // html.className = html.className.replace(/\bscale-\d+\b/g, "").trim();
-
-  // if (scaling === "auto") {
-  //   document.body.style.zoom = "";
-  //   return;
-  // }
-
-  // const value = parseInt(scaling, 10);
-  // if (isNaN(value)) return;
-
-  // if (value !== 100) html.classList.add(`scale-${value}`);
-  // document.body.style.zoom = value / 100;
-// }
-
 function checkScaling() {
-    const matches = {
-        'pixel-ratio__1': `screen (-webkit-max-device-pixel-ratio: 1.24)`,
-        'pixel-ratio__1_25': `screen and (-webkit-min-device-pixel-ratio: 1.25) and (-webkit-max-device-pixel-ratio: 1.49),
-                                screen and (min-resolution: 1.25dppx) and (max-resolution: 1.49dppx)`,
-        'pixel-ratio__1_5': `screen and (-webkit-min-device-pixel-ratio: 1.5) and (-webkit-max-device-pixel-ratio: 1.74),
-                                screen and (min-resolution: 1.5dppx) and (max-resolution: 1.74dppx)`,
-        'pixel-ratio__1_75': `screen and (-webkit-min-device-pixel-ratio: 1.75) and (-webkit-max-device-pixel-ratio: 1.99),
-                                screen and (min-resolution: 1.75dppx) and (max-resolution: 1.99dppx)`,
-        'pixel-ratio__2': `screen and (-webkit-min-device-pixel-ratio: 2) and (-webkit-max-device-pixel-ratio: 2.24),
-                                screen and (min-resolution: 2dppx) and (max-resolution: 2.24dppx),
-                                screen and (min-resolution: 192dpi) and (max-resolution: 215dpi)`,
-        'pixel-ratio__2_5': `screen and (-webkit-min-device-pixel-ratio: 2.25), screen and (min-resolution: 2.25dppx),
-                                screen and (min-resolution: 216dpi)`,
-    };
+  const matches = {
+    "pixel-ratio__1": `screen (-webkit-max-device-pixel-ratio: 1.24)`,
+    "pixel-ratio__1_25": `screen and (-webkit-min-device-pixel-ratio: 1.25) and (-webkit-max-device-pixel-ratio: 1.49),
+                          screen and (min-resolution: 1.25dppx) and (max-resolution: 1.49dppx)`,
+    "pixel-ratio__1_5": `screen and (-webkit-min-device-pixel-ratio: 1.5) and (-webkit-max-device-pixel-ratio: 1.74),
+                         screen and (min-resolution: 1.5dppx) and (max-resolution: 1.74dppx)`,
+    "pixel-ratio__1_75": `screen and (-webkit-min-device-pixel-ratio: 1.75) and (-webkit-max-device-pixel-ratio: 1.99),
+                          screen and (min-resolution: 1.75dppx) and (max-resolution: 1.99dppx)`,
+    "pixel-ratio__2": `screen and (-webkit-min-device-pixel-ratio: 2) and (-webkit-max-device-pixel-ratio: 2.24),
+                       screen and (min-resolution: 2dppx) and (max-resolution: 2.24dppx),
+                       screen and (min-resolution: 192dpi) and (max-resolution: 215dpi)`,
+    "pixel-ratio__2_5": `screen and (-webkit-min-device-pixel-ratio: 2.25), screen and (min-resolution: 2.25dppx),
+                         screen and (min-resolution: 216dpi)`,
+  };
 
-    for (var c in matches) {
-        const media_query_list = window.matchMedia(matches[c]);
-        media_query_list.addEventListener('change', function(cls, e) {
-            if ( e.matches ) {
-                document.body.className = document.body.className.replace(/pixel-ratio__[\d_]+/gi, '').trim();
-                document.body.classList.add(cls);
-            }
-        }.bind(this, c));
-
-        if ( media_query_list.matches ) {
-            document.body.classList.add(c);
-            // break;
-        }
+  for (const c in matches) {
+    const media_query_list = window.matchMedia(matches[c]);
+    media_query_list.addEventListener("change", (e) => {
+      if (e.matches) {
+        document.body.className = document.body.className.replace(/pixel-ratio__[\d_]+/gi, "").trim();
+        document.body.classList.add(c);
+      }
+    });
+    if (media_query_list.matches) {
+      document.body.classList.add(c);
     }
+  }
 }
 
 function nativeScalingToStore(raw) {
   if (raw == null) return "auto";
-
   const value = String(raw).trim();
   return value === "" || value === "0" ? "auto" : value;
 }
@@ -121,7 +107,19 @@ const [isOptsChanged, setIsOptsChanged] = createSignal(false);
 const [pendingApplyText, setPendingApplyText] = createSignal(null);
 const [userNameError, setUserNameError] = createSignal(false);
 const [appliedUseAi, setAppliedUseAi] = createSignal(settings.useai);
-export { availableLangs, langRestartPending, customThemes, systemThemeEnabled, isOptsChanged, setIsOptsChanged, pendingApplyText, userNameError, setUserNameError, appliedUseAi };
+
+export {
+  availableLangs,
+  langRestartPending,
+  customThemes,
+  systemThemeEnabled,
+  isOptsChanged,
+  setIsOptsChanged,
+  pendingApplyText,
+  userNameError,
+  setUserNameError,
+  appliedUseAi,
+};
 
 let _applySettings = () => {};
 let _removeAddon = () => {};
@@ -130,6 +128,28 @@ let _textDirectionChanged = () => {};
 export const applySettings = () => _applySettings();
 export const uninstallAddon = () => _removeAddon();
 export const textDirectionChanged = () => _textDirectionChanged();
+
+export function resetDocCenterDefaults() {
+  batch(() => {
+    for (const [key, value] of Object.entries(defaultDocCenterPrefs)) {
+      setSettings(key, value);
+    }
+    setSettings("theme", settDefs.THEME_ID_DEFAULT_LIGHT);
+    setSettings("launchMode", settDefs.EDITOR_MODE_TAB);
+    setSettings("spellCheck", "auto");
+    setSettings("gpuMode", true);
+  });
+  applyThemeToDom(settDefs.THEME_ID_DEFAULT_LIGHT);
+  setIsOptsChanged(true);
+}
+
+function buildDocCenterPrefsPayload() {
+  const payload = { _updatedAt: Date.now() };
+  for (const key of DOC_CENTER_PREF_KEYS) {
+    payload[key] = settings[key];
+  }
+  return payload;
+}
 
 export function initSettingsSync() {
   const [nativeSnapshot, setNativeSnapshot] = createSignal(null);
@@ -157,46 +177,43 @@ export function initSettingsSync() {
   }
   applyThemeToDom(settings.theme);
 
-  const nativeCountry = !!nativevars?.country ? nativevars.country.slice(0,2) : 'en';
+  const nativeCountry = nativevars?.country ? nativevars.country.slice(0, 2) : "en";
   setSettings("country", TemplatesCountrySet.has(nativeCountry) ? nativeCountry : "en");
 
   _textDirectionChanged = createMemo(() => {
     const snap = nativeSnapshot();
     if (!snap) return false;
-
     return isRTL(settings.lang) !== isRTL(snap.locale?.current ?? settings.lang);
-  })
-
+  });
 
   _removeAddon = () => {
     command("addon:action", "uninstall");
   };
 
-  createEffect(() => setPendingApplyText(getTranslationFor(settings.lang, 'setBtnApply')));
-  // createEffect(() => applyScaling(settings.scaling));
+  createEffect(() => setPendingApplyText(getTranslationFor(settings.lang, "setBtnApply")));
 
   createEffect(() => {
-    settings.lang; settings.scaling; settings.theme;
-    settings.checkUpdates; settings.launchMode; settings.spellCheck;
-    settings.gpuMode; settings.userName; settings.useai;
+    settings.lang;
+    settings.scaling;
+    settings.theme;
+    settings.launchMode;
+    settings.spellCheck;
+    settings.gpuMode;
+    settings.userName;
+    settings.useai;
     settings.country;
+    for (const key of DOC_CENTER_PREF_KEYS) {
+      settings[key];
+    }
     if (!initialized) return;
     setIsOptsChanged(true);
   });
 
-  const _validate_user_name = name => {
-    if (!name || !name.length)
-      return false;
-
-      // return /^[\p{L}\p{M}\p{N}'"\.\- ]+$/u.test(name);
-
-      /*  @winxpsupport
-       *  we use chrome ver 49 on win xp,
-       *  that version has no support for unicode in regexp
-       */
-      if (/*window.utils.inParams.osver == 'winxp' ||*/ /windows nt 5/i.test(navigator.appVersion)) return true;
-      else return (new RegExp('^[\\p{L}\\p{M}\\p{N}\'"«»()_+=&^%$#@!~*\\/.\\- ]+$', 'iu')).test(name)
-    };
+  const _validate_user_name = (name) => {
+    if (!name || !name.length) return false;
+    if (/windows nt 5/i.test(navigator.appVersion)) return true;
+    return new RegExp('^[\\p{L}\\p{M}\\p{N}\'"«»()_+=&^%$#@!~*\\/.\\- ]+$', "iu").test(name);
+  };
 
   _applySettings = () => {
     if (!_validate_user_name(settings.userName)) {
@@ -208,27 +225,28 @@ export function initSettingsSync() {
     const snap = nativeSnapshot();
     const lang = settings.lang;
     const scaling = settings.scaling;
-    const updates = settings.checkUpdates;
     const launch = settings.launchMode;
     const spell = settings.spellCheck;
-    const country= settings.country;
+    const country = settings.country;
 
     let restart = false;
     if (snap !== null) {
-      restart = (aichat.available && settings.useai !== !!snap.useai) ||
-                  (!!scaling && scaling !== nativeScalingToStore(snap.uiscaling)) ||
-                  settings.gpuMode !== !!snap.usegpu ||
-                  textDirectionChanged() || (langRestartPending() && snap.locale.current != lang);
+      restart =
+        (aichat.available && settings.useai !== !!snap.useai) ||
+        (!!scaling && scaling !== nativeScalingToStore(snap.uiscaling)) ||
+        settings.gpuMode !== !!snap.usegpu ||
+        textDirectionChanged() ||
+        (langRestartPending() && snap.locale?.current != lang);
 
-      if (snap.useai != settings.useai){
+      if (snap.useai != settings.useai) {
         setAddonNeedRestart(true);
       }
+      snap.useai = settings.useai;
+      snap.usegpu = settings.gpuMode;
     }
 
-    snap.useai = settings.useai;
-    snap.usegpu = settings.gpuMode;
-
     !langRestartPending() && !_textDirectionChanged() && applyLocale(lang);
+    applyThemeToDom(settings.theme);
 
     const new_settings = {
       username: settings.userName,
@@ -240,23 +258,20 @@ export function initSettingsSync() {
       useai: settings.useai,
       restart: restart,
       country: country,
+      docCenterPrefs: buildDocCenterPrefsPayload(),
     };
-    if (!!scaling)
+    if (scaling) {
       new_settings.uiscaling = scaling === "auto" ? "0" : scaling;
-    if (!!updates)
-      new_settings.autoupdatemode = updates;
+    }
     command("settings:apply", JSON.stringify(new_settings));
 
-    // localStorage.setItem("sett-country", settings.country);
     sendTemplatesCountry(settings.country);
 
     const _plugin_opts = getPluginSettings();
-    if (!!_plugin_opts) {
-      console.log("plugin settings", _plugin_opts);
+    if (_plugin_opts) {
       sendPluginSettings(_plugin_opts);
     }
-    if (!settings.useai)
-      closeSidePanel();
+    if (!settings.useai) closeSidePanel();
 
     setAppliedUseAi(settings.useai);
     setIsOptsChanged(false);
@@ -279,14 +294,18 @@ export function initSettingsSync() {
         }));
         if (langs.length > 0) setAvailableLangs(langs);
 
-        if ( payload.locale?.current ) {
+        if (payload.locale?.current) {
           if (!payload.locale.langs[payload.locale.current]) {
-            let l = Object.keys(payload.locale.langs).find(code => code.startsWith(payload.locale.current) || payload.locale.current.startsWith(code));
-            if (!!l) payload.locale.current = l;
+            let l = Object.keys(payload.locale.langs).find(
+              (code) => code.startsWith(payload.locale.current) || payload.locale.current.startsWith(code),
+            );
+            if (l) payload.locale.current = l;
             else {
-              const def_lang = 'en-US';
-              l = Object.keys(payload.locale.langs).find(code => code.startsWith(def_lang) || def_lang.startsWith(code));
-              if (!!l) payload.locale.current = l;
+              const def_lang = "en-US";
+              l = Object.keys(payload.locale.langs).find(
+                (code) => code.startsWith(def_lang) || def_lang.startsWith(code),
+              );
+              if (l) payload.locale.current = l;
             }
           }
         }
@@ -294,19 +313,28 @@ export function initSettingsSync() {
 
       batch(() => {
         setSettings("scaling", "uiscaling" in payload ? nativeScalingToStore(payload.uiscaling) : undefined);
-        setSettings("checkUpdates", !!payload.updates?.mode ? payload.updates.mode : undefined);
         if (payload.uitheme) {
           setSettings("theme", payload.uitheme);
           applyThemeToDom(payload.uitheme);
         }
-        if (payload.editorwindowmode != null) setSettings("launchMode", payload.editorwindowmode ? settDefs.EDITOR_MODE_WINDOW : settDefs.EDITOR_MODE_TAB);
+        if (payload.editorwindowmode != null) {
+          setSettings("launchMode", payload.editorwindowmode ? settDefs.EDITOR_MODE_WINDOW : settDefs.EDITOR_MODE_TAB);
+        }
         if (payload.spellcheckdetect) setSettings("spellCheck", payload.spellcheckdetect);
         if (payload.usegpu != null) setSettings("gpuMode", !!payload.usegpu);
         if (payload.useai != null) {
           setSettings("useai", !!payload.useai);
           setAppliedUseAi(!!payload.useai);
         }
+        if (payload.docCenterPrefs && typeof payload.docCenterPrefs === "object") {
+          for (const key of DOC_CENTER_PREF_KEYS) {
+            if (payload.docCenterPrefs[key] !== undefined && payload.docCenterPrefs[key] !== null) {
+              setSettings(key, payload.docCenterPrefs[key]);
+            }
+          }
+        }
       });
+
       if (payload.rtl === true) {
         document.body.setAttribute("dir", "rtl");
         document.body.classList.add("rtl");
@@ -327,15 +355,18 @@ export function initSettingsSync() {
         setSettings("userName", param);
         setUserNameError(false);
       }
+    } else if (msgCmd === "settings:folderpicked") {
+      const picked = String(param ?? "").trim();
+      if (picked.length > 0) {
+        setSettings("defaultSaveDir", picked);
+      }
     } else if (msgCmd === "settings:lang") {
       if (param.startsWith("restart:")) setLangRestartPending(param === "restart:true");
     } else if (msgCmd === "addon:action") {
       if (param == "disable") {
         const state = isOptsChanged();
-
         setSettings("useai", false);
         setAppliedUseAi(false);
-
         !state && setIsOptsChanged(false);
       }
     } else if (msgCmd === "uitheme:added") {
@@ -369,14 +400,12 @@ export function initSettingsSync() {
       }
       if (opts?.theme?.system) {
         window.RendererProcessVariable.theme.system = opts.theme.system;
-        if (is_theme_system(settings.theme))
-          applyThemeToDom(settings.theme);
+        if (is_theme_system(settings.theme)) applyThemeToDom(settings.theme);
       }
     } else if (msgCmd === "uitheme:changed") {
       setSettings("theme", param);
       applyThemeToDom(settings.theme);
-
-      const themeType = themesMap[settings.theme]?.type ?? 'light';
+      const themeType = themesMap[settings.theme]?.type ?? "light";
       sendTemplatesTheme(themeType);
     }
   });

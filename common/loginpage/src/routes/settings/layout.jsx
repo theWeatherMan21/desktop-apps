@@ -3,20 +3,37 @@ import styles from "./layout.module.css";
 import { t } from "@/services/l10n.js";
 import { A, useLocation } from "@solidjs/router";
 import { Button } from "@/components";
-import { isOptsChanged, applySettings, pendingApplyText } from "@/services/settings-sync";
+import {
+  isOptsChanged,
+  applySettings,
+  pendingApplyText,
+  resetDocCenterDefaults,
+} from "@/services/settings-sync";
 import { pluginConfigs } from "@/stores/plugin-settings";
+
+const SETTINGS_NAV = [
+  { path: "/settings/general", slug: "general", labelKey: "settingsGeneral", fallback: "General" },
+  { path: "/settings/appearance", slug: "appearance", labelKey: "settingsAppearance", fallback: "Appearance & View" },
+  { path: "/settings/editing", slug: "editing", labelKey: "settingsEditing", fallback: "Editing & Sheets" },
+  { path: "/settings/saving", slug: "saving", labelKey: "settingsSaving", fallback: "Saving & Recovery" },
+  { path: "/settings/proofing", slug: "proofing", labelKey: "settingsProofing", fallback: "Proofing & Language" },
+  { path: "/settings/plugins", slug: "plugins", labelKey: "settingsPluginsAdvanced", fallback: "Plugins & Advanced" },
+];
 
 export default function SettingsLayout(props) {
   const location = useLocation();
 
   const headerTitle = () => {
     const parts = location.pathname.split("/");
-    if (parts[2] !== "plugin") return t("settingsGeneral");
-    const pluginId = decodeURIComponent(parts[3] ?? "");
-    const sectionId = decodeURIComponent(parts[4] ?? "");
-    const plugin = pluginConfigs().find((p) => p.id === pluginId);
-    const section = plugin?.sections.find((s) => s.id === sectionId);
-    return section?.text ?? t("settingsGeneral");
+    if (parts[2] === "plugin") {
+      const pluginId = decodeURIComponent(parts[3] ?? "");
+      const sectionId = decodeURIComponent(parts[4] ?? "");
+      const plugin = pluginConfigs().find((p) => p.id === pluginId);
+      const section = plugin?.sections.find((s) => s.id === sectionId);
+      return section?.text ?? t("settingsGeneral", "General");
+    }
+    const nav = SETTINGS_NAV.find((item) => item.slug === parts[2]);
+    return nav ? t(nav.labelKey, nav.fallback) : t("settingsGeneral", "General");
   };
 
   const currentIframeKey = () => {
@@ -44,10 +61,6 @@ export default function SettingsLayout(props) {
     return pages;
   };
 
-  const onApplyClick = () => {
-    applySettings();
-  };
-
   return (
     <div class={styles.layout}>
       <nav class={styles.sidebar}>
@@ -55,11 +68,15 @@ export default function SettingsLayout(props) {
           <span>{t("actSettings")}</span>
         </div>
         <ul class={styles.list}>
-          <li class={styles.item}>
-            <A href="/settings/general" activeClass={styles.selected} end>
-              {t("settingsGeneral")}
-            </A>
-          </li>
+          <For each={SETTINGS_NAV}>
+            {(item) => (
+              <li class={styles.item}>
+                <A href={item.path} activeClass={styles.selected} end>
+                  {t(item.labelKey, item.fallback)}
+                </A>
+              </li>
+            )}
+          </For>
           <For each={pluginConfigs()}>
             {(plugin) => (
               <For each={plugin.sections}>
@@ -96,8 +113,11 @@ export default function SettingsLayout(props) {
         <Show when={!isIframePage()}>
           <footer class={styles.footer}>
             <div class={styles.footerInner}>
-              <Button variant="accent" disabled={!isOptsChanged()} onClick={onApplyClick}>
+              <Button variant="accent" disabled={!isOptsChanged()} onClick={applySettings}>
                 {pendingApplyText() ?? t("setBtnApply")}
+              </Button>
+              <Button variant="outline" onClick={resetDocCenterDefaults}>
+                {t("settResetAllDefaults", "Restore defaults")}
               </Button>
               <span class={styles.footerNote}>{"* — " + t("settAfterRestart")}</span>
             </div>

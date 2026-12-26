@@ -46,6 +46,7 @@
 #import "ASCExternalController.h"
 #import "ASCPresentationReporter.h"
 #import "ASCSharedSettings.h"
+#import "ASCHelper.h"
 #import "NSDictionary+Extensions.h"
 #import "NSString+Extensions.h"
 #import "OfficeFileFormats.h"
@@ -684,6 +685,39 @@ public:
                                     appManager->SetEventToAllMainWindows(pEvent);
                                 }
                             }
+                        } else if (cmd.find(L"settings:pickfolder") != std::wstring::npos) {
+                            dispatch_async(dispatch_get_main_queue(), ^{
+                                NSOpenPanel * panel = [NSOpenPanel openPanel];
+                                panel.canChooseDirectories = YES;
+                                panel.canChooseFiles = NO;
+                                panel.allowsMultipleSelection = NO;
+                                panel.canCreateDirectories = YES;
+                                NSString * currentDir = [[NSUserDefaults standardUserDefaults] stringForKey:kSettingsDefaultSaveDir];
+                                if (currentDir.length > 0) {
+                                    panel.directoryURL = [NSURL fileURLWithPath:currentDir isDirectory:YES];
+                                }
+                                if ([panel runModal] == NSModalResponseOK && panel.URL.path.length > 0) {
+                                    NSString * pickedPath = panel.URL.path;
+                                    NSEditorApi::CAscExecCommandJS * pCommand = new NSEditorApi::CAscExecCommandJS;
+                                    pCommand->put_Command(L"settings:folderpicked");
+                                    pCommand->put_Param([pickedPath stdwstring]);
+
+                                    NSEditorApi::CAscMenuEvent * pEvent = new NSEditorApi::CAscMenuEvent(ASC_MENU_EVENT_TYPE_CEF_EXECUTE_COMMAND_JS);
+                                    pEvent->m_pData = pCommand;
+
+                                    CAscApplicationManager * appManager = [NSAscApplicationWorker getAppManager];
+                                    appManager->SetEventToAllMainWindows(pEvent);
+                                }
+                            });
+                        } else if (cmd.find(L"settings:openpluginfolder") != std::wstring::npos) {
+                            dispatch_async(dispatch_get_main_queue(), ^{
+                                NSString * pluginsDir = [[[ASCHelper applicationDataPath] stringByAppendingPathComponent:@"data"] stringByAppendingPathComponent:@"sdkjs-plugins"];
+                                BOOL isDir = NO;
+                                if (![[NSFileManager defaultManager] fileExistsAtPath:pluginsDir isDirectory:&isDir] || !isDir) {
+                                    [[NSFileManager defaultManager] createDirectoryAtPath:pluginsDir withIntermediateDirectories:YES attributes:nil error:nil];
+                                }
+                                [[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:pluginsDir isDirectory:YES]];
+                            });
                         } else if (cmd.find(L"settings:apply") != std::wstring::npos) {
                             if (NSDictionary * json = [[NSString stringWithstdwstring:param] dictionary]) {
                                 id <ASCExternalDelegate> externalDelegate = [[ASCExternalController shared] delegate];
@@ -759,6 +793,21 @@ public:
                                 if ( [json objectForKey:@"country"] != nil ) {
                                     appManager->GetUserSettings()->Set(L"country", [[json[@"country"] stringValue] stdwstring]);
                                     [[ASCEditorJSVariables instance] setVariable:@"country" withString:[json[@"country"] stringValue]];
+                                }
+
+                                if (NSDictionary * dcPrefs = json[@"docCenterPrefs"]) {
+                                    if ([dcPrefs isKindOfClass:[NSDictionary class]]) {
+                                        [[NSUserDefaults standardUserDefaults] setObject:dcPrefs forKey:kSettingsDocCenterPrefs];
+                                        id rawSaveDir = dcPrefs[@"defaultSaveDir"];
+                                        if ([rawSaveDir isKindOfClass:[NSString class]] && [(NSString *)rawSaveDir length] > 0) {
+                                            [[NSUserDefaults standardUserDefaults] setObject:rawSaveDir forKey:kSettingsDefaultSaveDir];
+                                        } else {
+                                            [[NSUserDefaults standardUserDefaults] removeObjectForKey:kSettingsDefaultSaveDir];
+                                        }
+                                        [[NSUserDefaults standardUserDefaults] synchronize];
+                                        [[ASCEditorJSVariables instance] setVariable:@"docCenterPrefs" withObject:dcPrefs];
+                                        [[ASCEditorJSVariables instance] apply];
+                                    }
                                 }
 
                                 [[ASCEditorJSVariables instance] applyParameters];

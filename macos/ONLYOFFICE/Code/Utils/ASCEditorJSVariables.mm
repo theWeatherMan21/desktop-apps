@@ -48,6 +48,7 @@
 #import "NSString+Extensions.h"
 #import "ASCLinguist.h"
 #import "ASCConstants.h"
+#import "ASCSharedSettings.h"
 
 
 @interface ASCEditorJSVariables()
@@ -100,6 +101,11 @@
         std::wstring wcntr{appManager->GetUserSettings()->Get(L"country")};
         NSString * nscntr = [NSString stringWithstdwstring:!wcntr.empty() ? wcntr : [[ASCLinguist appLanguageCode] stdwstring]];
         [_jsVariables setValue:nscntr forKey:@"country"];
+
+        NSDictionary * dcPrefs = [[NSUserDefaults standardUserDefaults] dictionaryForKey:kSettingsDocCenterPrefs];
+        if (dcPrefs) {
+            [_jsVariables setObject:dcPrefs forKey:@"docCenterPrefs"];
+        }
     }
 
     return self;

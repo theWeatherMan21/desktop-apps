@@ -21,7 +21,7 @@
 }
 
 .headerInner {
-  max-width: 560px;
+  max-width: 620px;
   margin-inline: auto;
 }
 
@@ -55,11 +55,12 @@ main {
 }
 
 .footerInner {
-  max-width: 560px;
+  max-width: 620px;
   margin-inline: auto;
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .footerNote {

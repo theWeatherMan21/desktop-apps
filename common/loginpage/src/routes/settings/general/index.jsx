@@ -1,86 +1,67 @@
-import { createMemo, batch, Show } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import { t } from "@/services/l10n";
-import { Select, Switch, TextField, Button } from "@/components";
-import { settings, setSettings, defaultSettings } from "@/stores/settings";
-import { availableLangs,
-        systemThemeEnabled,
-        userNameError,
-        setUserNameError,
-        uninstallAddon,
-        textDirectionChanged,
-        setIsOptsChanged,
-        langRestartPending} from "@/services/settings-sync";
+import { Select, TextField } from "@/components";
+import { settings, setSettings } from "@/stores/settings";
+import {
+  availableLangs,
+  userNameError,
+  setUserNameError,
+  textDirectionChanged,
+  langRestartPending,
+} from "@/services/settings-sync";
 import { command } from "@/sdk/bridge";
 import styles from "./index.module.css";
-import { addonInfo } from "@/services/about";
-import { aichat } from "@/stores/aichat";
-import { TEMPLATES_COUNTRY_ARRAY } from "@/data/countries";
+
+const FONT_OPTIONS = [
+  { value: "Calibri", label: "Calibri" },
+  { value: "Arial", label: "Arial" },
+  { value: "Times New Roman", label: "Times New Roman" },
+  { value: "Segoe UI", label: "Segoe UI" },
+  { value: "Helvetica Neue", label: "Helvetica Neue" },
+  { value: "PingFang SC", label: "苹方 (PingFang SC)" },
+  { value: "微软雅黑", label: "微软雅黑 (Microsoft YaHei)" },
+  { value: "等线", label: "等线 (DengXian)" },
+  { value: "宋体", label: "宋体 (SimSun)" },
+  { value: "仿宋", label: "仿宋 (FangSong)" },
+  { value: "黑体", label: "黑体 (SimHei)" },
+  { value: "楷体", label: "楷体 (KaiTi)" },
+];
+
+const FONT_SIZE_OPTIONS = ["9", "10", "10.5", "11", "12", "14", "16"].map((s) => ({
+  value: s,
+  label: `${s} pt`,
+}));
 
 export default function GeneralSettings() {
-  const countryOptions = createMemo(() => TEMPLATES_COUNTRY_ARRAY);
+  const languageOptions = createMemo(() =>
+    availableLangs().map((l) => ({
+      value: l.code,
+      label: l.name,
+      sublabel: l.enname,
+    })),
+  );
 
-  const languageOptions = createMemo(() => availableLangs().map((l) => ({
-    value: l.code,
-    label: l.name,
-    sublabel: l.enname,
-  })));
-
-  const scalingOptions = createMemo(() => [
-    { value: "auto", label: t("settOptScalingAuto") },
-    { value: "100", label: "100%" },
-    { value: "125", label: "125%" },
-    { value: "150", label: "150%" },
-    { value: "175", label: "175%" },
-    { value: "200", label: "200%" },
-    { value: "225", label: "225%" },
-    { value: "250", label: "250%" },
-    { value: "275", label: "275%" },
-    { value: "300", label: "300%" },
-    { value: "350", label: "350%" },
-    { value: "400", label: "400%" },
-    { value: "450", label: "450%" },
-    { value: "500", label: "500%" },
+  const unitOptions = createMemo(() => [
+    { value: "cm", label: t("settUnitCm", "Centimeters (cm)") },
+    { value: "mm", label: t("settUnitMm", "Millimeters (mm)") },
+    { value: "in", label: t("settUnitIn", "Inches (in)") },
+    { value: "pt", label: t("settUnitPt", "Points (pt)") },
   ]);
-
-  const updatesOptions = createMemo(() => [
-    { value: "silent", label: t("settOptAUpdateSilent"), sublabel: t("settOptDescAUpdateSilent") },
-    { value: "ask", label: t("settOptAUpdateAsk"), sublabel: t("settOptDescAUpdateAsk") },
-    { value: "disabled", label: t("settOptAUpdateDisabled"), sublabel: t("settOptDescDisabled") },
-  ]);
-
-  const themeOptions = createMemo(() => [
-    systemThemeEnabled() &&
-    { value: "theme-system", label: t("settOptThemeSystem") },
-    { value: "theme-white", label: t("settOptThemeWhite") },
-    { value: "theme-night", label: t("settOptThemeNight") },
-    { value: "theme-light", label: t("settOptThemeLight") },
-    { value: "theme-classic-light", label: t("settOptThemeClassicLight") },
-    { value: "theme-dark", label: t("settOptThemeDark") },
-    { value: "theme-contrast-dark", label: t("settOptThemeContrastDark") },
-    { value: "theme-gray", label: t("settOptThemeGray") },
-  ].filter(Boolean));
 
   const openFileOptions = createMemo(() => [
     { value: "tab", label: t("settOptLaunchInTab") },
     { value: "window", label: t("settOptLaunchInWindow") },
   ]);
 
-  const spellOptions = createMemo(() => [
-    { value: "auto", label: t("settOptScalingAuto") },
-    { value: "enabled", label: t("settOptEnabled") },
-    { value: "disabled", label: t("settOptDisabled") },
-  ]);
-
-  function handleReset() {
+  function handleResetUserName() {
     command("settings:get", "username");
   }
-
 
   return (
     <div class={styles.page}>
       <div class={styles.form}>
         <div class={styles.formHeader}>
-          <button class={styles.resetLink} onClick={handleReset}>
+          <button class={styles.resetLink} onClick={handleResetUserName}>
             {t("settResetUserName")}
           </button>
         </div>
@@ -92,59 +73,28 @@ export default function GeneralSettings() {
               class={styles.fullWidth}
               value={settings.userName}
               validationState={userNameError() ? "invalid" : "valid"}
-              onChange={(v) => { setUserNameError(false); setSettings("userName", v); }}
+              onChange={(v) => {
+                setUserNameError(false);
+                setSettings("userName", v);
+              }}
             >
               <TextField.Input placeholder={t("settingsUserNamePlaceholder")} />
             </TextField>
           </div>
         </div>
 
-        <Show when={0 && countryOptions().length}>
-          <div class={styles.fieldRow}>
-            <span class={styles.fieldLabel}>{t("settingsCountry")}</span>
-            <div class={styles.fieldControl}>
-              <Select options={countryOptions()} value={settings.country} onChange={(v) => setSettings("country", v)} disallowEmptySelection>
-                <Select.Trigger class={styles.fullWidth} />
-                <Select.Content />
-              </Select>
-            </div>
-          </div>
-        </Show>
-
         <Show when={languageOptions().length}>
           <div class={styles.fieldRow}>
-            <span class={styles.fieldLabel}>{t("settLanguage")}{(textDirectionChanged() || langRestartPending()) && ' *'}</span>
-            <div class={styles.fieldControl}>
-              <Select options={languageOptions()} value={settings.lang} onChange={(v) => setSettings("lang", v)} disallowEmptySelection>
-                <Select.Trigger class={styles.fullWidth} />
-                <Select.Content />
-              </Select>
-            </div>
-          </div>
-        </Show>
-
-        <Show when={settings.scaling}>
-          <div class={styles.fieldRow}>
-            <span class={styles.fieldLabel}>{t("settScaling")} *</span>
-            <div class={styles.fieldControl}>
-              <Select options={scalingOptions()} value={settings.scaling} onChange={(v) => setSettings("scaling", v)} disallowEmptySelection>
-                <Select.Trigger class={styles.fullWidth} />
-                <Select.Content />
-              </Select>
-            </div>
-          </div>
-        </Show>
-
-        <Show when={!!settings.checkUpdates}>
-          <div class={styles.fieldRow}>
-            <span class={styles.fieldLabel}>{t("settAUpdateMode")}</span>
+            <span class={styles.fieldLabel}>
+              {t("settLanguage")}
+              {(textDirectionChanged() || langRestartPending()) && " *"}
+            </span>
             <div class={styles.fieldControl}>
               <Select
-                options={updatesOptions()}
-                value={settings.checkUpdates}
-                onChange={(v) => setSettings("checkUpdates", v)}
+                options={languageOptions()}
+                value={settings.lang}
+                onChange={(v) => setSettings("lang", v)}
                 disallowEmptySelection
-                stacked
               >
                 <Select.Trigger class={styles.fullWidth} />
                 <Select.Content />
@@ -152,16 +102,6 @@ export default function GeneralSettings() {
             </div>
           </div>
         </Show>
-
-        <div class={styles.fieldRow}>
-          <span class={styles.fieldLabel}>{t("settUITheme")}</span>
-          <div class={styles.fieldControl}>
-            <Select options={themeOptions()} value={settings.theme} onChange={(v) => setSettings("theme", v)} disallowEmptySelection>
-              <Select.Trigger class={styles.fullWidth} />
-              <Select.Content />
-            </Select>
-          </div>
-        </div>
 
         <div class={styles.fieldRow}>
           <span class={styles.fieldLabel}>{t("settOptLaunchMode")}</span>
@@ -178,13 +118,16 @@ export default function GeneralSettings() {
           </div>
         </div>
 
+        <div class={styles.divider} />
+        <h2 class={styles.sectionTitle}>{t("settSectionNewDefaults", "Defaults for New Documents")}</h2>
+
         <div class={styles.fieldRow}>
-          <span class={styles.fieldLabel}>{t("settSpellcheckDetection")}</span>
+          <span class={styles.fieldLabel}>{t("settDefaultFont", "Default font")}</span>
           <div class={styles.fieldControl}>
             <Select
-              options={spellOptions()}
-              value={settings.spellCheck}
-              onChange={(v) => setSettings("spellCheck", v)}
+              options={FONT_OPTIONS}
+              value={settings.defaultFont}
+              onChange={(v) => setSettings("defaultFont", v)}
               disallowEmptySelection
             >
               <Select.Trigger class={styles.fullWidth} />
@@ -193,44 +136,35 @@ export default function GeneralSettings() {
           </div>
         </div>
 
-        <div class={styles.fieldRowAuto}>
-          <label for="gpu-mode" class={styles.fieldLabelBlock}>
-            {t("settGpuUseMode")} *<span class={styles.fieldDescription}>{t("settingsGpuUseModeDescr")}</span>
-          </label>
-          <Switch id="gpu-mode" checked={settings.gpuMode} onChange={(v) => setSettings("gpuMode", v)} />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-use-ai" class={styles.fieldLabelBlock}>
-            {t("settingsEnableAI")}{aichat.available && ' *'}<span class={styles.fieldDescription}>{t("settingsEnableAIDescr")}</span>
-          </label>
-          <Switch id="chb-use-ai" checked={settings.useai !== false} onChange={(v) => setSettings("useai", v)} />
-        </div>
-
-        <Show when={addonInfo()?.installed}>
-          <div class={styles.divider} />
-
-          <div class={styles.fieldRowAuto}>
-            <div class={styles.fieldLabelBlock}>
-              <span class={styles.fieldLabel}>{t("settRemoveAddon")} *</span>
-              <span class={styles.fieldDescription}>{t("descrRemoveAddon")}</span>
-
-              <Show when={addonInfo().license?.url}>
-                <p class="about-field about-license" style={{margin:0}}>
-                  {t("strLicensedUnder")}{" "}
-                  <a class="about-link" href={addonInfo().license.url} target="_blank" rel="noreferrer">
-                    {addonInfo().license.title ?? addonInfo().license.url}
-                  </a>
-                </p>
-              </Show>
-            </div>
-            <div class={styles.fieldControlEnd}>
-              <Button variant="accent" onClick={uninstallAddon}>
-                {t("btnUninstAddon")}
-              </Button>
-            </div>
+        <div class={styles.fieldRow}>
+          <span class={styles.fieldLabel}>{t("settDefaultFontSize", "Default font size")}</span>
+          <div class={styles.fieldControl}>
+            <Select
+              options={FONT_SIZE_OPTIONS}
+              value={String(settings.defaultFontSize)}
+              onChange={(v) => setSettings("defaultFontSize", v)}
+              disallowEmptySelection
+            >
+              <Select.Trigger class={styles.fullWidth} />
+              <Select.Content />
+            </Select>
           </div>
-        </Show>
+        </div>
+
+        <div class={styles.fieldRow}>
+          <span class={styles.fieldLabel}>{t("settUnit", "Measurement unit")}</span>
+          <div class={styles.fieldControl}>
+            <Select
+              options={unitOptions()}
+              value={settings.unit}
+              onChange={(v) => setSettings("unit", v)}
+              disallowEmptySelection
+            >
+              <Select.Trigger class={styles.fullWidth} />
+              <Select.Content />
+            </Select>
+          </div>
+        </div>
       </div>
     </div>
   );
