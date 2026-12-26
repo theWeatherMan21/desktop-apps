@@ -6,6 +6,7 @@ import {
   defs as settDefs,
   defaultDocCenterPrefs,
   DOC_CENTER_PREF_KEYS,
+  normalizeFontValue,
 } from "@/stores/settings";
 import { getPluginSettings } from "@/stores/plugin-settings";
 import { onNativeMessage } from "@/sdk/events";
@@ -329,11 +330,21 @@ export function initSettingsSync() {
           setSettings("useai", !!payload.useai);
           setAppliedUseAi(!!payload.useai);
         }
-        if (payload.docCenterPrefs && typeof payload.docCenterPrefs === "object") {
-          for (const key of DOC_CENTER_PREF_KEYS) {
-            if (payload.docCenterPrefs[key] !== undefined && payload.docCenterPrefs[key] !== null) {
-              setSettings(key, payload.docCenterPrefs[key]);
-            }
+        const remotePrefs =
+          payload.docCenterPrefs && typeof payload.docCenterPrefs === "object"
+            ? payload.docCenterPrefs
+            : {};
+        for (const key of DOC_CENTER_PREF_KEYS) {
+          const val = remotePrefs[key];
+          if (val !== undefined && val !== null && val !== "undefined" && val !== "null") {
+            setSettings(key, key === "defaultFont" ? normalizeFontValue(String(val)) : val);
+          } else if (
+            settings[key] === undefined ||
+            settings[key] === null ||
+            settings[key] === "undefined" ||
+            settings[key] === "null"
+          ) {
+            setSettings(key, defaultDocCenterPrefs[key]);
           }
         }
       });

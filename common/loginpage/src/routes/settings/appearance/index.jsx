@@ -1,7 +1,7 @@
 import { createMemo, Show } from "solid-js";
 import { t } from "@/services/l10n";
 import { Select, Switch } from "@/components";
-import { settings, setSettings } from "@/stores/settings";
+import { settings, setSettings, defaultDocCenterPrefs } from "@/stores/settings";
 import { systemThemeEnabled } from "@/services/settings-sync";
 import styles from "../general/index.module.css";
 
@@ -86,7 +86,7 @@ export default function AppearanceSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={zoomOptions()}
-              value={String(settings.defaultZoom)}
+              value={String(settings.defaultZoom ?? defaultDocCenterPrefs.defaultZoom)}
               onChange={(v) => setSettings("defaultZoom", v)}
               disallowEmptySelection
             >
@@ -101,7 +101,7 @@ export default function AppearanceSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={tabStyleOptions()}
-              value={settings.tabStyle}
+              value={settings.tabStyle ?? defaultDocCenterPrefs.tabStyle}
               onChange={(v) => setSettings("tabStyle", v)}
               disallowEmptySelection
             >
@@ -116,7 +116,7 @@ export default function AppearanceSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={tabBgOptions()}
-              value={settings.tabBackground}
+              value={settings.tabBackground ?? defaultDocCenterPrefs.tabBackground}
               onChange={(v) => setSettings("tabBackground", v)}
               disallowEmptySelection
             >

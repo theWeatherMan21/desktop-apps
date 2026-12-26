@@ -19,7 +19,7 @@ export default function ProofingSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={spellOptions()}
-              value={settings.spellCheck}
+              value={settings.spellCheck ?? "auto"}
               onChange={(v) => setSettings("spellCheck", v)}
               disallowEmptySelection
             >

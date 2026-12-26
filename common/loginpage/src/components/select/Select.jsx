@@ -1,4 +1,4 @@
-import { splitProps } from "solid-js";
+import { createMemo, splitProps } from "solid-js";
 import { Select as SelectPrimitive } from "@kobalte/core/select";
 import { mergeClass } from "@/utils/classes";
 import styles from "./Select.module.css";
@@ -9,6 +9,11 @@ const getItemSublabel = (o) => o?.sublabel;
 
 function Root(props) {
   const [local, rest] = splitProps(props, ["onChange", "options", "value", "class", "stacked"]);
+  const selectedOption = createMemo(() => {
+    if (local.value == null) return null;
+    const target = String(local.value);
+    return (local.options ?? []).find((o) => String(getItemValue(o)) === target) ?? null;
+  });
 
   return (
     <SelectPrimitive
@@ -18,7 +23,7 @@ function Root(props) {
       options={local.options ?? []}
       optionValue={getItemValue}
       optionTextValue={getItemLabel}
-      value={local.value ?? null}
+      value={selectedOption()}
       itemComponent={(itemProps) => (
         <SelectPrimitive.Item item={itemProps.item} class={local.stacked ? `${styles.item} ${styles.itemStacked}` : styles.item}>
           <SelectPrimitive.ItemLabel class={styles.itemLabel}>

@@ -1,7 +1,7 @@
 import { createMemo, Show } from "solid-js";
 import { t } from "@/services/l10n";
 import { Select, TextField } from "@/components";
-import { settings, setSettings } from "@/stores/settings";
+import { settings, setSettings, defaultDocCenterPrefs } from "@/stores/settings";
 import {
   availableLangs,
   userNameError,
@@ -13,18 +13,19 @@ import { command } from "@/sdk/bridge";
 import styles from "./index.module.css";
 
 const FONT_OPTIONS = [
+  { value: "Aptos", label: "Aptos" },
   { value: "Calibri", label: "Calibri" },
+  { value: "DengXian", label: "等线 (DengXian)" },
+  { value: "Microsoft YaHei", label: "微软雅黑 (Microsoft YaHei)" },
+  { value: "SimSun", label: "宋体 (SimSun)" },
+  { value: "FangSong", label: "仿宋 (FangSong)" },
+  { value: "SimHei", label: "黑体 (SimHei)" },
+  { value: "KaiTi", label: "楷体 (KaiTi)" },
+  { value: "PingFang SC", label: "苹方 (PingFang SC)" },
   { value: "Arial", label: "Arial" },
   { value: "Times New Roman", label: "Times New Roman" },
   { value: "Segoe UI", label: "Segoe UI" },
   { value: "Helvetica Neue", label: "Helvetica Neue" },
-  { value: "PingFang SC", label: "苹方 (PingFang SC)" },
-  { value: "微软雅黑", label: "微软雅黑 (Microsoft YaHei)" },
-  { value: "等线", label: "等线 (DengXian)" },
-  { value: "宋体", label: "宋体 (SimSun)" },
-  { value: "仿宋", label: "仿宋 (FangSong)" },
-  { value: "黑体", label: "黑体 (SimHei)" },
-  { value: "楷体", label: "楷体 (KaiTi)" },
 ];
 
 const FONT_SIZE_OPTIONS = ["9", "10", "10.5", "11", "12", "14", "16"].map((s) => ({
@@ -126,7 +127,7 @@ export default function GeneralSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={FONT_OPTIONS}
-              value={settings.defaultFont}
+              value={settings.defaultFont ?? defaultDocCenterPrefs.defaultFont}
               onChange={(v) => setSettings("defaultFont", v)}
               disallowEmptySelection
             >
@@ -141,7 +142,7 @@ export default function GeneralSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={FONT_SIZE_OPTIONS}
-              value={String(settings.defaultFontSize)}
+              value={String(settings.defaultFontSize ?? defaultDocCenterPrefs.defaultFontSize)}
               onChange={(v) => setSettings("defaultFontSize", v)}
               disallowEmptySelection
             >
@@ -156,7 +157,7 @@ export default function GeneralSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={unitOptions()}
-              value={settings.unit}
+              value={settings.unit ?? defaultDocCenterPrefs.unit}
               onChange={(v) => setSettings("unit", v)}
               disallowEmptySelection
             >

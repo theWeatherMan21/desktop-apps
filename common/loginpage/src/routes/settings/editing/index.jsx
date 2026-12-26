@@ -1,7 +1,7 @@
 import { createMemo, Show } from "solid-js";
 import { t } from "@/services/l10n";
 import { Select, Switch, TextField } from "@/components";
-import { settings, setSettings } from "@/stores/settings";
+import { settings, setSettings, defaultDocCenterPrefs } from "@/stores/settings";
 import styles from "../general/index.module.css";
 
 export default function EditingSettings() {
@@ -26,7 +26,7 @@ export default function EditingSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={enterDirOptions()}
-              value={settings.enterDirection}
+              value={settings.enterDirection ?? defaultDocCenterPrefs.enterDirection}
               onChange={(v) => setSettings("enterDirection", v)}
               disallowEmptySelection
             >
@@ -84,7 +84,7 @@ export default function EditingSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={calcModeOptions()}
-              value={settings.calcMode}
+              value={settings.calcMode ?? defaultDocCenterPrefs.calcMode}
               onChange={(v) => setSettings("calcMode", v)}
               disallowEmptySelection
             >
@@ -133,7 +133,7 @@ export default function EditingSettings() {
             <div class={styles.fieldControl}>
               <TextField
                 class={styles.fullWidth}
-                value={String(settings.maxIterations)}
+                value={String(settings.maxIterations ?? defaultDocCenterPrefs.maxIterations)}
                 onChange={(v) => setSettings("maxIterations", v)}
               >
                 <TextField.Input />
@@ -145,7 +145,7 @@ export default function EditingSettings() {
             <div class={styles.fieldControl}>
               <TextField
                 class={styles.fullWidth}
-                value={String(settings.maxChange)}
+                value={String(settings.maxChange ?? defaultDocCenterPrefs.maxChange)}
                 onChange={(v) => setSettings("maxChange", v)}
               >
                 <TextField.Input />
@@ -174,7 +174,7 @@ export default function EditingSettings() {
             <div class={styles.fieldControl}>
               <TextField
                 class={styles.fullWidth}
-                value={settings.decimalSeparator}
+                value={settings.decimalSeparator ?? defaultDocCenterPrefs.decimalSeparator}
                 onChange={(v) => setSettings("decimalSeparator", v)}
               >
                 <TextField.Input />
@@ -186,7 +186,7 @@ export default function EditingSettings() {
             <div class={styles.fieldControl}>
               <TextField
                 class={styles.fullWidth}
-                value={settings.thousandsSeparator}
+                value={settings.thousandsSeparator ?? defaultDocCenterPrefs.thousandsSeparator}
                 onChange={(v) => setSettings("thousandsSeparator", v)}
               >
                 <TextField.Input />

@@ -1,7 +1,7 @@
 import { createMemo } from "solid-js";
 import { t } from "@/services/l10n";
 import { Select, Switch, TextField, Button } from "@/components";
-import { settings, setSettings } from "@/stores/settings";
+import { settings, setSettings, defaultDocCenterPrefs } from "@/stores/settings";
 import { command } from "@/sdk/bridge";
 import styles from "../general/index.module.css";
 
@@ -43,7 +43,7 @@ export default function SavingSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={intervalOptions()}
-              value={String(settings.autoSaveInterval)}
+              value={String(settings.autoSaveInterval ?? defaultDocCenterPrefs.autoSaveInterval)}
               onChange={(v) => setSettings("autoSaveInterval", v)}
               disabled={settings.autoSaveEnabled === false}
               disallowEmptySelection
@@ -59,7 +59,7 @@ export default function SavingSettings() {
           <div class={styles.folderRow}>
             <TextField
               class={styles.folderInput}
-              value={settings.defaultSaveDir}
+              value={settings.defaultSaveDir ?? ""}
               onChange={(v) => setSettings("defaultSaveDir", v)}
             >
               <TextField.Input placeholder={t("settDefaultSaveDirPlaceholder", "System default location")} />
@@ -81,7 +81,7 @@ export default function SavingSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={compatOptions()}
-              value={settings.docCompatibleMode}
+              value={settings.docCompatibleMode ?? defaultDocCenterPrefs.docCompatibleMode}
               onChange={(v) => setSettings("docCompatibleMode", v)}
               disallowEmptySelection
             >

@@ -1,7 +1,7 @@
 import { createMemo } from "solid-js";
 import { t } from "@/services/l10n";
 import { Select, Switch, Button } from "@/components";
-import { settings, setSettings } from "@/stores/settings";
+import { settings, setSettings, defaultDocCenterPrefs } from "@/stores/settings";
 import { command } from "@/sdk/bridge";
 import styles from "../general/index.module.css";
 
@@ -63,7 +63,7 @@ export default function PluginsAdvancedSettings() {
           <div class={styles.fieldControl}>
             <Select
               options={macrosOptions()}
-              value={settings.macrosMode}
+              value={settings.macrosMode ?? defaultDocCenterPrefs.macrosMode}
               onChange={(v) => setSettings("macrosMode", v)}
               disallowEmptySelection
             >
