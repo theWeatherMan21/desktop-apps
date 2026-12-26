@@ -155,19 +155,19 @@
 "OK" = "OK";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICEでは、デジタル署名ファイルを開けません。別のファイルを開いてみてください。";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Centerでは、デジタル署名ファイルを開けません。別のファイルを開いてみてください。";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICEは、非公開鍵を開けません。別のファイルを開いてみてください。";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Centerは、非公開鍵を開けません。別のファイルを開いてみてください。";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE ドキュメントフォームテンプレート";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center ドキュメントフォームテンプレート";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE 入力可能なオンラインフォーム";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center 入力可能なオンラインフォーム";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE PDFフォーム";
+"ONLYOFFICE Form Document" = "McAllister Doc Center PDFフォーム";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "OpenDocument ドキュメントテンプレート";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "お客様のサブスクリプションの有効期限が迫っています\n(残り %d 日)。\n\nスペシャル優待をご用意しています。";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Centerでは、デジタル署名ファイルを開けません。別のファイルを開いてみてください。";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Centerは、非公開鍵を開けません。別のファイルを開いてみてください。";
+"Doc Center PDF Form" = "McAllister Doc Center PDFフォーム";

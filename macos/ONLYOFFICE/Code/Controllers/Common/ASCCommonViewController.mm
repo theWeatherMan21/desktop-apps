@@ -996,11 +996,15 @@
 }
 
 - (void)onCEFPortalCreate:(NSNotification *)notification {
+    NSString * regUrl = [ASCConstants appInfo:kRegistrationPortalUrl];
+    if (!regUrl || regUrl.length == 0) {
+        return;
+    }
     [[NSNotificationCenter defaultCenter] postNotificationName:CEFEventNameCreateTab
                                                         object:nil
                                                       userInfo:@{
         @"action"  : @(ASCTabActionOpenPortal),
-        @"url"     : [ASCConstants appInfo:kRegistrationPortalUrl],
+        @"url"     : regUrl,
         @"title"   : NSLocalizedString(@"Create portal", nil),
         @"active"  : @(YES)
     }];
@@ -1016,7 +1020,8 @@
             domainName = [[NSURL URLWithString:domainName] host];
         }
         
-        ASCTabView * existTab = [self tabWithParam:@"url" value:[ASCConstants appInfo:kRegistrationPortalUrl]];
+        NSString * regUrl = [ASCConstants appInfo:kRegistrationPortalUrl];
+        ASCTabView * existTab = (regUrl && regUrl.length > 0) ? [self tabWithParam:@"url" value:regUrl] : nil;
         
         if (existTab) {
             existTab.params[@"url"] = domainName;
@@ -1156,7 +1161,7 @@
             
             // Open start page or portal
             if (path) {
-                if ([path isEqualToString:@"onlyoffice.com"]) { // onlyoffice.com equal "offline"
+                if ([path isEqualToString:@"doccenter.local"] || [path isEqualToString:@"onlyoffice.com"]) { // offline indicator
                     [self.tabView selectTabViewItemWithIdentifier:rootTabId];
                     [self.tabsControl selectTab:nil];
                 } else {

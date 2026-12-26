@@ -48,8 +48,8 @@
 #import "ASCSharedSettings.h"
 #import "ASCLicenseController.h"
 
-static NSString * const kOfficialWebsiteURL = @"https://www.onlyoffice.com";
-static NSString * const kBslLicenseURL = @"https://docspace.onlyoffice.com/s/jPfGKDyBYTRK4JM";
+static NSString * const kOfficialWebsiteURL = @"";
+static NSString * const kBslLicenseURL = @"";
 
 @interface ASCAboutController () {
     BOOL isCommercialVersion;
@@ -78,7 +78,7 @@ static NSString * const kBslLicenseURL = @"https://docspace.onlyoffice.com/s/jPf
     NSDictionary * infoDictionary = [[NSBundle mainBundle] infoDictionary];
     NSDictionary * localizedInfoDictionary = [[NSBundle mainBundle] localizedInfoDictionary];
     
-    NSString * locProductName = [NSString stringWithFormat:@"%@ %@", [ASCHelper appName], @"Desktop"];
+    NSString * locProductName = [ASCHelper appName];
     NSString * locCopyright     = localizedInfoDictionary[@"NSHumanReadableCopyright"];
 
     locCopyright = locCopyright ? locCopyright : infoDictionary[@"NSHumanReadableCopyright"];
@@ -141,10 +141,9 @@ static NSString * const kBslLicenseURL = @"https://docspace.onlyoffice.com/s/jPf
         // Copyright
         [self.copyrightText setStringValue:locCopyright];
         
-        // AI Tools block
-        if (_aiToolsVersion) {
-            [self applyAiToolsVersion];
-        }
+        // Hide website link & AI Tools block (de-branded local Doc Center build)
+        [self.websiteButton setHidden:YES];
+        _aiToolsHidden = YES;
         [self applyAiToolsVisibility];
 
         // Window
@@ -317,10 +316,16 @@ static NSString * const kBslLicenseURL = @"https://docspace.onlyoffice.com/s/jPf
 }
 
 - (IBAction)onAiLicenseButtonClick:(id)sender {
+    if (kBslLicenseURL.length == 0) {
+        return;
+    }
     [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:kBslLicenseURL]];
 }
 
 - (IBAction)onWebsiteButtonClick:(id)sender {
+    if (kOfficialWebsiteURL.length == 0) {
+        return;
+    }
     [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:kOfficialWebsiteURL]];
 }
 

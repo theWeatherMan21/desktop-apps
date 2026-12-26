@@ -158,19 +158,19 @@
 "OK" = "ໄດ້";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE ບໍສາມາດເປີດຟາຍລາຍເຊັນດິຈິຕອນ. ລອງເປີດຟາຍອື່ນ.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center ບໍສາມາດເປີດຟາຍລາຍເຊັນດິຈິຕອນ. ລອງເປີດຟາຍອື່ນ.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE ບໍ່ສາມາດເປີດກຸນແຈສ່ວນບຸກຄົນ. ລອງເປີດຟາຍອື່ນ.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center ບໍ່ສາມາດເປີດກຸນແຈສ່ວນບຸກຄົນ. ລອງເປີດຟາຍອື່ນ.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ແມ່ແບບແບບຟອມເອກະສານ ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "ແມ່ແບບແບບຟອມເອກະສານ McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ແບບຟອມອອນໄລນ໌ທີ່ສາມາດຕື່ມໄດ້ ONLYOFFICE";
+"ONLYOFFICE Fillable Online Form" = "ແບບຟອມອອນໄລນ໌ທີ່ສາມາດຕື່ມໄດ້ McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE ແບບຟອມ PDF";
+"ONLYOFFICE Form Document" = "McAllister Doc Center ແບບຟອມ PDF";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "ເປີດເອກະສານ ເປັນຮູບແບບເອກະສານ";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "ການສະໝັ້ກການນໍາໃຊ້ ຂອງທ່ານໄກ້ຈະໝົດອາຍຸແລ້ວ\n(%d ວັນທີ ຍັງເຫຼືອ).\n\nພວກເຮົາມີຂໍ້ສະເໜີພິເສດສຳລັບທ່ານ.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center ບໍສາມາດເປີດຟາຍລາຍເຊັນດິຈິຕອນ. ລອງເປີດຟາຍອື່ນ.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center ບໍ່ສາມາດເປີດກຸນແຈສ່ວນບຸກຄົນ. ລອງເປີດຟາຍອື່ນ.";
+"Doc Center PDF Form" = "McAllister Doc Center ແບບຟອມ PDF";

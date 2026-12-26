@@ -158,19 +158,19 @@
 "OK" = "OK";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE non può aprire il File della Firma Digitale. Prova ad aprire un altro file.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center non può aprire il File della Firma Digitale. Prova ad aprire un altro file.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE non può aprire la Chiave Privata. Prova ad aprire un altro file.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center non può aprire la Chiave Privata. Prova ad aprire un altro file.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "Modello di modulo ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "Modello di modulo McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "Modulo online compilabile ONLYOFFICE ";
+"ONLYOFFICE Fillable Online Form" = "Modulo online compilabile McAllister Doc Center ";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "Modulo PDF ONLYOFFICE";
+"ONLYOFFICE Form Document" = "Modulo PDF McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "Modello Documento OpenDocument";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "La tua iscrizione sta per scadere \n(%d giorni rimasti).\n\nAbbiamo un’offerta speciale per te ";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center non può aprire il File della Firma Digitale. Prova ad aprire un altro file.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center non può aprire la Chiave Privata. Prova ad aprire un altro file.";
+"Doc Center PDF Form" = "Modulo PDF McAllister Doc Center";

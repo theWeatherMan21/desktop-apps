@@ -158,19 +158,19 @@
 "OK" = "OK";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE nie może otworzyć pliku Podpisu Cyfrowego. Spróbuj otworzyć inny plik.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center nie może otworzyć pliku Podpisu Cyfrowego. Spróbuj otworzyć inny plik.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE nie może otworzyć Kucza Prywatnego. Spróbuj otworzyć inny plik.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center nie może otworzyć Kucza Prywatnego. Spróbuj otworzyć inny plik.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "Szablon formularza dokumentu ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "Szablon formularza dokumentu McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "Formularz online do wypełnienia ONLYOFFICE";
+"ONLYOFFICE Fillable Online Form" = "Formularz online do wypełnienia McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "Formularz PDF ONLYOFFICE";
+"ONLYOFFICE Form Document" = "Formularz PDF McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "Szablon dokumentu OpenDocument";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Twoja subskrypcja wkrótce wygaśnie\n(pozostało %d dni)\n\nMamy dla Ciebie specjalną ofertę.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center nie może otworzyć pliku Podpisu Cyfrowego. Spróbuj otworzyć inny plik.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center nie może otworzyć Kucza Prywatnego. Spróbuj otworzyć inny plik.";
+"Doc Center PDF Form" = "Formularz PDF McAllister Doc Center";

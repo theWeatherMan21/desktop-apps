@@ -158,19 +158,19 @@
 "OK" = "OK";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE не может открыть файл цифровой подписи. Попробуйте открыть другой файл.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center не может открыть файл цифровой подписи. Попробуйте открыть другой файл.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE не может открыть файл приватного ключа. Попробуйте открыть другой файл.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center не может открыть файл приватного ключа. Попробуйте открыть другой файл.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "Шаблон формы ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "Шаблон формы McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "Заполняемая онлайн-форма ONLYOFFICE";
+"ONLYOFFICE Fillable Online Form" = "Заполняемая онлайн-форма McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "PDF-форма ONLYOFFICE";
+"ONLYOFFICE Form Document" = "PDF-форма McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "Шаблон документа OpenDocument";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Скоро истечет срок действия подписки\n(осталось дней: %d).\n\nДля Вас доступно специальное предложение.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center не может открыть файл цифровой подписи. Попробуйте открыть другой файл.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center не может открыть файл приватного ключа. Попробуйте открыть другой файл.";
+"Doc Center PDF Form" = "PDF-форма McAllister Doc Center";

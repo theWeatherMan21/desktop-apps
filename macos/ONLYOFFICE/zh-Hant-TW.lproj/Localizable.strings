@@ -155,19 +155,19 @@
 "OK" = "好";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE 無法開啟數位簽章的檔案，嘗試開啟另一個檔案。";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center 無法開啟數位簽章的檔案，嘗試開啟另一個檔案。";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE 無法開啟私密金鑰的檔案，嘗試開啟另一個檔案。";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center 無法開啟私密金鑰的檔案，嘗試開啟另一個檔案。";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE 文件表單模板";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center 文件表單模板";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE 可填寫線上表單";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center 可填寫線上表單";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE PDF 表格";
+"ONLYOFFICE Form Document" = "McAllister Doc Center PDF 表格";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "OpenDocument 文件範本";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "您的訂閱即將到期\n(剩下 %d 天)。\n\n我們為您提供一項特別優惠。";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center 無法開啟數位簽章的檔案，嘗試開啟另一個檔案。";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center 無法開啟私密金鑰的檔案，嘗試開啟另一個檔案。";
+"Doc Center PDF Form" = "McAllister Doc Center PDF 表格";

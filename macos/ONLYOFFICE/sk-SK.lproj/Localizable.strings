@@ -158,19 +158,19 @@
 "OK" = "Áno";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE nemôže otvoriť súbor digitálneho podpisu. Skúste otvoriť iný súbor.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center nemôže otvoriť súbor digitálneho podpisu. Skúste otvoriť iný súbor.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE nemôže otvoriť súkromný kľúč. Skúste otvoriť iný súbor.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center nemôže otvoriť súkromný kľúč. Skúste otvoriť iný súbor.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "Šablóna formulára dokumentu ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "Šablóna formulára dokumentu McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "Vyplniteľný online formulár ONLYOFFICE";
+"ONLYOFFICE Fillable Online Form" = "Vyplniteľný online formulár McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "Formulár PDF ONLYOFFICE";
+"ONLYOFFICE Form Document" = "Formulár PDF McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "Šablóna dokumentu OpenDocument";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Vaše predplatné čoskoro vyprší \n(zostáva %d dní).\n\nMáme pre vás špeciálnu ponuku.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center nemôže otvoriť súbor digitálneho podpisu. Skúste otvoriť iný súbor.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center nemôže otvoriť súkromný kľúč. Skúste otvoriť iný súbor.";
+"Doc Center PDF Form" = "Formulár PDF McAllister Doc Center";

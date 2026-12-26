@@ -158,19 +158,19 @@
 "OK" = "OK";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE nuk mund të hapë skedarin e nënshkrimit dixhital. Provoni të hapni një skedar tjetër.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center nuk mund të hapë skedarin e nënshkrimit dixhital. Provoni të hapni një skedar tjetër.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE nuk mund të hapë çelësin privat. Provoni të hapni një skedar tjetër.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center nuk mund të hapë çelësin privat. Provoni të hapni një skedar tjetër.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "Shabllon i formularit të dokumentit ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "Shabllon i formularit të dokumentit McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "Formular i plotësueshëm online ONLYOFFICE";
+"ONLYOFFICE Fillable Online Form" = "Formular i plotësueshëm online McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "Formë PDF ONLYOFFICE";
+"ONLYOFFICE Form Document" = "Formë PDF McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "Shabllon dokumenti OpenDocument";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Abonimi juaj është gati të skadojë\n(%d ditë të mbetura).\n\nNe kemi një ofertë speciale për ju.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center nuk mund të hapë skedarin e nënshkrimit dixhital. Provoni të hapni një skedar tjetër.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center nuk mund të hapë çelësin privat. Provoni të hapni një skedar tjetër.";
+"Doc Center PDF Form" = "Formë PDF McAllister Doc Center";

@@ -155,19 +155,19 @@
 "OK" = "OK";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "Az ONLYOFFICE nem tudja megnyitni a Digitális Aláírás fájlját. Próbáljon meg megnyitni egy másik fájlt.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "Az McAllister Doc Center nem tudja megnyitni a Digitális Aláírás fájlját. Próbáljon meg megnyitni egy másik fájlt.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "Az ONLYOFFICE nem tudja megnyitni a Privát Kulcsot.. Próbáljon meg megnyitni egy másik fájlt.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "Az McAllister Doc Center nem tudja megnyitni a Privát Kulcsot.. Próbáljon meg megnyitni egy másik fájlt.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE dokumentuműrlap sablon";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center dokumentuműrlap sablon";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE kitölthető online űrlap";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center kitölthető online űrlap";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "PDF űrlap ONLYOFFICE";
+"ONLYOFFICE Form Document" = "PDF űrlap McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "OpenDocument dokumentumsablon";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Az előfizetése hamarosan lejár\n(%d nap van hátra).\n\nVan egy speciális ajánlatunk az Ön számára.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "Az McAllister Doc Center nem tudja megnyitni a Digitális Aláírás fájlját. Próbáljon meg megnyitni egy másik fájlt.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "Az McAllister Doc Center nem tudja megnyitni a Privát Kulcsot.. Próbáljon meg megnyitni egy másik fájlt.";
+"Doc Center PDF Form" = "PDF űrlap McAllister Doc Center";

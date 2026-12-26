@@ -164,13 +164,13 @@
 "ONLYOFFICE can not open the Private Key. Try opening another file." = "ඔන්ලිඔෆිස් සඳහා පෞද්. යතුර ඇරීමට නොහැකිය. වෙනත් ගොනුවක් ඇරීමට උත්සාහ කරන්න.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE ලේඛන පෝරම සැකිල්ල";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center ලේඛන පෝරම සැකිල්ල";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE පිරවිය හැකි මාර්ගගත පෝරමය";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center පිරවිය හැකි මාර්ගගත පෝරමය";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE PDF පෝරමය";
+"ONLYOFFICE Form Document" = "McAllister Doc Center PDF පෝරමය";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "ඕපන්ඩොකියුමන්ට් ලේඛන අච්චුව";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "ඔබගේ දායකත්‍වය කල් ඉකුත් වීමට ආසන්නයි\n(දවස් %d ක් ඉතිරිව ඇත).\n\nඔබ වෙනුවෙන් විශේෂ දීමනාවක් ඇත.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "ඔන්ලිඔෆිස් සඳහා සංඛ්‍යාංක අත්සන ගොනුව ඇරීමට නොහැකිය. වෙනත් ගොනුවක් ඇරීමට උත්සාහ කරන්න.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "ඔන්ලිඔෆිස් සඳහා පෞද්. යතුර ඇරීමට නොහැකිය. වෙනත් ගොනුවක් ඇරීමට උත්සාහ කරන්න.";
+"Doc Center PDF Form" = "McAllister Doc Center PDF පෝරමය";

@@ -3,8 +3,8 @@ import { t, langCode } from "@/services/l10n";
 import "./templates.css";
 import { DocTypeGrid } from "../home/components/DocTypeGrid";
 
-const TEMPLATES_URL_1 = "https://templates-embed.onlyoffice.com/";
-const TEMPLATES_URL_2 = "https://oforms-new.site.dev/";
+const TEMPLATES_URL_1 = "";
+const TEMPLATES_URL_2 = "";
 
 let iframeEl = null;
 
@@ -28,6 +28,7 @@ export function sendTemplatesTheme(themeType) {
 }
 
 function makeIframeUrl(base) {
+  if (!base) return "about:blank";
   const u = new URL(base);
   // u.searchParams.set("hide", "lang");
   // u.searchParams.set("lang", langCode());
@@ -37,11 +38,12 @@ function makeIframeUrl(base) {
 export default function Templates() {
   const URL_PROXY_SCHEME = 'onlyoffice-proxy://';
 
-  const [isOnline, setIsOnline] = createSignal(navigator.onLine);
+  const [isOnline, setIsOnline] = createSignal(Boolean(TEMPLATES_URL_1) && navigator.onLine);
   const [src, setSrc] = createSignal(makeIframeUrl(TEMPLATES_URL_1));
   let triedFallback = false;
 
   onMount(() => {
+    if (!TEMPLATES_URL_1) return;
     let timer;
     const check = async (retry) => {
       try {

@@ -131,12 +131,12 @@ export async function startInstall({ appcast, package: pkg, version: app_version
       } else if (cmpr < 0) {
         throw new Error(t("errorInstallVersionLow")
           .replace("%1", addon_version)
-          .replace("%mail", '<a href="mailto:support@onlyoffice.com">support team</a>')
+          .replace("%mail", 'support team')
         );
       }
     } else if (!server_version || !app_version) {
       throw new Error(t("errorInstallVersionUnknown")
-        .replace("%mail", '<a href="mailto:support@onlyoffice.com">support team</a>'));
+        .replace("%mail", 'support team'));
     }
 
     const pkgBlock = json?.addon?.package?.[pkg];

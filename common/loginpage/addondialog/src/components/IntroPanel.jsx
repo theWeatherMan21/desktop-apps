@@ -1,10 +1,10 @@
-import { createMemo } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import { t } from "@/services/l10n";
 import { Carousel } from "./Carousel";
 import { postponeAddon, dismissAddon } from "@/services/addon";
 import styles from "./IntroPanel.module.css";
 
-const LICENSE_URL = "https://docspace.onlyoffice.com/s/jPfGKDyBYTRK4JM";
+const LICENSE_URL = "";
 
 export function IntroPanel(props) {
   const licenseParts = createMemo(() => t("addonLicenseText").split("$1"));
@@ -21,9 +21,11 @@ export function IntroPanel(props) {
       <p class={styles.license}>
         {licenseParts()[0]}
         {/* <br/> */}
-        <a class={styles.licenseLink} href={LICENSE_URL} target="_blank" rel="noreferrer">
-          {t("addonLicenseLink")}
-        </a>
+        <Show when={LICENSE_URL}>
+          <a class={styles.licenseLink} href={LICENSE_URL} target="_blank" rel="noreferrer">
+            {t("addonLicenseLink")}
+          </a>
+        </Show>
         {licenseParts()[1]}
       </p>
 

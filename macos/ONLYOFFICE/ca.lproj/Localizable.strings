@@ -155,19 +155,19 @@
 "OK" = "D'ACORD";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE no pot obrir el fitxer de Signatura Digital. Prova d'obrir un altre fitxer.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center no pot obrir el fitxer de Signatura Digital. Prova d'obrir un altre fitxer.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE no pot obrir la clau privada. Prova d'obrir un altre fitxer.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center no pot obrir la clau privada. Prova d'obrir un altre fitxer.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "Plantilla de formulari de document ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "Plantilla de formulari de document McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "Formulari en línia que es pot omplir ONLYOFFICE";
+"ONLYOFFICE Fillable Online Form" = "Formulari en línia que es pot omplir McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "Formulari PDF ONLYOFFICE";
+"ONLYOFFICE Form Document" = "Formulari PDF McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "Plantilla de document OpenDocument";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "La vostra subscripció està a punt de caducar. \n(%d dies restants).\n\nTenim una oferta especial per a tu.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center no pot obrir el fitxer de Signatura Digital. Prova d'obrir un altre fitxer.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center no pot obrir la clau privada. Prova d'obrir un altre fitxer.";
+"Doc Center PDF Form" = "Formulari PDF McAllister Doc Center";

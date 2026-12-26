@@ -158,19 +158,19 @@
 "OK" = "حسنًا";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE غير قادر على فتح ملف التوقيع الرقمي. جرّب ملفًّا آخر.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center غير قادر على فتح ملف التوقيع الرقمي. جرّب ملفًّا آخر.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE غير قادر على فتح المفتاح الخاص، حاول فتح ملف آخر.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center غير قادر على فتح المفتاح الخاص، حاول فتح ملف آخر.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "قالب مستند ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "قالب مستند McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "نموذج ONLYOFFICE قابل للتعبئة عبر الإنترنت";
+"ONLYOFFICE Fillable Online Form" = "نموذج McAllister Doc Center قابل للتعبئة عبر الإنترنت";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "نموذج ONLYOFFICE PDF";
+"ONLYOFFICE Form Document" = "نموذج McAllister Doc Center PDF";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "مستند ليبري أوفس";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "اشتراكك على وشك الانتهاء\n(%d أيام متبقية).\n\nلدينا عرض خاص لك.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center غير قادر على فتح ملف التوقيع الرقمي. جرّب ملفًّا آخر.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center غير قادر على فتح المفتاح الخاص، حاول فتح ملف آخر.";
+"Doc Center PDF Form" = "نموذج McAllister Doc Center PDF";

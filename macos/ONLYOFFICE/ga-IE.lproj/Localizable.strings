@@ -155,19 +155,19 @@
 "OK" = "OK";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "Ní féidir le ONLYOFFICE an comhad Síniú Digiteach a oscailt. Bain triail as comhad eile a oscailt.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "Ní féidir le McAllister Doc Center an comhad Síniú Digiteach a oscailt. Bain triail as comhad eile a oscailt.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "Ní féidir le ONLYOFFICE an Eochair Phríobháideach a oscailt. Bain triail as comhad eile a oscailt.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "Ní féidir le McAllister Doc Center an Eochair Phríobháideach a oscailt. Bain triail as comhad eile a oscailt.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "Teimpléad foirme doiciméid ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "Teimpléad foirme doiciméid McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "Foirm ar líne inlíonta ONLYOFFICE";
+"ONLYOFFICE Fillable Online Form" = "Foirm ar líne inlíonta McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "Foirm PDF ONLYOFFICE";
+"ONLYOFFICE Form Document" = "Foirm PDF McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "Teimpléad doiciméad OpenDocument";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Tá do shíntiús ar tí dul in éag\n(%d lá fágtha).\n\nTá tairiscint speisialta againn duit.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "Ní féidir le McAllister Doc Center an comhad Síniú Digiteach a oscailt. Bain triail as comhad eile a oscailt.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "Ní féidir le McAllister Doc Center an Eochair Phríobháideach a oscailt. Bain triail as comhad eile a oscailt.";
+"Doc Center PDF Form" = "Foirm PDF McAllister Doc Center";

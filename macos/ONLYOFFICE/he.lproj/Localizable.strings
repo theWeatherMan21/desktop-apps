@@ -158,19 +158,19 @@
 "OK" = "אוקיי";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ל- ONLYOFFICE אין אפשרות לפתוח את קובץ החתימה הדיגיטלית. נסה לפתוח קובץ אחר.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ל- McAllister Doc Center אין אפשרות לפתוח את קובץ החתימה הדיגיטלית. נסה לפתוח קובץ אחר.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ל- ONLYOFFICE אין אפשרות לפתוח את המפתח הפרטי. נסה לפתוח קובץ אחר.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "ל- McAllister Doc Center אין אפשרות לפתוח את המפתח הפרטי. נסה לפתוח קובץ אחר.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "תבנית טופס מסמך ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "תבנית טופס מסמך McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "טופס מקוון למילוי ONLYOFFICE";
+"ONLYOFFICE Fillable Online Form" = "טופס מקוון למילוי McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "טופס ONLYOFFICE PDF";
+"ONLYOFFICE Form Document" = "טופס McAllister Doc Center PDF";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "תבנית מסמך OpenDocument";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "תוקף המנוי שלך עומד לפוג\n(%d ימים נותרו).\n\nיש לנו הצעה מיוחדת בשבילך.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "ל- McAllister Doc Center אין אפשרות לפתוח את קובץ החתימה הדיגיטלית. נסה לפתוח קובץ אחר.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "ל- McAllister Doc Center אין אפשרות לפתוח את המפתח הפרטי. נסה לפתוח קובץ אחר.";
+"Doc Center PDF Form" = "טופס McAllister Doc Center PDF";

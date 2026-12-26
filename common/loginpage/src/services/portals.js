@@ -57,7 +57,8 @@ if (typeof window !== "undefined") {
 }
 
 export function initPortals() {
-  const clouds = getExternalClouds();
+  const blocked = new Set(["onlyoffice", "box", "dropbox"]);
+  const clouds = getExternalClouds().filter((c) => !blocked.has((c?.provider || "").toLowerCase()));
   if (clouds.length) {
     setProviders(sortProviders(clouds));
     sendProviderList(clouds);

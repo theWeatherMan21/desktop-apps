@@ -158,19 +158,19 @@
 "OK" = "ٹھیک ہے";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE ڈیجیٹل دستخط فائل نہیں کھول سکتا۔ دوسری فائل کھولنے کی کوشش کریں۔";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center ڈیجیٹل دستخط فائل نہیں کھول سکتا۔ دوسری فائل کھولنے کی کوشش کریں۔";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE نجی کلید نہیں کھول سکتا۔ دوسری فائل کھولنے کی کوشش کریں۔";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center نجی کلید نہیں کھول سکتا۔ دوسری فائل کھولنے کی کوشش کریں۔";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE دستاویز فارم ٹیمپلیٹ";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center دستاویز فارم ٹیمپلیٹ";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE بھرنے کے قابل آن لائن فارم";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center بھرنے کے قابل آن لائن فارم";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE پی ڈی ایف فارم";
+"ONLYOFFICE Form Document" = "McAllister Doc Center پی ڈی ایف فارم";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "دستاویز دستاویز ٹیمپلیٹ کھولیں۔";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "آپ کی رکنیت ختم ہونے والی ہے۔\n(%d دن باقی ہیں)۔\n\nہمارے پاس آپ کے لیے ایک خصوصی پیشکش ہے۔";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center ڈیجیٹل دستخط فائل نہیں کھول سکتا۔ دوسری فائل کھولنے کی کوشش کریں۔";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center نجی کلید نہیں کھول سکتا۔ دوسری فائل کھولنے کی کوشش کریں۔";
+"Doc Center PDF Form" = "McAllister Doc Center پی ڈی ایف فارم";

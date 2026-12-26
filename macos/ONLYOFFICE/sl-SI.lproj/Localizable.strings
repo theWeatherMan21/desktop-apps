@@ -155,19 +155,19 @@
 "OK" = "V redu";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE ne more odpreti datoteke Digitalni podpis. Poskusi odpreti drugo datoteko.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center ne more odpreti datoteke Digitalni podpis. Poskusi odpreti drugo datoteko.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE ne more odpreti Zasebnega ključa.. Poskusi odpreti drugo datoteko.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center ne more odpreti Zasebnega ključa.. Poskusi odpreti drugo datoteko.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "Predloga obrazca dokumenta ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "Predloga obrazca dokumenta McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "Izpolnljiv spletni obrazec ONLYOFFICE";
+"ONLYOFFICE Fillable Online Form" = "Izpolnljiv spletni obrazec McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "PDF obrazec ONLYOFFICE";
+"ONLYOFFICE Form Document" = "PDF obrazec McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "OpenDocument predloga dokumenta";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Vaša naročnina bo potekla\n(še %d dni).\n\nZa vas imamo posebno ponudbo.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center ne more odpreti datoteke Digitalni podpis. Poskusi odpreti drugo datoteko.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center ne more odpreti Zasebnega ključa.. Poskusi odpreti drugo datoteko.";
+"Doc Center PDF Form" = "PDF obrazec McAllister Doc Center";

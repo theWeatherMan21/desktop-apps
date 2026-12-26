@@ -55,8 +55,6 @@ export default function Sidebar() {
       </Show>
       <MenuItem href="/" icon="#home" label={t("actHome")} end />
       <MenuItem href="/open" icon="#folder" label={t("actOpenLocal")} />
-      <MenuItem action="templates" href="/templates" icon="#templates" label={t("actTemplates")} />
-      <MenuItem action="clouds" href="/clouds" icon="#cloud" label={t("actClouds")} />
       <Show when={appliedUseAi()}>
         <MenuItem href="/aitools" onClick={clickAiTools} icon="#aitools" label={t("actAiTools", "AI Tools")} />
       </Show>

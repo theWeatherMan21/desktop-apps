@@ -155,19 +155,19 @@
 "OK" = "Labi";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE nevar atvērt Digitālā Paraksta failu. Mēģiniet atvērt citu failu.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center nevar atvērt Digitālā Paraksta failu. Mēģiniet atvērt citu failu.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE nevar atvērt Privāto Atslēgu. Mēģiniet atvērt citu failu.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center nevar atvērt Privāto Atslēgu. Mēģiniet atvērt citu failu.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE dokumenta veidlapas veidne";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center dokumenta veidlapas veidne";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE aizpildāma tiešsaistes veidlapa";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center aizpildāma tiešsaistes veidlapa";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE PDF veidlapa";
+"ONLYOFFICE Form Document" = "McAllister Doc Center PDF veidlapa";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "OpenDocument Dokumenta veidne";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Jūsu abonements tūlīt beigsies\n(palikušas %d dienas).\n\nMums jums ir īpašs piedāvājums.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center nevar atvērt Digitālā Paraksta failu. Mēģiniet atvērt citu failu.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center nevar atvērt Privāto Atslēgu. Mēģiniet atvērt citu failu.";
+"Doc Center PDF Form" = "McAllister Doc Center PDF veidlapa";

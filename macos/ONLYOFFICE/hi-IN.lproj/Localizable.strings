@@ -161,13 +161,13 @@
 "ONLYOFFICE can not open the Private Key. Try opening another file." = "ओनलीऑफिस निजी कुंजी को नहीं खोल सकता है। किसी अन्य फ़ाइल को खोलने का प्रयास करें।";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE डॉक्यूमेंट फ़ॉर्म टेम्प्लेट";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center डॉक्यूमेंट फ़ॉर्म टेम्प्लेट";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE भरने लायक ऑनलाइन फ़ॉर्म";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center भरने लायक ऑनलाइन फ़ॉर्म";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "पीडीएफ फॉर्म ONLYOFFICE";
+"ONLYOFFICE Form Document" = "पीडीएफ फॉर्म McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "ओपनडॉक्यूमेंट दस्तावेज़ टेम्पलेट";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "आपकी सदस्यता समाप्त होने वाली है\n(%d दिन बचे हैं)।\n\nहमारे पास आपके लिए एक विशेष ऑफर है।";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "ओनलीऑफिस डिजिटल हस्ताक्षर की फ़ाइल को नहीं खोल सकता है। किसी अन्य फ़ाइल को खोलने का प्रयास करें।";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "ओनलीऑफिस निजी कुंजी को नहीं खोल सकता है। किसी अन्य फ़ाइल को खोलने का प्रयास करें।";
+"Doc Center PDF Form" = "पीडीएफ फॉर्म McAllister Doc Center";

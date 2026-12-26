@@ -158,19 +158,19 @@
 "OK" = "OK";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE не може отворити фајл Дигиталног потписа. Покушајте отворити други фајл.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center не може отворити фајл Дигиталног потписа. Покушајте отворити други фајл.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE не може отворити Приватни кључ. Покушајте отворити други фајл.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center не може отворити Приватни кључ. Покушајте отворити други фајл.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE шаблон обрасца документа";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center шаблон обрасца документа";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE попуњавајући онлајн образац";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center попуњавајући онлајн образац";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE PDF образац";
+"ONLYOFFICE Form Document" = "McAllister Doc Center PDF образац";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "OpenDocument документ шаблон";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Ваша претплата ће ускоро да истекне\n(%d дана остало).\n\nИмамо специјалну понуду за вас.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center не може отворити фајл Дигиталног потписа. Покушајте отворити други фајл.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center не може отворити Приватни кључ. Покушајте отворити други фајл.";
+"Doc Center PDF Form" = "McAllister Doc Center PDF образац";

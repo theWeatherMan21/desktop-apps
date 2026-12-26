@@ -158,19 +158,19 @@
 "OK" = "Vale";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE non pode abrir o ficheiro de Sinaturas Dixitais. Intenta abrir outro ficheiro.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center non pode abrir o ficheiro de Sinaturas Dixitais. Intenta abrir outro ficheiro.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE non pode abrir a Clave Privada. Intenta abrir outro ficheiro.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center non pode abrir a Clave Privada. Intenta abrir outro ficheiro.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "Modelo de formulario de documento ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "Modelo de formulario de documento McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "Formulario en liña que se pode preencher ONLYOFFICE";
+"ONLYOFFICE Fillable Online Form" = "Formulario en liña que se pode preencher McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "Formulario PDF ONLYOFFICE";
+"ONLYOFFICE Form Document" = "Formulario PDF McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "Modelo do documento de OpenDocument";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "A túa subscrición está a piques de expirar\n(faltan %d días).\n\nTemos unha oferta especial para ti.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center non pode abrir o ficheiro de Sinaturas Dixitais. Intenta abrir outro ficheiro.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center non pode abrir a Clave Privada. Intenta abrir outro ficheiro.";
+"Doc Center PDF Form" = "Formulario PDF McAllister Doc Center";

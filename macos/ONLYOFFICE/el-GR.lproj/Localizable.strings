@@ -158,19 +158,19 @@
 "OK" = "Εντάξει";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "Το ONLYOFFICE δεν μπορεί να ανοίξει το αρχείο ψηφιακής υπογραφής. Δοκιμάστε να ανοίξετε ένα άλλο αρχείο.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "Το McAllister Doc Center δεν μπορεί να ανοίξει το αρχείο ψηφιακής υπογραφής. Δοκιμάστε να ανοίξετε ένα άλλο αρχείο.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "Το ONLYOFFICE δεν μπορεί να ανοίξει το ιδιωτικό κλειδί. Δοκιμάστε να ανοίξετε ένα άλλο αρχείο.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "Το McAllister Doc Center δεν μπορεί να ανοίξει το ιδιωτικό κλειδί. Δοκιμάστε να ανοίξετε ένα άλλο αρχείο.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "Πρότυπο φόρμας εγγράφου ONLYOFFICE";
+"ONLYOFFICE Document Form Template" = "Πρότυπο φόρμας εγγράφου McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "Φόρμα ηλεκτρονικής συμπλήρωσης ONLYOFFICE";
+"ONLYOFFICE Fillable Online Form" = "Φόρμα ηλεκτρονικής συμπλήρωσης McAllister Doc Center";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "Φόρμα PDF ONLYOFFICE";
+"ONLYOFFICE Form Document" = "Φόρμα PDF McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "Πρότυπο εγγράφου OpenDocument";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Η συνδρομή σας πρόκειται να λήξει\n(απομένουν %d ημέρες).\n\nΈχουμε μια ειδική προσφορά για εσάς.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "Το McAllister Doc Center δεν μπορεί να ανοίξει το αρχείο ψηφιακής υπογραφής. Δοκιμάστε να ανοίξετε ένα άλλο αρχείο.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "Το McAllister Doc Center δεν μπορεί να ανοίξει το ιδιωτικό κλειδί. Δοκιμάστε να ανοίξετε ένα άλλο αρχείο.";
+"Doc Center PDF Form" = "Φόρμα PDF McAllister Doc Center";

@@ -155,19 +155,19 @@
 "OK" = "Լավ";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE-ը չի կարող բացել Թվային ստորագրության ֆայլը։ Փորձեք բացել այլ ֆայլ։";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center-ը չի կարող բացել Թվային ստորագրության ֆայլը։ Փորձեք բացել այլ ֆայլ։";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE-ի չի կարող բացել Գաղտնի բանալին։ Փորձեք բացել այլ ֆայլ։";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center-ի չի կարող բացել Գաղտնի բանալին։ Փորձեք բացել այլ ֆայլ։";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE փաստաթղթի ձևի ձևանմուշ";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center փաստաթղթի ձևի ձևանմուշ";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE լրացվող առցանց ձև";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center լրացվող առցանց ձև";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE PDF Ֆորմ";
+"ONLYOFFICE Form Document" = "McAllister Doc Center PDF Ֆորմ";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "OpenDocument փաստաթղթի ձևանմուշ";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Ձեր բաժանորդագրության վավերականության ժամկետը սպառվել է;\n(մնացել է %d օր).\n\nՄենք Ձեզ համար ունենք հատուկ առաջարկ։";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center-ը չի կարող բացել Թվային ստորագրության ֆայլը։ Փորձեք բացել այլ ֆայլ։";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center-ի չի կարող բացել Գաղտնի բանալին։ Փորձեք բացել այլ ֆայլ։";
+"Doc Center PDF Form" = "McAllister Doc Center PDF Ֆորմ";

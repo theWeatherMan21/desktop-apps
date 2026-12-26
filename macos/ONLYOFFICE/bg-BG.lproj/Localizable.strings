@@ -155,19 +155,19 @@
 "OK" = "ОК";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE не може да отвори файла \"Дигитален подпис\". Опитайте да отворите друг файл.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center не може да отвори файла \"Дигитален подпис\". Опитайте да отворите друг файл.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE не може да отвори „Личен ключ“.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center не може да отвори „Личен ключ“.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE шаблон за формуляр за документ";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center шаблон за формуляр за документ";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE попълваем онлайн формуляр";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center попълваем онлайн формуляр";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "PDF формуляр ONLYOFFICE";
+"ONLYOFFICE Form Document" = "PDF формуляр McAllister Doc Center";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "OpenDocument Шаблон за документ";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Вашият абонамент изтича\n(остават %d дни).\n\nИмаме специална оферта за Вас.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center не може да отвори файла \"Дигитален подпис\". Опитайте да отворите друг файл.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center не може да отвори „Личен ключ“.";
+"Doc Center PDF Form" = "PDF формуляр McAllister Doc Center";

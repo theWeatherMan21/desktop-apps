@@ -155,19 +155,19 @@
 "OK" = "OK";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE kan ikke åpne filen for digital signatur. Prøv å åpne en annen fil.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center kan ikke åpne filen for digital signatur. Prøv å åpne en annen fil.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE kan ikke åpne den private nøkkelen. Prøv å åpne en annen fil.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center kan ikke åpne den private nøkkelen. Prøv å åpne en annen fil.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE-dokumentskjemamal";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center-dokumentskjemamal";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE-utfyllbart nettskjema";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center-utfyllbart nettskjema";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE PDF-skjema";
+"ONLYOFFICE Form Document" = "McAllister Doc Center PDF-skjema";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "OpenDocument dokumentmal";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Abonnementet ditt er i ferd med å utløpe\n(%d dager igjen).\n\nVi har et spesialtilbud til deg.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center kan ikke åpne filen for digital signatur. Prøv å åpne en annen fil.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center kan ikke åpne den private nøkkelen. Prøv å åpne en annen fil.";
+"Doc Center PDF Form" = "McAllister Doc Center PDF-skjema";

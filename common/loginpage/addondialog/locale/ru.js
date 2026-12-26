@@ -1,7 +1,7 @@
 export default {
   addonTitle: "Выйдите за рамки стандартного редактирования с AI Tools",
   addonDescr:
-    "Экономьте время и усилия при работе в ONLYOFFICE Docs с дополнительным слоем для документов, таблиц, презентаций и PDF-файлов.",
+    "Экономьте время и усилия при работе в McAllister Doc Center с дополнительным слоем для документов, таблиц, презентаций и PDF-файлов.",
   addonSlide1:
     "Работайте быстрее во всех редакторах, используя ИИ в файлах любого типа, с пользовательскими провайдерами, MCP и веб-поиском.",
   addonSlide2:
@@ -20,9 +20,7 @@ export default {
   addonLicenseLink: "Лицензионное соглашение",
   addonBtnLater: "Может быть, позже",
   addonBtnInstall: "Принять и установить",
-  addonDontShow: "Больше не показывать ONLYOFFICE AI Tools",
-  addonInstallingTitle: "ONLYOFFICE AI Tools",
-  addonInstalling: "Установка...",
+  addonDontShow: "Больше не показывать AI Tools",  addonInstallingTitle: "AI Tools",  addonInstalling: "Установка...",
   addonDownloading: "Загрузка...",
   addonInstalledTitle: "Успешно установлено",
   addonRestartNeeded: "Необходимо перезапустить приложение",

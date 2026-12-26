@@ -38,7 +38,7 @@
 "new-spreadsheet" = "New spreadsheet";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE PDF Form";
+"ONLYOFFICE Form Document" = "Doc Center PDF Form";
 
 /* No comment provided by engineer. */
 "OpenOffice Document" = "OpenDocument Text File";
@@ -82,3 +82,4 @@
 /* No comment provided by engineer. */
 "XML Paper Specification" = "OpenXPS Document";
 
+"Doc Center PDF Form" = "Doc Center PDF Form";

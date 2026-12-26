@@ -158,19 +158,19 @@
 "OK" = "Tamam";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE Elektronik İmza dosyasını açamıyor. Başka bir dosya açmayı deneyin.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center Elektronik İmza dosyasını açamıyor. Başka bir dosya açmayı deneyin.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE Özel Anahtar dosyasını açamıyor. Başka bir dosya açmayı deneyin.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center Özel Anahtar dosyasını açamıyor. Başka bir dosya açmayı deneyin.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE Belge Formu Şablonu";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center Belge Formu Şablonu";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE Doldurulabilir Çevrimiçi Form";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center Doldurulabilir Çevrimiçi Form";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE PDF Formu";
+"ONLYOFFICE Form Document" = "Doc Center PDF Formu";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "OpenDocument Belge Şablonu";
@@ -331,3 +331,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "Aboneliğinizin süresi dolmak üzere\n(%d gün kaldı).\n\nSize özel bir teklifimiz var.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center Elektronik İmza dosyasını açamıyor. Başka bir dosya açmayı deneyin.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center Özel Anahtar dosyasını açamıyor. Başka bir dosya açmayı deneyin.";
+"Doc Center PDF Form" = "Doc Center PDF Formu";

@@ -155,19 +155,19 @@
 "OK" = "확인";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "ONLYOFFICE에서 해당 디지털 서명 파일을 열 수 없습니다. 다른 파일을 열어보십시오.";
+"ONLYOFFICE can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center에서 해당 디지털 서명 파일을 열 수 없습니다. 다른 파일을 열어보십시오.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE can not open the Private Key. Try opening another file." = "ONLYOFFICE에서 해당 개인 키를 열 수 없습니다. 다른 파일을 열어보십시오.";
+"ONLYOFFICE can not open the Private Key. Try opening another file." = "McAllister Doc Center에서 해당 개인 키를 열 수 없습니다. 다른 파일을 열어보십시오.";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Document Form Template" = "ONLYOFFICE 문서 양식 템플릿";
+"ONLYOFFICE Document Form Template" = "McAllister Doc Center 문서 양식 템플릿";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Fillable Online Form" = "ONLYOFFICE 온라인 양식 작성";
+"ONLYOFFICE Fillable Online Form" = "McAllister Doc Center 온라인 양식 작성";
 
 /* No comment provided by engineer. */
-"ONLYOFFICE Form Document" = "ONLYOFFICE PDF 양식";
+"ONLYOFFICE Form Document" = "McAllister Doc Center PDF 양식";
 
 /* No comment provided by engineer. */
 "OpenDocument Document Template" = "OpenDocument 문서 템플릿";
@@ -328,3 +328,6 @@
 /* No comment provided by engineer. */
 "Your subscription is about to expire\n(%d days left).\n\nWe have a special offer for you." = "정액제가 곧 만료됩니다\n(%d일 남았습니다).\n\n고객님을 위해 스페셜 오퍼를 준비했습니다.";
 
+"McAllister Doc Center can not open the Digital Signature file. Try opening another file." = "McAllister Doc Center에서 해당 디지털 서명 파일을 열 수 없습니다. 다른 파일을 열어보십시오.";
+"McAllister Doc Center can not open the Private Key. Try opening another file." = "McAllister Doc Center에서 해당 개인 키를 열 수 없습니다. 다른 파일을 열어보십시오.";
+"Doc Center PDF Form" = "McAllister Doc Center PDF 양식";
