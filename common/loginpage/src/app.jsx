@@ -1,5 +1,5 @@
 import { Show, For, lazy, createEffect, createSignal, onMount } from "solid-js";
-import { HashRouter, useLocation } from "@solidjs/router";
+import { HashRouter, Navigate, useLocation } from "@solidjs/router";
 import Sidebar from "./shell/Sidebar";
 import About from "./routes/about/index.jsx";
 import { PluginModal } from "@/components/plugin-modal/PluginModal";
@@ -99,6 +99,7 @@ const routes = [
     path: "/settings",
     component: lazy(() => import("./routes/settings/layout.jsx")),
     children: [
+      { path: "/", component: () => <Navigate href="/settings/general" /> },
       { path: "/general", component: lazy(() => import("./routes/settings/general/index.jsx")) },
       { path: "/appearance", component: lazy(() => import("./routes/settings/appearance/index.jsx")) },
       { path: "/view", component: lazy(() => import("./routes/settings/view/index.jsx")) },

@@ -41,7 +41,11 @@ export function normalizeFontValue(val) {
 }
 
 export const defaultDocCenterPrefs = Object.freeze({
-  // 1. General & Typography
+  // 1. General & Separate CN/EN Typography
+  defaultCnFont: "Microsoft YaHei",
+  defaultCnFontSize: "10.5",
+  defaultEnFont: "Calibri",
+  defaultEnFontSize: "11",
   defaultFont: "Calibri",
   defaultFontSize: "11",
   chineseFontSizes: true,
@@ -159,7 +163,7 @@ export function mergeWithDefaults(parsed) {
     if (raw === undefined || raw === null) continue;
     if (raw === "undefined" || raw === "null") continue;
     if (!ALLOW_EMPTY_KEYS.has(key) && typeof raw === "string" && raw.trim() === "") continue;
-    if (key === "defaultFont") {
+    if (key === "defaultFont" || key === "defaultCnFont") {
       merged[key] = normalizeFontValue(String(raw));
     } else if (typeof defaultSettings[key] === "boolean") {
       merged[key] = Boolean(raw);
@@ -194,7 +198,7 @@ batch(() => {
       (!ALLOW_EMPTY_KEYS.has(key) && typeof cur === "string" && cur.trim() === "");
     if (invalid) {
       setSettings(key, defaultDocCenterPrefs[key]);
-    } else if (key === "defaultFont" && FONT_VALUE_MIGRATION[cur]) {
+    } else if ((key === "defaultFont" || key === "defaultCnFont") && FONT_VALUE_MIGRATION[cur]) {
       setSettings(key, FONT_VALUE_MIGRATION[cur]);
     }
   }

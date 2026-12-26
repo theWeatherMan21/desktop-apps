@@ -387,7 +387,7 @@ export function initSettingsSync() {
         for (const key of DOC_CENTER_PREF_KEYS) {
           const val = remotePrefs[key];
           if (val !== undefined && val !== null && val !== "undefined" && val !== "null") {
-            setSettings(key, key === "defaultFont" ? normalizeFontValue(String(val)) : val);
+            setSettings(key, (key === "defaultFont" || key === "defaultCnFont") ? normalizeFontValue(String(val)) : val);
           } else if (
             settings[key] === undefined ||
             settings[key] === null ||

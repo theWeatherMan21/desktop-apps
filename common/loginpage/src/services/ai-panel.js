@@ -145,7 +145,7 @@ export function initAiPanel() {
       setPluginSectionsDisabled(msg.id, false);
       // window.location.hash = "#/settings/general";
     } else if (msg.type === "settings:open") {
-      window.location.hash = "#/settings";
+      window.location.hash = "#/settings/general";
     } else if (msg.type === "expand") {
       closeSidePanel();
       setAichat("expanded",true);

@@ -219,6 +219,30 @@
   display: none;
 }
 
+.fontPreviewBox {
+  margin: 4px 0 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px dashed var(--border-divider);
+  background: var(--background-action-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fontPreviewLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.03em;
+}
+
+.fontPreviewText {
+  line-height: 1.55;
+  color: var(--text-normal);
+  word-break: break-word;
+}
+
 /* Keep legacy class aliases for any plugin page */
 .fieldRow { composes: row; }
 .fieldRowAuto { composes: rowAuto; }

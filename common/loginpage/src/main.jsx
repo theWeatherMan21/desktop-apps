@@ -32,10 +32,12 @@ document.getElementById("wrap").ondragover = function (e) {
   return false;
 };
 
-onNativeMessage((cmd) => {
+onNativeMessage((cmd, param) => {
   if (cmd === "app:ready") {
     const mask = document.getElementById("loading-mask");
     if (mask) mask.style.display = "none";
+  } else if (cmd === "panel:select" && param === "settings") {
+    window.location.hash = "#/settings/general";
   }
 });
 
