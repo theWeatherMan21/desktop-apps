@@ -5,12 +5,13 @@ import { settings, setSettings } from "@/stores/settings";
 import { systemThemeEnabled } from "@/services/settings-sync";
 import styles from "../general/index.module.css";
 
-const ZOOM_OPTIONS = ["75", "85", "100", "115", "125", "150", "200"].map((z) => ({
-  value: z,
-  label: `${z}%`,
-}));
+const ZOOM_PRESETS = ["70", "80", "90", "100", "110", "120", "150", "175", "200"];
 
 export default function AppearanceSettings() {
+  const zoomOptions = createMemo(() => [
+    { value: "-3", label: t("settZoomLastUsed", "Last used") },
+    ...ZOOM_PRESETS.map((z) => ({ value: z, label: `${z}%` })),
+  ]);
   const themeOptions = createMemo(() =>
     [
       systemThemeEnabled() && { value: "theme-system", label: t("settOptThemeSystem") },
@@ -84,7 +85,7 @@ export default function AppearanceSettings() {
           <span class={styles.fieldLabel}>{t("settDefaultZoom", "Default zoom")}</span>
           <div class={styles.fieldControl}>
             <Select
-              options={ZOOM_OPTIONS}
+              options={zoomOptions()}
               value={String(settings.defaultZoom)}
               onChange={(v) => setSettings("defaultZoom", v)}
               disallowEmptySelection

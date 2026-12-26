@@ -9,7 +9,8 @@ import {
 } from "@/stores/settings";
 import { getPluginSettings } from "@/stores/plugin-settings";
 import { onNativeMessage } from "@/sdk/events";
-import { applyLocale, getTranslationFor, isRTL } from "@/services/l10n";
+import { applyLocale, getTranslationFor, isRTL, t } from "@/services/l10n";
+import { showToast } from "@/components/toast/toastutil";
 import { command } from "@/sdk/bridge";
 import { htmlDecode } from "@/utils/html";
 import { sendPluginSettings } from "@/services/ai-panel";
@@ -141,6 +142,7 @@ export function resetDocCenterDefaults() {
   });
   applyThemeToDom(settDefs.THEME_ID_DEFAULT_LIGHT);
   setIsOptsChanged(true);
+  showToast(t("settResetToast", "Defaults restored. Click Apply to save."));
 }
 
 function buildDocCenterPrefsPayload() {
@@ -275,6 +277,7 @@ export function initSettingsSync() {
 
     setAppliedUseAi(settings.useai);
     setIsOptsChanged(false);
+    showToast(t("settSavedToast", "Settings saved and synced to open editors."));
   };
 
   const unsub = onNativeMessage((msgCmd, param) => {

@@ -807,6 +807,23 @@ public:
                                         [[NSUserDefaults standardUserDefaults] synchronize];
                                         [[ASCEditorJSVariables instance] setVariable:@"docCenterPrefs" withObject:dcPrefs];
                                         [[ASCEditorJSVariables instance] apply];
+
+                                        // Live-broadcast updated Doc Center preferences to all open editor windows/tabs
+                                        NSDictionary * livePayload = @{@"docCenterPrefs": dcPrefs};
+                                        std::wstring dcParams = [[livePayload jsonString] stdwstring];
+                                        for (int uuid : appManager->GetViewsId()) {
+                                            CCefView * cef = appManager->GetViewById(uuid);
+                                            if (cef && cef->GetType() == cvwtEditor) {
+                                                NSEditorApi::CAscExecCommandJS * pCmd = new NSEditorApi::CAscExecCommandJS;
+                                                pCmd->put_FrameName(L"frameEditor");
+                                                pCmd->put_Command(L"renderervars:changed");
+                                                pCmd->put_Param(dcParams);
+
+                                                NSEditorApi::CAscMenuEvent * pEv = new NSEditorApi::CAscMenuEvent(ASC_MENU_EVENT_TYPE_CEF_EXECUTE_COMMAND_JS);
+                                                pEv->m_pData = pCmd;
+                                                cef->Apply(pEv);
+                                            }
+                                        }
                                     }
                                 }
 
