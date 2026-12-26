@@ -7,6 +7,7 @@ import {
   defaultDocCenterPrefs,
   DOC_CENTER_PREF_KEYS,
   normalizeFontValue,
+  mergeWithDefaults,
 } from "@/stores/settings";
 import { getPluginSettings } from "@/stores/plugin-settings";
 import { onNativeMessage } from "@/sdk/events";
@@ -144,6 +145,55 @@ export function resetDocCenterDefaults() {
   applyThemeToDom(settDefs.THEME_ID_DEFAULT_LIGHT);
   setIsOptsChanged(true);
   showToast(t("settResetToast", "Defaults restored. Click Apply to save."));
+}
+
+export function exportSettingsJson() {
+  const payload = {
+    app: "McAllister Doc Center",
+    exportedAt: new Date().toISOString(),
+    theme: settings.theme,
+    launchMode: settings.launchMode,
+    spellCheck: settings.spellCheck,
+    gpuMode: settings.gpuMode,
+    docCenterPrefs: buildDocCenterPrefsPayload(),
+  };
+  return JSON.stringify(payload, null, 2);
+}
+
+export function importSettingsJson(jsonText) {
+  try {
+    const parsed = JSON.parse(jsonText);
+    const source =
+      parsed && typeof parsed === "object"
+        ? {
+            theme: parsed.theme,
+            launchMode: parsed.launchMode,
+            spellCheck: parsed.spellCheck,
+            gpuMode: parsed.gpuMode,
+            ...(parsed.docCenterPrefs && typeof parsed.docCenterPrefs === "object"
+              ? parsed.docCenterPrefs
+              : parsed),
+          }
+        : null;
+    if (!source) throw new Error("Invalid JSON");
+    const merged = mergeWithDefaults(source);
+    batch(() => {
+      for (const key of DOC_CENTER_PREF_KEYS) {
+        setSettings(key, merged[key]);
+      }
+      if (parsed.theme) setSettings("theme", merged.theme);
+      if (parsed.launchMode) setSettings("launchMode", merged.launchMode);
+      if (parsed.spellCheck) setSettings("spellCheck", merged.spellCheck);
+      if (parsed.gpuMode !== undefined) setSettings("gpuMode", merged.gpuMode);
+    });
+    applyThemeToDom(settings.theme);
+    setIsOptsChanged(true);
+    showToast(t("settImportOk", "Settings imported. Click Apply to sync."));
+    return true;
+  } catch {
+    showToast(t("settImportFail", "Invalid settings JSON file."));
+    return false;
+  }
 }
 
 function buildDocCenterPrefsPayload() {

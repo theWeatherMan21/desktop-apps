@@ -8,10 +8,6 @@ import styles from "../general/index.module.css";
 const ZOOM_PRESETS = ["70", "80", "90", "100", "110", "120", "150", "175", "200"];
 
 export default function AppearanceSettings() {
-  const zoomOptions = createMemo(() => [
-    { value: "-3", label: t("settZoomLastUsed", "Last used") },
-    ...ZOOM_PRESETS.map((z) => ({ value: z, label: `${z}%` })),
-  ]);
   const themeOptions = createMemo(() =>
     [
       systemThemeEnabled() && { value: "theme-system", label: t("settOptThemeSystem") },
@@ -36,6 +32,11 @@ export default function AppearanceSettings() {
     { value: "300", label: "300%" },
   ]);
 
+  const zoomOptions = createMemo(() => [
+    { value: "-3", label: t("settZoomLastUsed", "Last used") },
+    ...ZOOM_PRESETS.map((z) => ({ value: z, label: `${z}%` })),
+  ]);
+
   const tabStyleOptions = createMemo(() => [
     { value: "fill", label: t("settTabStyleFill", "Fill") },
     { value: "line", label: t("settTabStyleLine", "Underline") },
@@ -48,30 +49,18 @@ export default function AppearanceSettings() {
 
   return (
     <div class={styles.page}>
-      <div class={styles.form}>
-        <div class={styles.fieldRow}>
-          <span class={styles.fieldLabel}>{t("settUITheme")}</span>
-          <div class={styles.fieldControl}>
-            <Select
-              options={themeOptions()}
-              value={settings.theme}
-              onChange={(v) => setSettings("theme", v)}
-              disallowEmptySelection
-            >
-              <Select.Trigger class={styles.fullWidth} />
-              <Select.Content />
-            </Select>
-          </div>
+      <section class={styles.card}>
+        <div class={styles.cardHeader}>
+          <h2 class={styles.cardTitle}>{t("settCardTheme", "Theme & Scaling")}</h2>
         </div>
-
-        <Show when={settings.scaling}>
-          <div class={styles.fieldRow}>
-            <span class={styles.fieldLabel}>{t("settScaling")} *</span>
+        <div class={styles.cardBody}>
+          <div class={styles.row}>
+            <span class={styles.rowLabelBlock}>{t("settUITheme")}</span>
             <div class={styles.fieldControl}>
               <Select
-                options={scalingOptions()}
-                value={settings.scaling}
-                onChange={(v) => setSettings("scaling", v)}
+                options={themeOptions()}
+                value={settings.theme ?? "theme-white"}
+                onChange={(v) => setSettings("theme", v)}
                 disallowEmptySelection
               >
                 <Select.Trigger class={styles.fullWidth} />
@@ -79,147 +68,146 @@ export default function AppearanceSettings() {
               </Select>
             </div>
           </div>
-        </Show>
 
-        <div class={styles.fieldRow}>
-          <span class={styles.fieldLabel}>{t("settDefaultZoom", "Default zoom")}</span>
-          <div class={styles.fieldControl}>
-            <Select
-              options={zoomOptions()}
-              value={String(settings.defaultZoom ?? defaultDocCenterPrefs.defaultZoom)}
-              onChange={(v) => setSettings("defaultZoom", v)}
-              disallowEmptySelection
-            >
-              <Select.Trigger class={styles.fullWidth} />
-              <Select.Content />
-            </Select>
+          <div class={styles.rowAuto}>
+            <label for="chb-dark-canvas" class={styles.rowLabelBlock}>
+              {t("settDarkCanvas", "Use dark document canvas in dark mode")}
+              <span class={styles.rowDesc}>{t("settDarkCanvasDesc", "When off, pages stay white like MS Word even with dark chrome.")}</span>
+            </label>
+            <Switch
+              id="chb-dark-canvas"
+              checked={!!settings.darkContentCanvas}
+              onChange={(v) => setSettings("darkContentCanvas", v)}
+            />
+          </div>
+
+          <Show when={settings.scaling}>
+            <div class={styles.row}>
+              <span class={styles.rowLabelBlock}>{t("settScaling")} *</span>
+              <div class={styles.fieldControl}>
+                <Select
+                  options={scalingOptions()}
+                  value={settings.scaling ?? "auto"}
+                  onChange={(v) => setSettings("scaling", v)}
+                  disallowEmptySelection
+                >
+                  <Select.Trigger class={styles.fullWidth} />
+                  <Select.Content />
+                </Select>
+              </div>
+            </div>
+          </Show>
+
+          <div class={styles.row}>
+            <span class={styles.rowLabelBlock}>{t("settDefaultZoom", "Default zoom")}</span>
+            <div class={styles.fieldControl}>
+              <Select
+                options={zoomOptions()}
+                value={String(settings.defaultZoom ?? defaultDocCenterPrefs.defaultZoom)}
+                onChange={(v) => setSettings("defaultZoom", v)}
+                disallowEmptySelection
+              >
+                <Select.Trigger class={styles.fullWidth} />
+                <Select.Content />
+              </Select>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class={styles.fieldRow}>
-          <span class={styles.fieldLabel}>{t("settTabStyle", "Tab style")}</span>
-          <div class={styles.fieldControl}>
-            <Select
-              options={tabStyleOptions()}
-              value={settings.tabStyle ?? defaultDocCenterPrefs.tabStyle}
-              onChange={(v) => setSettings("tabStyle", v)}
-              disallowEmptySelection
-            >
-              <Select.Trigger class={styles.fullWidth} />
-              <Select.Content />
-            </Select>
+      <section class={styles.card}>
+        <div class={styles.cardHeader}>
+          <h2 class={styles.cardTitle}>{t("settCardRibbon", "Ribbon & Layout")}</h2>
+        </div>
+        <div class={styles.cardBody}>
+          <div class={styles.row}>
+            <span class={styles.rowLabelBlock}>{t("settTabStyle", "Tab style")}</span>
+            <div class={styles.fieldControl}>
+              <Select
+                options={tabStyleOptions()}
+                value={settings.tabStyle ?? defaultDocCenterPrefs.tabStyle}
+                onChange={(v) => setSettings("tabStyle", v)}
+                disallowEmptySelection
+              >
+                <Select.Trigger class={styles.fullWidth} />
+                <Select.Content />
+              </Select>
+            </div>
+          </div>
+
+          <div class={styles.row}>
+            <span class={styles.rowLabelBlock}>{t("settTabBg", "Tab background")}</span>
+            <div class={styles.fieldControl}>
+              <Select
+                options={tabBgOptions()}
+                value={settings.tabBackground ?? defaultDocCenterPrefs.tabBackground}
+                onChange={(v) => setSettings("tabBackground", v)}
+                disallowEmptySelection
+              >
+                <Select.Trigger class={styles.fullWidth} />
+                <Select.Content />
+              </Select>
+            </div>
+          </div>
+
+          <div class={styles.rowAuto}>
+            <label for="chb-compact-tb" class={styles.rowLabelBlock}>
+              {t("settCompactToolbar", "Use compact ribbon toolbar")}
+              <span class={styles.rowDesc}>{t("settCompactToolbarDesc", "Reduces ribbon height to show more content rows.")}</span>
+            </label>
+            <Switch
+              id="chb-compact-tb"
+              checked={!!settings.compactToolbar}
+              onChange={(v) => setSettings("compactToolbar", v)}
+            />
+          </div>
+
+          <div class={styles.rowAuto}>
+            <label for="chb-left-bar" class={styles.rowLabelBlock}>
+              {t("settShowEditorLeftBar", "Show editor left icon sidebar")}
+              <span class={styles.rowDesc}>
+                {t("settShowEditorLeftBarDesc", "Hidden by default for a wider MS Office-style canvas. Cmd+F opens floating search.")}
+              </span>
+            </label>
+            <Switch
+              id="chb-left-bar"
+              checked={!!settings.showEditorLeftBar}
+              onChange={(v) => setSettings("showEditorLeftBar", v)}
+            />
           </div>
         </div>
+      </section>
 
-        <div class={styles.fieldRow}>
-          <span class={styles.fieldLabel}>{t("settTabBg", "Tab background")}</span>
-          <div class={styles.fieldControl}>
-            <Select
-              options={tabBgOptions()}
-              value={settings.tabBackground ?? defaultDocCenterPrefs.tabBackground}
-              onChange={(v) => setSettings("tabBackground", v)}
-              disallowEmptySelection
-            >
-              <Select.Trigger class={styles.fullWidth} />
-              <Select.Content />
-            </Select>
+      <section class={styles.card}>
+        <div class={styles.cardHeader}>
+          <h2 class={styles.cardTitle}>{t("settCardQat", "Quick Access Toolbar")}</h2>
+          <span class={styles.cardSubtitle}>{t("settCardQatSub", "Choose buttons shown in the title bar")}</span>
+        </div>
+        <div class={styles.cardBody}>
+          <div class={styles.inlineGrid2}>
+            <div class={styles.rowAuto}>
+              <label for="qat-save" class={styles.rowLabelBlock}>{t("settQatSave", "Save")}</label>
+              <Switch id="qat-save" checked={settings.qatSave !== false} onChange={(v) => setSettings("qatSave", v)} />
+            </div>
+            <div class={styles.rowAuto}>
+              <label for="qat-undo" class={styles.rowLabelBlock}>{t("settQatUndo", "Undo")}</label>
+              <Switch id="qat-undo" checked={settings.qatUndo !== false} onChange={(v) => setSettings("qatUndo", v)} />
+            </div>
+            <div class={styles.rowAuto}>
+              <label for="qat-redo" class={styles.rowLabelBlock}>{t("settQatRedo", "Redo")}</label>
+              <Switch id="qat-redo" checked={settings.qatRedo !== false} onChange={(v) => setSettings("qatRedo", v)} />
+            </div>
+            <div class={styles.rowAuto}>
+              <label for="qat-print" class={styles.rowLabelBlock}>{t("settQatPrint", "Print")}</label>
+              <Switch id="qat-print" checked={settings.qatPrint !== false} onChange={(v) => setSettings("qatPrint", v)} />
+            </div>
+            <div class={styles.rowAuto}>
+              <label for="qat-qprint" class={styles.rowLabelBlock}>{t("settQatQuickPrint", "Quick Print")}</label>
+              <Switch id="qat-qprint" checked={!!settings.qatQuickPrint} onChange={(v) => setSettings("qatQuickPrint", v)} />
+            </div>
           </div>
         </div>
-
-        <div class={styles.divider} />
-        <h2 class={styles.sectionTitle}>{t("settSectionEditorView", "Editor Display Options")}</h2>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-left-bar" class={styles.fieldLabelBlock}>
-            {t("settShowEditorLeftBar", "Show editor left icon sidebar")}
-            <span class={styles.fieldDescription}>
-              {t("settShowEditorLeftBarDesc", "Hidden by default for a wider MS Office-style canvas. Cmd+F opens floating search.")}
-            </span>
-          </label>
-          <Switch
-            id="chb-left-bar"
-            checked={!!settings.showEditorLeftBar}
-            onChange={(v) => setSettings("showEditorLeftBar", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-gridlines" class={styles.fieldLabelBlock}>
-            {t("settShowGridlines", "Show gridlines")}
-          </label>
-          <Switch
-            id="chb-gridlines"
-            checked={settings.showGridlines !== false}
-            onChange={(v) => setSettings("showGridlines", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-headings" class={styles.fieldLabelBlock}>
-            {t("settShowHeadings", "Show row and column headings")}
-          </label>
-          <Switch
-            id="chb-headings"
-            checked={settings.showHeadings !== false}
-            onChange={(v) => setSettings("showHeadings", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-formulabar" class={styles.fieldLabelBlock}>
-            {t("settShowFormulaBar", "Show formula bar")}
-          </label>
-          <Switch
-            id="chb-formulabar"
-            checked={settings.showFormulaBar !== false}
-            onChange={(v) => setSettings("showFormulaBar", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-zeros" class={styles.fieldLabelBlock}>
-            {t("settShowZeros", "Show a zero in cells that have zero value")}
-          </label>
-          <Switch
-            id="chb-zeros"
-            checked={settings.showZeros !== false}
-            onChange={(v) => setSettings("showZeros", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-hscroll" class={styles.fieldLabelBlock}>
-            {t("settShowHScroll", "Show horizontal scrollbar")}
-          </label>
-          <Switch
-            id="chb-hscroll"
-            checked={settings.showHScroll !== false}
-            onChange={(v) => setSettings("showHScroll", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-vscroll" class={styles.fieldLabelBlock}>
-            {t("settShowVScroll", "Show vertical scrollbar")}
-          </label>
-          <Switch
-            id="chb-vscroll"
-            checked={settings.showVScroll !== false}
-            onChange={(v) => setSettings("showVScroll", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-smooth-scroll" class={styles.fieldLabelBlock}>
-            {t("settSmoothScroll", "Enable smooth scrolling")}
-          </label>
-          <Switch
-            id="chb-smooth-scroll"
-            checked={settings.smoothScroll !== false}
-            onChange={(v) => setSettings("smoothScroll", v)}
-          />
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

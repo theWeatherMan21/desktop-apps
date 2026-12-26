@@ -1,36 +1,108 @@
 .page {
-  max-width: 620px;
+  max-width: 720px;
   margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   position: relative;
 }
 
-.fieldRow {
-  display: grid;
-  grid-template-columns: minmax(150px,180px) 1fr;
-  align-items: center;
-  height: 36px;
-  gap: 64px;
+.card {
+  border: 1px solid var(--border-divider);
+  border-radius: 10px;
+  background: var(--background-normal, rgba(127, 127, 127, 0.03));
+  overflow: hidden;
 }
 
-.fieldLabel {
-  font-family: var(--font-family-base-custom, var(--font-family-base)), Arial, Helvetica, "Helvetica Neue", sans-serif;
-  font-weight: 400;
-  font-size: 14px;
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 10px;
+  border-bottom: 1px solid var(--border-divider);
+  background: rgba(127, 127, 127, 0.04);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
   line-height: 18px;
   color: var(--text-normal);
+  letter-spacing: 0.01em;
+}
+
+.cardSubtitle {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 18px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.14);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.rowAuto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.14);
+}
+
+.rowAuto:last-child {
+  border-bottom: none;
+}
+
+.rowLabelBlock {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13.5px;
+  line-height: 19px;
+  color: var(--text-normal);
+}
+
+.rowDesc {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-tertiary);
 }
 
 .fieldControl {
   min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
 
   > * {
     width: 100%;
+    max-width: 300px;
   }
 }
 
@@ -38,80 +110,29 @@
   width: 100%;
 }
 
-.formHeader {
-  display: flex;
-  justify-content: flex-end;
+.inlineGrid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+}
+
+.inlineGrid2 .rowAuto {
+  border-bottom: 1px solid rgba(127, 127, 127, 0.12);
 }
 
 .resetLink {
-  position: absolute;
-  top: 12px;
   background: none;
   border: none;
   padding: 0;
-  font-size: 14px;
-  line-height: 18px;
-  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  color: #2563eb;
   cursor: pointer;
-  text-decoration: none;
+  white-space: nowrap;
+
   &:hover {
     text-decoration: underline;
   }
-}
-
-.divider {
-  /* width: 560px; */
-  height: 1px;
-  background: var(--border-divider);
-  flex-shrink: 0;
-}
-
-.fieldRowAuto {
-  display: flex;
-  align-items: flex-start;
-  /* width: 560px; */
-  gap: 64px;
-}
-
-.fieldLabelBlock {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.fieldDescription {
-  color: var(--text-tertiary);
-}
-
-.fieldControlEnd {
-  /* flex: 1; */
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-}
-
-.switchLabel {
-  display: flex;
-  flex-direction: column;
-}
-
-.restartNotice {
-  margin: 0;
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--text-secondary);
-}
-
-.sectionTitle {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 18px;
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
-  margin: 4px 0 -8px;
 }
 
 .folderRow {
@@ -119,6 +140,8 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
+  width: 100%;
+  max-width: 360px;
 }
 
 .folderInput {
@@ -131,21 +154,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 14px;
-  border: 1px solid var(--border-divider);
-  border-radius: 6px;
-  background: var(--background-normal, transparent);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.14);
+}
+
+.pluginCard:last-child {
+  border-bottom: none;
 }
 
 .pluginMeta {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
 }
 
 .pluginName {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--text-normal);
 }
@@ -158,10 +183,46 @@
 
 .pluginBadge {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 3px 10px;
   border-radius: 999px;
-  color: #166534;
+  color: #15803d;
   background: #dcfce7;
 }
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.noteBanner {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-secondary);
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-divider);
+  flex-shrink: 0;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+/* Keep legacy class aliases for any plugin page */
+.fieldRow { composes: row; }
+.fieldRowAuto { composes: rowAuto; }
+.fieldLabel { composes: rowLabelBlock; }
+.fieldLabelBlock { composes: rowLabelBlock; }
+.fieldDescription { composes: rowDesc; }
+.sectionTitle { composes: cardTitle; }

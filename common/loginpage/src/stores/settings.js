@@ -41,12 +41,28 @@ export function normalizeFontValue(val) {
 }
 
 export const defaultDocCenterPrefs = Object.freeze({
+  // 1. General & Typography
   defaultFont: "Calibri",
   defaultFontSize: "11",
+  chineseFontSizes: true,
+  fontRenderMode: "1",
+  fontCacheMode: true,
   unit: "cm",
+
+  // 2. Appearance, Ribbon & Quick Access Toolbar
   defaultZoom: "100",
+  darkContentCanvas: false,
+  compactToolbar: false,
   tabStyle: "fill",
   tabBackground: "toolbar",
+  showEditorLeftBar: false,
+  qatSave: true,
+  qatUndo: true,
+  qatRedo: true,
+  qatPrint: true,
+  qatQuickPrint: false,
+
+  // 3. View & Display
   showGridlines: true,
   showHeadings: true,
   showFormulaBar: true,
@@ -54,11 +70,26 @@ export const defaultDocCenterPrefs = Object.freeze({
   showHScroll: true,
   showVScroll: true,
   smoothScroll: true,
-  showEditorLeftBar: false,
+  showStatusBar: true,
+  compactStatusBar: true,
+  showRulers: true,
+  showParaMarks: false,
+  showTableGridlines: true,
+  showSnapLines: true,
+  disableSlideAnimPreview: false,
+
+  // 4. Editing & Paste
   enterDirection: "down",
   cellAutoComplete: true,
+  autoExpandNewRows: true,
   functionTooltip: true,
   pasteButton: true,
+  copyImageWithCells: true,
+  smartSelection: true,
+  wordCompatibleLayout: false,
+  numeralStyle: "0",
+
+  // 5. Formulas & Calculation
   r1c1: false,
   calcMode: "auto",
   sheetRtl: false,
@@ -69,14 +100,35 @@ export const defaultDocCenterPrefs = Object.freeze({
   useSystemSeparators: true,
   decimalSeparator: ".",
   thousandsSeparator: ",",
+
+  // 6. AutoCorrect & AutoFormat As You Type
+  autoSmartQuotes: true,
+  autoHyphens: true,
+  autoHyperlinks: true,
+  autoBulletedLists: true,
+  autoNumberedLists: true,
+  autoCapSentence: true,
+  autoCapTableCells: true,
+  autoDoubleSpacePeriod: true,
+
+  // 7. Proofing & Language
+  spellCheckAsYouType: true,
+  ignoreUppercase: true,
+  ignoreNumbers: true,
+
+  // 8. Saving & Encoding
   autoSaveEnabled: true,
   autoSaveInterval: "5",
   defaultSaveDir: "",
   docCompatibleMode: "ooxml",
-  ignoreUppercase: true,
-  ignoreNumbers: true,
-  spellCheckAsYouType: true,
-  smartSelection: true,
+  csvEncoding: "65001",
+  csvDelimiter: "4",
+
+  // 9. Review & Comments
+  showLiveComments: true,
+  showResolvedComments: true,
+
+  // 10. Trust Center & Advanced
   macrosMode: "warn",
   useAltKey: false,
   screenReader: false,
@@ -131,7 +183,6 @@ const [settings, setSettings] = makePersisted(createStore({ ...defaultSettings }
   },
 });
 
-// Synchronous repair pass: guarantee every key exists even after upgrading from older versions.
 batch(() => {
   for (const key of DOC_CENTER_PREF_KEYS) {
     const cur = settings[key];

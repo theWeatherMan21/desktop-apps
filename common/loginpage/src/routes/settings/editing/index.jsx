@@ -1,6 +1,6 @@
-import { createMemo, Show } from "solid-js";
+import { createMemo } from "solid-js";
 import { t } from "@/services/l10n";
-import { Select, Switch, TextField } from "@/components";
+import { Select, Switch } from "@/components";
 import { settings, setSettings, defaultDocCenterPrefs } from "@/stores/settings";
 import styles from "../general/index.module.css";
 
@@ -13,188 +13,95 @@ export default function EditingSettings() {
     { value: "none", label: t("settEnterNone", "Keep selection") },
   ]);
 
-  const calcModeOptions = createMemo(() => [
-    { value: "auto", label: t("settCalcAuto", "Automatic") },
-    { value: "manual", label: t("settCalcManual", "Manual") },
+  const numeralOptions = createMemo(() => [
+    { value: "0", label: t("settNumeralArabic", "Arabic (1, 2, 3)") },
+    { value: "1", label: t("settNumeralHindi", "Hindi (١, ٢, ٣)") },
   ]);
 
   return (
     <div class={styles.page}>
-      <div class={styles.form}>
-        <div class={styles.fieldRow}>
-          <span class={styles.fieldLabel}>{t("settEnterDirection", "After pressing Enter, move selection")}</span>
-          <div class={styles.fieldControl}>
-            <Select
-              options={enterDirOptions()}
-              value={settings.enterDirection ?? defaultDocCenterPrefs.enterDirection}
-              onChange={(v) => setSettings("enterDirection", v)}
-              disallowEmptySelection
-            >
-              <Select.Trigger class={styles.fullWidth} />
-              <Select.Content />
-            </Select>
-          </div>
+      <section class={styles.card}>
+        <div class={styles.cardHeader}>
+          <h2 class={styles.cardTitle}>{t("settCardCellEdit", "Spreadsheet Editing")}</h2>
         </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-autocomplete" class={styles.fieldLabelBlock}>
-            {t("settCellAutoComplete", "Enable AutoComplete for cell values")}
-          </label>
-          <Switch
-            id="chb-autocomplete"
-            checked={settings.cellAutoComplete !== false}
-            onChange={(v) => setSettings("cellAutoComplete", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-fn-tooltip" class={styles.fieldLabelBlock}>
-            {t("settFunctionTooltip", "Show function tooltips")}
-          </label>
-          <Switch
-            id="chb-fn-tooltip"
-            checked={settings.functionTooltip !== false}
-            onChange={(v) => setSettings("functionTooltip", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-paste-btn" class={styles.fieldLabelBlock}>
-            {t("settPasteButton", "Show Paste Options button when content is pasted")}
-          </label>
-          <Switch
-            id="chb-paste-btn"
-            checked={settings.pasteButton !== false}
-            onChange={(v) => setSettings("pasteButton", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-r1c1" class={styles.fieldLabelBlock}>
-            {t("settR1C1", "Use R1C1 reference style")}
-          </label>
-          <Switch id="chb-r1c1" checked={!!settings.r1c1} onChange={(v) => setSettings("r1c1", v)} />
-        </div>
-
-        <div class={styles.divider} />
-        <h2 class={styles.sectionTitle}>{t("settSectionCalculation", "Workbook Calculation")}</h2>
-
-        <div class={styles.fieldRow}>
-          <span class={styles.fieldLabel}>{t("settCalcMode", "Calculation mode")}</span>
-          <div class={styles.fieldControl}>
-            <Select
-              options={calcModeOptions()}
-              value={settings.calcMode ?? defaultDocCenterPrefs.calcMode}
-              onChange={(v) => setSettings("calcMode", v)}
-              disallowEmptySelection
-            >
-              <Select.Trigger class={styles.fullWidth} />
-              <Select.Content />
-            </Select>
-          </div>
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-sheet-rtl" class={styles.fieldLabelBlock}>
-            {t("settSheetRtl", "Default sheet direction right-to-left")}
-          </label>
-          <Switch
-            id="chb-sheet-rtl"
-            checked={!!settings.sheetRtl}
-            onChange={(v) => setSettings("sheetRtl", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-date-1904" class={styles.fieldLabelBlock}>
-            {t("settDate1904", "Use 1904 date system")}
-          </label>
-          <Switch
-            id="chb-date-1904"
-            checked={!!settings.date1904}
-            onChange={(v) => setSettings("date1904", v)}
-          />
-        </div>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-iter-calc" class={styles.fieldLabelBlock}>
-            {t("settIterativeCalc", "Enable iterative calculation")}
-          </label>
-          <Switch
-            id="chb-iter-calc"
-            checked={!!settings.iterativeCalc}
-            onChange={(v) => setSettings("iterativeCalc", v)}
-          />
-        </div>
-
-        <Show when={settings.iterativeCalc}>
-          <div class={styles.fieldRow}>
-            <span class={styles.fieldLabel}>{t("settMaxIterations", "Maximum iterations")}</span>
+        <div class={styles.cardBody}>
+          <div class={styles.row}>
+            <span class={styles.rowLabelBlock}>{t("settEnterDirection", "After pressing Enter, move selection")}</span>
             <div class={styles.fieldControl}>
-              <TextField
-                class={styles.fullWidth}
-                value={String(settings.maxIterations ?? defaultDocCenterPrefs.maxIterations)}
-                onChange={(v) => setSettings("maxIterations", v)}
+              <Select
+                options={enterDirOptions()}
+                value={settings.enterDirection ?? defaultDocCenterPrefs.enterDirection}
+                onChange={(v) => setSettings("enterDirection", v)}
+                disallowEmptySelection
               >
-                <TextField.Input />
-              </TextField>
+                <Select.Trigger class={styles.fullWidth} />
+                <Select.Content />
+              </Select>
             </div>
           </div>
-          <div class={styles.fieldRow}>
-            <span class={styles.fieldLabel}>{t("settMaxChange", "Maximum change")}</span>
-            <div class={styles.fieldControl}>
-              <TextField
-                class={styles.fullWidth}
-                value={String(settings.maxChange ?? defaultDocCenterPrefs.maxChange)}
-                onChange={(v) => setSettings("maxChange", v)}
-              >
-                <TextField.Input />
-              </TextField>
-            </div>
+          <div class={styles.rowAuto}>
+            <label for="chb-autocomplete" class={styles.rowLabelBlock}>{t("settCellAutoComplete", "Enable AutoComplete for cell values")}</label>
+            <Switch id="chb-autocomplete" checked={settings.cellAutoComplete !== false} onChange={(v) => setSettings("cellAutoComplete", v)} />
           </div>
-        </Show>
-
-        <div class={styles.divider} />
-        <h2 class={styles.sectionTitle}>{t("settSectionSeparators", "Number Separators")}</h2>
-
-        <div class={styles.fieldRowAuto}>
-          <label for="chb-sys-sep" class={styles.fieldLabelBlock}>
-            {t("settUseSystemSeparators", "Use system separators")}
-          </label>
-          <Switch
-            id="chb-sys-sep"
-            checked={settings.useSystemSeparators !== false}
-            onChange={(v) => setSettings("useSystemSeparators", v)}
-          />
+          <div class={styles.rowAuto}>
+            <label for="chb-expand-rows" class={styles.rowLabelBlock}>{t("settAutoExpandNewRows", "Auto-expand tables & formulas when adding new rows")}</label>
+            <Switch id="chb-expand-rows" checked={settings.autoExpandNewRows !== false} onChange={(v) => setSettings("autoExpandNewRows", v)} />
+          </div>
+          <div class={styles.rowAuto}>
+            <label for="chb-fn-tooltip" class={styles.rowLabelBlock}>{t("settFunctionTooltip", "Show function tooltips")}</label>
+            <Switch id="chb-fn-tooltip" checked={settings.functionTooltip !== false} onChange={(v) => setSettings("functionTooltip", v)} />
+          </div>
         </div>
+      </section>
 
-        <Show when={settings.useSystemSeparators === false}>
-          <div class={styles.fieldRow}>
-            <span class={styles.fieldLabel}>{t("settDecimalSeparator", "Decimal separator")}</span>
+      <section class={styles.card}>
+        <div class={styles.cardHeader}>
+          <h2 class={styles.cardTitle}>{t("settCardPasteCopy", "Cut, Copy & Paste")}</h2>
+        </div>
+        <div class={styles.cardBody}>
+          <div class={styles.rowAuto}>
+            <label for="chb-paste-btn" class={styles.rowLabelBlock}>{t("settPasteButton", "Show Paste Options button when content is pasted")}</label>
+            <Switch id="chb-paste-btn" checked={settings.pasteButton !== false} onChange={(v) => setSettings("pasteButton", v)} />
+          </div>
+          <div class={styles.rowAuto}>
+            <label for="chb-copy-img" class={styles.rowLabelBlock}>{t("settCopyImageWithCells", "Move and copy images with cells")}</label>
+            <Switch id="chb-copy-img" checked={settings.copyImageWithCells !== false} onChange={(v) => setSettings("copyImageWithCells", v)} />
+          </div>
+        </div>
+      </section>
+
+      <section class={styles.card}>
+        <div class={styles.cardHeader}>
+          <h2 class={styles.cardTitle}>{t("settCardDocEdit", "Document Editing")}</h2>
+        </div>
+        <div class={styles.cardBody}>
+          <div class={styles.rowAuto}>
+            <label for="chb-smart-select" class={styles.rowLabelBlock}>{t("settSmartSelection", "When selecting, automatically select entire word")}</label>
+            <Switch id="chb-smart-select" checked={settings.smartSelection !== false} onChange={(v) => setSettings("smartSelection", v)} />
+          </div>
+          <div class={styles.rowAuto}>
+            <label for="chb-compat-layout" class={styles.rowLabelBlock}>
+              {t("settWordCompatibleLayout", "Enable legacy layout compatibility")}
+              <span class={styles.rowDesc}>{t("settWordCompatibleLayoutDesc", "Improves visual fidelity with older Word documents.")}</span>
+            </label>
+            <Switch id="chb-compat-layout" checked={!!settings.wordCompatibleLayout} onChange={(v) => setSettings("wordCompatibleLayout", v)} />
+          </div>
+          <div class={styles.row}>
+            <span class={styles.rowLabelBlock}>{t("settNumeralStyle", "Numeral system")}</span>
             <div class={styles.fieldControl}>
-              <TextField
-                class={styles.fullWidth}
-                value={settings.decimalSeparator ?? defaultDocCenterPrefs.decimalSeparator}
-                onChange={(v) => setSettings("decimalSeparator", v)}
+              <Select
+                options={numeralOptions()}
+                value={String(settings.numeralStyle ?? defaultDocCenterPrefs.numeralStyle)}
+                onChange={(v) => setSettings("numeralStyle", v)}
+                disallowEmptySelection
               >
-                <TextField.Input />
-              </TextField>
+                <Select.Trigger class={styles.fullWidth} />
+                <Select.Content />
+              </Select>
             </div>
           </div>
-          <div class={styles.fieldRow}>
-            <span class={styles.fieldLabel}>{t("settThousandsSeparator", "Thousands separator")}</span>
-            <div class={styles.fieldControl}>
-              <TextField
-                class={styles.fullWidth}
-                value={settings.thousandsSeparator ?? defaultDocCenterPrefs.thousandsSeparator}
-                onChange={(v) => setSettings("thousandsSeparator", v)}
-              >
-                <TextField.Input />
-              </TextField>
-            </div>
-          </div>
-        </Show>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }
