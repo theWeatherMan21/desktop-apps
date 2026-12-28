@@ -1,4 +1,4 @@
-import { createMemo, Show } from "solid-js";
+import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { t } from "@/services/l10n";
 import { Select, Switch, TextField } from "@/components";
 import { settings, setSettings, defaultDocCenterPrefs } from "@/stores/settings";
@@ -10,7 +10,36 @@ import {
   langRestartPending,
 } from "@/services/settings-sync";
 import { command } from "@/sdk/bridge";
+import { onNativeMessage } from "@/sdk";
 import styles from "./index.module.css";
+
+const DEFAULT_SUITE_META = [
+  {
+    id: "word",
+    title: "Word 文档",
+    preview: ".docx · .doc · .docm · .dotx · .dotm · .dot · .rtf · .odt · .wps · .wpt",
+  },
+  {
+    id: "excel",
+    title: "Excel 表格",
+    preview: ".xlsx · .xls · .xlsm · .xlsb · .xltx · .xltm · .xlt · .csv · .tsv · .ods · .et",
+  },
+  {
+    id: "powerpoint",
+    title: "PowerPoint 演示",
+    preview: ".pptx · .ppt · .pptm · .ppsx · .ppsm · .pps · .potx · .potm · .pot · .odp · .dps",
+  },
+  {
+    id: "pdf",
+    title: "PDF 文档",
+    preview: ".pdf（独立可选，默认不影响系统「预览」）",
+  },
+  {
+    id: "visio",
+    title: "Visio 绘图",
+    preview: ".vsdx · .vsdm · .vssx · .vssm · .vstx · .vstm",
+  },
+];
 
 const CN_FONT_OPTIONS = [
   { value: "Microsoft YaHei", label: "微软雅黑 (Microsoft YaHei)" },
@@ -89,8 +118,166 @@ export default function GeneralSettings() {
   const enFont = () => settings.defaultEnFont ?? defaultDocCenterPrefs.defaultEnFont;
   const enSize = () => String(settings.defaultEnFontSize ?? defaultDocCenterPrefs.defaultEnFontSize);
 
+  const [defaultsStatus, setDefaultsStatus] = createSignal(null);
+  const [defaultsBusy, setDefaultsBusy] = createSignal(false);
+  const [defaultsFeedback, setDefaultsFeedback] = createSignal("");
+
+  const refreshDefaultApps = () => {
+    command("doccenter:defaults:status", "");
+  };
+
+  const applyDefaultApps = (target) => {
+    setDefaultsBusy(true);
+    setDefaultsFeedback("");
+    command("doccenter:defaults:set", typeof target === "string" ? target : JSON.stringify(target));
+  };
+
+  onMount(() => {
+    const off = onNativeMessage((cmd, param) => {
+      if (cmd === "doccenter:defaults:status") {
+        try {
+          setDefaultsStatus(JSON.parse(param));
+        } catch {}
+        setDefaultsBusy(false);
+      } else if (cmd === "doccenter:defaults:result") {
+        try {
+          const res = JSON.parse(param);
+          if (res.status) setDefaultsStatus(res.status);
+          if (res.failedCount > 0) {
+            setDefaultsFeedback(
+              `已设为默认 ${res.updatedCount} 种格式（${res.failedCount} 种受系统限制未变更：${(res.failedExtensions || []).join(", ")}）`,
+            );
+          } else {
+            setDefaultsFeedback(`已成功将 ${res.updatedCount} 种文档格式设为 McAllister Doc Center 默认打开`);
+          }
+        } catch {}
+        setDefaultsBusy(false);
+      }
+    });
+    onCleanup(off);
+    refreshDefaultApps();
+  });
+
+  const groupMap = createMemo(() => {
+    const map = {};
+    const list = defaultsStatus()?.groups || [];
+    for (const item of list) map[item.id] = item;
+    return map;
+  });
+
+  const officeAllDefault = createMemo(() => {
+    const st = defaultsStatus();
+    return Boolean(st && st.officeTotal > 0 && st.officeMatched === st.officeTotal);
+  });
+
+  const allSuitesDefault = createMemo(() => {
+    const st = defaultsStatus();
+    return Boolean(st && st.allTotal > 0 && st.allMatched === st.allTotal);
+  });
+
   return (
     <div class={styles.page}>
+      <section class={styles.card}>
+        <div class={styles.cardHeader}>
+          <div class={styles.defaultsHeaderLeft}>
+            <h2 class={styles.cardTitle}>{t("settCardDefaultApps", "默认应用与文件关联")}</h2>
+            <span class={styles.cardSubtitle}>
+              <Show
+                when={defaultsStatus()}
+                fallback="正在检测 macOS 文件默认打开方式…"
+              >
+                {(st) =>
+                  `支持 ${st().declaredTotal || 66} 种文档格式 · Office 套件已默认 ${st().officeMatched}/${st().officeTotal}`
+                }
+              </Show>
+            </span>
+          </div>
+          <button
+            type="button"
+            class={styles.resetLink}
+            disabled={defaultsBusy()}
+            onClick={refreshDefaultApps}
+          >
+            {t("settRefreshDefaults", "刷新状态")}
+          </button>
+        </div>
+        <div class={styles.cardBody}>
+          <div class={styles.defaultsToolbar}>
+            <button
+              type="button"
+              class={styles.defaultsPrimaryBtn}
+              disabled={defaultsBusy() || officeAllDefault()}
+              onClick={() => applyDefaultApps("office")}
+            >
+              {officeAllDefault()
+                ? "✓ 已设为 Office 套件默认"
+                : defaultsBusy()
+                  ? "正在设置…"
+                  : "一键设为 Office 套件默认（Word / Excel / PPT）"}
+            </button>
+            <button
+              type="button"
+              class={styles.defaultsSecondaryBtn}
+              disabled={defaultsBusy() || allSuitesDefault()}
+              onClick={() => applyDefaultApps("all")}
+            >
+              {allSuitesDefault() ? "✓ 全部已默认" : "全部设为默认（含 PDF 与 Visio）"}
+            </button>
+          </div>
+
+          <Show when={defaultsFeedback()}>
+            <div class={styles.defaultsFeedback}>{defaultsFeedback()}</div>
+          </Show>
+
+          <For each={DEFAULT_SUITE_META}>
+            {(meta) => {
+              const info = () => groupMap()[meta.id];
+              const isDef = () => Boolean(info()?.isDefault);
+              const partial = () => Boolean(info() && info().matched > 0 && !info().isDefault);
+              const statusText = () => {
+                const i = info();
+                if (!i) return "检测中…";
+                if (i.isDefault) return `✓ 已默认 (${i.matched}/${i.total})`;
+                if (i.matched > 0) return `部分默认 (${i.matched}/${i.total})`;
+                return i.currentApp ? `当前默认：${i.currentApp}` : "未设为默认";
+              };
+              return (
+                <div class={styles.defaultsSuiteRow}>
+                  <div class={styles.defaultsSuiteInfo}>
+                    <div class={styles.defaultsSuiteTitleRow}>
+                      <span class={styles.defaultsSuiteTitle}>
+                        {meta.title}
+                        <Show when={info()}>
+                          {(i) => <span class={styles.defaultsCount}>（{i().total} 种）</span>}
+                        </Show>
+                      </span>
+                      <span
+                        class={styles.defaultsStatusPill}
+                        classList={{
+                          [styles.defaultsStatusOk]: isDef(),
+                          [styles.defaultsStatusWarn]: partial(),
+                        }}
+                      >
+                        {statusText()}
+                      </span>
+                    </div>
+                    <span class={styles.defaultsSuiteExts}>{meta.preview}</span>
+                  </div>
+                  <button
+                    type="button"
+                    class={styles.defaultsMiniBtn}
+                    disabled={defaultsBusy() || isDef()}
+                    onClick={() => applyDefaultApps(meta.id)}
+                  >
+                    {isDef() ? "已默认" : "设为默认"}
+                  </button>
+                </div>
+              );
+            }}
+          </For>
+        </div>
+      </section>
+
       <section class={styles.card}>
         <div class={styles.cardHeader}>
           <h2 class={styles.cardTitle}>{t("settCardCnEnFonts", "Default Chinese & English Fonts")}</h2>

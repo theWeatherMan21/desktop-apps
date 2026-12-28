@@ -94,6 +94,7 @@ const SETTINGS_NAV = [
 ];
 
 const SETTINGS_SEARCH_INDEX = [
+  { route: "/settings/general", cat: "常规", title: "默认应用与文件关联（一键设为默认）", kw: "default app file association 默认应用 文件关联 扩展名 office word excel ppt docx xlsx pptx pdf vsdx wps" },
   { route: "/settings/general", cat: "常规", title: "用户名", kw: "user name 批注 作者" },
   { route: "/settings/general", cat: "常规", title: "界面语言", kw: "language locale 中文 english" },
   { route: "/settings/general", cat: "常规", title: "文件打开方式", kw: "tab window 标签页 窗口" },

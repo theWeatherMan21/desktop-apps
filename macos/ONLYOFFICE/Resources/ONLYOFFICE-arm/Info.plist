@@ -483,6 +483,11 @@
 			<string>Microsoft Excel Workbook with macro enabled (.xlsm)</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.openxmlformats.spreadsheetml.sheet.macroenabled</string>
+				<string>com.microsoft.excel.openxmlformats.spreadsheetml.sheet.macroenabled</string>
+			</array>
 		</dict>
 		<dict>
 			<key>CFBundleTypeExtensions</key>
@@ -608,6 +613,404 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>docm</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-docx</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft Word Macro-Enabled Document (.docm)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.openxmlformats.wordprocessingml.document.macroenabled</string>
+				<string>com.microsoft.word.docm</string>
+				<string>cn.wps.docm.text</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>dotm</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-docx</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft Word Macro-Enabled Template (.dotm)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.openxmlformats.wordprocessingml.template.macroenabled</string>
+				<string>com.microsoft.word.dotm</string>
+				<string>cn.wps.dotm.text</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>dot</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-doc</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft Word 97-2004 Template (.dot)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.microsoft.word.dot</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>wps</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-doc</string>
+			<key>CFBundleTypeName</key>
+			<string>WPS Writer Document (.wps)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>cn.wps.text</string>
+				<string>org.openwpsformat.wordprocessing.document</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>wpt</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-doc</string>
+			<key>CFBundleTypeName</key>
+			<string>WPS Writer Template (.wpt)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>cn.wps.wpt.text</string>
+				<string>org.openwptformat.wordprocessing.document</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>md</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-txt</string>
+			<key>CFBundleTypeName</key>
+			<string>Markdown Document (.md)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>net.daringfireball.markdown</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>mhtml</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-mht</string>
+			<key>CFBundleTypeName</key>
+			<string>MHTML Web Archive (.mhtml)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.ietf.mhtml</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>xltm</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-xlsm</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft Excel Macro-Enabled Template (.xltm)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.openxmlformats.spreadsheetml.template.macroenabled</string>
+				<string>com.microsoft.excel.openxmlformats.spreadsheetml.template.macroenabled</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>xlt</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-xls</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft Excel 97-2004 Template (.xlt)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.microsoft.excel.xlt</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>tsv</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-csv</string>
+			<key>CFBundleTypeName</key>
+			<string>Tab-Separated Values (.tsv)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.tab-separated-values-text</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>et</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-xlsx</string>
+			<key>CFBundleTypeName</key>
+			<string>WPS Spreadsheets Document (.et)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.openwpsformat.spreadsheetml.sheet</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>ett</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-xlsx</string>
+			<key>CFBundleTypeName</key>
+			<string>WPS Spreadsheets Template (.ett)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.openwpsformats.spreadsheetml.template</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>pptm</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-pptx</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft PowerPoint Macro-Enabled Presentation (.pptm)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.openxmlformats.presentationml.presentation.macroenabled</string>
+				<string>com.microsoft.powerpoint.openxmlformats.presentationml.presentation.macroenabled</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>ppsm</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-ppsx</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft PowerPoint Macro-Enabled Show (.ppsm)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.openxmlformats.presentationml.slideshow.macroenabled</string>
+				<string>com.microsoft.powerpoint.openxmlformats.presentationml.slideshow.macroenabled</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>potm</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-pptx</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft PowerPoint Macro-Enabled Template (.potm)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.openxmlformats.presentationml.template.macroenabled</string>
+				<string>com.microsoft.powerpoint.openxmlformats.presentationml.template.macroenabled</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>pot</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-ppt</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft PowerPoint 97-2003 Template (.pot)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.microsoft.powerpoint.pot</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>fodp</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-odp</string>
+			<key>CFBundleTypeName</key>
+			<string>OpenDocument Flat XML Presentation (.fodp)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>vnd.oasis.opendocument.presentation-flat-xml</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>dps</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-pptx</string>
+			<key>CFBundleTypeName</key>
+			<string>WPS Presentation Document (.dps)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.opendpsformats.presentation</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>dpt</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-pptx</string>
+			<key>CFBundleTypeName</key>
+			<string>WPS Presentation Template (.dpt)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.opendptformats.presentation</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>oxps</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-xps</string>
+			<key>CFBundleTypeName</key>
+			<string>OpenXPS Document (.oxps)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.ecma-international.oxps</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>vsdm</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-vsdx</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft Visio Macro-Enabled Drawing (.vsdm)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.microsoft.visio.drawing.vsdm</string>
+				<string>org.libreoffice.visio-document</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>vssx</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-vsdx</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft Visio Stencil (.vssx)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.microsoft.visio.stencil.vssx</string>
+				<string>org.libreoffice.visio-document</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>vssm</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-vsdx</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft Visio Macro-Enabled Stencil (.vssm)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.microsoft.visio.stencil.vssm</string>
+				<string>org.libreoffice.visio-document</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>vstm</string>
+			</array>
+			<key>CFBundleTypeIconFile</key>
+			<string>file-vsdx</string>
+			<key>CFBundleTypeName</key>
+			<string>Microsoft Visio Macro-Enabled Template (.vstm)</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.microsoft.visio.template.vstm</string>
+				<string>org.libreoffice.visio-document</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
@@ -622,7 +1025,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.1.8-fix1</string>
+	<string>0.1.9</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleURLTypes</key>
@@ -667,5 +1070,98 @@
 	<false/>
 	<key>UIDesignRequiresCompatibility</key>
 	<true/>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.content</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>OpenXPS Document</string>
+			<key>UTTypeIdentifier</key>
+			<string>org.ecma-international.oxps</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>oxps</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.composite-content</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Microsoft Visio Macro-Enabled Drawing</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.microsoft.visio.drawing.vsdm</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>vsdm</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.composite-content</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Microsoft Visio Stencil</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.microsoft.visio.stencil.vssx</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>vssx</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.composite-content</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Microsoft Visio Macro-Enabled Stencil</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.microsoft.visio.stencil.vssm</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>vssm</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.composite-content</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Microsoft Visio Macro-Enabled Template</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.microsoft.visio.template.vstm</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>vstm</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
 </dict>
 </plist>

@@ -389,6 +389,178 @@
   word-break: break-word;
 }
 
+.defaultsHeaderLeft {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.defaultsToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0 10px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.14);
+}
+
+.defaultsPrimaryBtn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--wo-primary, #0000f2) 30%, transparent);
+  background: var(--wo-primary, #0000f2);
+  color: var(--wo-primary-on, #ffffff);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 140ms ease, transform 120ms ease, opacity 140ms ease;
+}
+
+.defaultsPrimaryBtn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.defaultsPrimaryBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.defaultsPrimaryBtn:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+
+.defaultsSecondaryBtn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-divider);
+  background: var(--background-action-panel, transparent);
+  color: var(--text-normal);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.defaultsSecondaryBtn:hover:not(:disabled) {
+  border-color: var(--wo-primary, #0000f2);
+  color: var(--wo-primary, #0000f2);
+  background: var(--wo-selected, rgba(0, 0, 242, 0.08));
+}
+
+.defaultsSecondaryBtn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.defaultsFeedback {
+  margin: 10px 0 2px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 17px;
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.1);
+  border: 1px solid rgba(22, 163, 74, 0.24);
+}
+
+.defaultsSuiteRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.12);
+}
+
+.defaultsSuiteRow:last-child {
+  border-bottom: none;
+}
+
+.defaultsSuiteInfo {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.defaultsSuiteTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.defaultsSuiteTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.defaultsCount {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.defaultsSuiteExts {
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.defaultsStatusPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  background: rgba(127, 127, 127, 0.12);
+  color: var(--text-secondary);
+}
+
+.defaultsStatusOk {
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.defaultsStatusWarn {
+  background: rgba(217, 119, 6, 0.14);
+  color: #b45309;
+}
+
+.defaultsMiniBtn {
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border-divider);
+  background: var(--background-action-panel, transparent);
+  color: var(--text-normal);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.defaultsMiniBtn:hover:not(:disabled) {
+  border-color: var(--wo-primary, #0000f2);
+  color: var(--wo-primary, #0000f2);
+  background: var(--wo-selected, rgba(0, 0, 242, 0.08));
+}
+
+.defaultsMiniBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 /* Keep legacy class aliases for any plugin page */
 .fieldRow { composes: row; }
 .fieldRowAuto { composes: rowAuto; }

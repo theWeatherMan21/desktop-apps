@@ -41,6 +41,7 @@
 //  Copyright © 2015 Ascensio System SIA. All rights reserved.
 //
 
+#import <CoreServices/CoreServices.h>
 #import "ASCEventsController.h"
 #import "ASCConstants.h"
 #import "ASCExternalController.h"
@@ -58,6 +59,230 @@
 #import "ASCThemesController.h"
 #import "ASCProviders.h"
 #import "ASCPluginBridgeManager.h"
+
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+
+static NSArray<NSDictionary *> *dcDefaultAppSuites(void) {
+    return @[
+        @{
+            @"id": @"word",
+            @"extensions": @[@"docx", @"doc", @"docm", @"dotx", @"dotm", @"dot", @"rtf", @"odt", @"ott", @"fodt", @"wps", @"wpt"]
+        },
+        @{
+            @"id": @"excel",
+            @"extensions": @[@"xlsx", @"xls", @"xlsm", @"xlsb", @"xltx", @"xltm", @"xlt", @"csv", @"tsv", @"ods", @"ots", @"fods", @"et", @"ett"]
+        },
+        @{
+            @"id": @"powerpoint",
+            @"extensions": @[@"pptx", @"ppt", @"pptm", @"ppsx", @"ppsm", @"pps", @"potx", @"potm", @"pot", @"odp", @"otp", @"fodp", @"dps", @"dpt"]
+        },
+        @{
+            @"id": @"pdf",
+            @"extensions": @[@"pdf"]
+        },
+        @{
+            @"id": @"visio",
+            @"extensions": @[@"vsdx", @"vsdm", @"vssx", @"vssm", @"vstx", @"vstm"]
+        }
+    ];
+}
+
+static NSDictionary<NSString *, NSArray<NSString *> *> *dcDeclaredBundleUtisByExt(void) {
+    static NSDictionary<NSString *, NSArray<NSString *> *> *cached = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        NSMutableDictionary<NSString *, NSMutableArray<NSString *> *> *map = [NSMutableDictionary dictionary];
+        NSArray *docTypes = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleDocumentTypes"];
+        if ([docTypes isKindOfClass:[NSArray class]]) {
+            for (NSDictionary *dt in docTypes) {
+                if (![dt isKindOfClass:[NSDictionary class]]) continue;
+                NSArray *exts = dt[@"CFBundleTypeExtensions"];
+                NSArray *utis = dt[@"LSItemContentTypes"];
+                if (![exts isKindOfClass:[NSArray class]] || ![utis isKindOfClass:[NSArray class]]) continue;
+                for (NSString *ext in exts) {
+                    if (![ext isKindOfClass:[NSString class]]) continue;
+                    NSString *key = [ext lowercaseString];
+                    NSMutableArray<NSString *> *bucket = map[key];
+                    if (!bucket) {
+                        bucket = [NSMutableArray array];
+                        map[key] = bucket;
+                    }
+                    for (NSString *u in utis) {
+                        if ([u isKindOfClass:[NSString class]] && u.length > 0 && ![bucket containsObject:u]) {
+                            [bucket addObject:u];
+                        }
+                    }
+                }
+            }
+        }
+        cached = [map copy];
+    });
+    return cached;
+}
+
+static NSArray<NSString *> *dcAllUtisForExtension(NSString *ext) {
+    NSMutableArray<NSString *> *result = [NSMutableArray array];
+    CFArrayRef sysUtis = UTTypeCreateAllIdentifiersForTag(kUTTagClassFilenameExtension, (__bridge CFStringRef)ext, NULL);
+    if (sysUtis) {
+        NSArray *arr = CFBridgingRelease(sysUtis);
+        for (NSString *u in arr) {
+            if ([u isKindOfClass:[NSString class]] && u.length > 0 && ![result containsObject:u]) {
+                [result addObject:u];
+            }
+        }
+    }
+    NSArray<NSString *> *declared = dcDeclaredBundleUtisByExt()[[ext lowercaseString]];
+    for (NSString *u in declared) {
+        if (![result containsObject:u]) {
+            [result addObject:u];
+        }
+    }
+    return result;
+}
+
+static NSString *dcDisplayNameForBundleId(NSString *bundleId) {
+    if (bundleId.length == 0) return @"";
+    NSURL *appURL = [[NSWorkspace sharedWorkspace] URLForApplicationWithBundleIdentifier:bundleId];
+    if (!appURL) return bundleId;
+    NSString *name = [[NSFileManager defaultManager] displayNameAtPath:appURL.path];
+    if ([name hasSuffix:@".app"]) {
+        name = [name substringToIndex:name.length - 4];
+    }
+    return name.length > 0 ? name : bundleId;
+}
+
+static NSDictionary *dcBuildDefaultAppsStatusDict(void) {
+    NSString *selfBundleId = [[NSBundle mainBundle] bundleIdentifier] ?: @"com.mcallister.doccenter";
+    NSString *selfAppName = dcDisplayNameForBundleId(selfBundleId);
+    NSArray *docTypes = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleDocumentTypes"];
+    NSUInteger declaredTotal = [docTypes isKindOfClass:[NSArray class]] ? docTypes.count : 0;
+
+    NSMutableArray<NSDictionary *> *groupsOut = [NSMutableArray array];
+    NSInteger officeTotal = 0, officeMatched = 0;
+    NSInteger allTotal = 0, allMatched = 0;
+
+    for (NSDictionary *suite in dcDefaultAppSuites()) {
+        NSString *sid = suite[@"id"];
+        NSArray<NSString *> *exts = suite[@"extensions"];
+        NSInteger matched = 0;
+        NSString *primaryHandlerId = @"";
+
+        for (NSUInteger i = 0; i < exts.count; i++) {
+            NSString *ext = exts[i];
+            NSArray<NSString *> *utis = dcAllUtisForExtension(ext);
+            NSString *primaryUti = utis.firstObject;
+            NSString *handlerId = @"";
+            if (primaryUti.length > 0) {
+                CFStringRef cfHandler = LSCopyDefaultRoleHandlerForContentType((__bridge CFStringRef)primaryUti, kLSRolesAll);
+                if (cfHandler) {
+                    handlerId = CFBridgingRelease(cfHandler);
+                }
+            }
+            if (i == 0) {
+                primaryHandlerId = handlerId;
+            }
+            if (handlerId.length > 0 && [handlerId caseInsensitiveCompare:selfBundleId] == NSOrderedSame) {
+                matched++;
+            }
+        }
+
+        BOOL isOffice = ([sid isEqualToString:@"word"] || [sid isEqualToString:@"excel"] || [sid isEqualToString:@"powerpoint"]);
+        if (isOffice) {
+            officeTotal += (NSInteger)exts.count;
+            officeMatched += matched;
+        }
+        allTotal += (NSInteger)exts.count;
+        allMatched += matched;
+
+        [groupsOut addObject:@{
+            @"id": sid,
+            @"total": @(exts.count),
+            @"matched": @(matched),
+            @"isDefault": @(matched == (NSInteger)exts.count && exts.count > 0),
+            @"currentBundleId": primaryHandlerId ?: @"",
+            @"currentApp": dcDisplayNameForBundleId(primaryHandlerId),
+            @"extensions": exts
+        }];
+    }
+
+    return @{
+        @"bundleId": selfBundleId,
+        @"appName": selfAppName,
+        @"declaredTotal": @(declaredTotal),
+        @"officeTotal": @(officeTotal),
+        @"officeMatched": @(officeMatched),
+        @"allTotal": @(allTotal),
+        @"allMatched": @(allMatched),
+        @"groups": groupsOut
+    };
+}
+
+static NSDictionary *dcSetDefaultAppsForGroups(NSArray<NSString *> *targetGroups) {
+    NSString *selfBundleId = [[NSBundle mainBundle] bundleIdentifier] ?: @"com.mcallister.doccenter";
+    NSSet<NSString *> *wanted = [NSSet setWithArray:targetGroups ?: @[]];
+    NSMutableArray<NSString *> *updated = [NSMutableArray array];
+    NSMutableArray<NSString *> *failed = [NSMutableArray array];
+
+    for (NSDictionary *suite in dcDefaultAppSuites()) {
+        NSString *sid = suite[@"id"];
+        if (![wanted containsObject:sid]) continue;
+        NSArray<NSString *> *exts = suite[@"extensions"];
+        for (NSString *ext in exts) {
+            NSArray<NSString *> *utis = dcAllUtisForExtension(ext);
+            BOOL anyOk = NO;
+            for (NSString *uti in utis) {
+                if (uti.length == 0) continue;
+                OSStatus st = LSSetDefaultRoleHandlerForContentType((__bridge CFStringRef)uti, kLSRolesAll, (__bridge CFStringRef)selfBundleId);
+                if (st == noErr) {
+                    anyOk = YES;
+                }
+            }
+            if (anyOk) {
+                [updated addObject:ext];
+            } else {
+                [failed addObject:ext];
+            }
+        }
+    }
+
+    NSDictionary *status = dcBuildDefaultAppsStatusDict();
+    return @{
+        @"ok": @(failed.count == 0 && updated.count > 0),
+        @"updatedCount": @(updated.count),
+        @"failedCount": @(failed.count),
+        @"failedExtensions": failed,
+        @"groups": targetGroups ?: @[],
+        @"status": status
+    };
+}
+
+static void dcSendMainWindowJsonCommand(NSString *cmdName, NSDictionary *payload) {
+    if (!cmdName.length || !payload) return;
+    NSError *err = nil;
+    NSData *data = [NSJSONSerialization dataWithJSONObject:payload options:0 error:&err];
+    if (!data || err) return;
+    NSString *jsonStr = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    if (!jsonStr) return;
+
+    dispatch_async(dispatch_get_main_queue(), ^{
+        NSEditorApi::CAscExecCommandJS * pCommand = new NSEditorApi::CAscExecCommandJS;
+        pCommand->put_Command([cmdName stdwstring]);
+        pCommand->put_Param([jsonStr stdwstring]);
+
+        NSEditorApi::CAscMenuEvent * pEvent = new NSEditorApi::CAscMenuEvent(ASC_MENU_EVENT_TYPE_CEF_EXECUTE_COMMAND_JS);
+        pEvent->m_pData = pCommand;
+
+        CAscApplicationManager * appManager = [NSAscApplicationWorker getAppManager];
+        if (appManager) {
+            appManager->SetEventToAllMainWindows(pEvent);
+        } else {
+            delete pEvent;
+        }
+    });
+}
+
+#pragma clang diagnostic pop
 
 #pragma mark -
 #pragma mark ========================================================
@@ -851,6 +1076,31 @@ public:
                                                                                     object:nil
                                                                                   userInfo:preview];
                             }
+                        } else if (cmd.find(L"doccenter:defaults:status") != std::wstring::npos) {
+                            dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+                                NSDictionary *status = dcBuildDefaultAppsStatusDict();
+                                dcSendMainWindowJsonCommand(@"doccenter:defaults:status", status);
+                            });
+                        } else if (cmd.find(L"doccenter:defaults:set") != std::wstring::npos) {
+                            NSString *rawParam = [NSString stringWithstdwstring:param];
+                            dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+                                NSArray<NSString *> *groups = nil;
+                                NSDictionary *parsed = [rawParam dictionary];
+                                if ([parsed isKindOfClass:[NSDictionary class]] && [parsed[@"groups"] isKindOfClass:[NSArray class]]) {
+                                    groups = parsed[@"groups"];
+                                } else {
+                                    NSString *key = [rawParam stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+                                    if ([key isEqualToString:@"all"]) {
+                                        groups = @[@"word", @"excel", @"powerpoint", @"pdf", @"visio"];
+                                    } else if ([key isEqualToString:@"office"] || key.length == 0) {
+                                        groups = @[@"word", @"excel", @"powerpoint"];
+                                    } else {
+                                        groups = @[key];
+                                    }
+                                }
+                                NSDictionary *result = dcSetDefaultAppsForGroups(groups);
+                                dcSendMainWindowJsonCommand(@"doccenter:defaults:result", result);
+                            });
                         } else if (cmd.find(L"encrypt:isneedbuild") != std::wstring::npos) {
                             bool isFragmented = pData->get_Param() == L"true" ? true : false;
                             [[NSNotificationCenter defaultCenter] postNotificationName:CEFEventNameDocumentFragmented
