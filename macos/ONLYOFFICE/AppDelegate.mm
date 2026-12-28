@@ -80,13 +80,14 @@
     #import "PFMoveApplication.h"
 #endif
 
-@interface AppDelegate () {
+@interface AppDelegate () <NSMenuDelegate> {
     ASCPrinterContext * m_pContext;
     NSTimer *dropTimer;
     NSPoint lastCursorPos;
 }
 @property (weak) IBOutlet NSMenuItem *updateMenuItem;
 @property (weak) IBOutlet NSMenuItem *eulaMenuItem;
+@property (nonatomic, strong) NSMenu *servicesStatusMenu;
 @property (nonatomic, weak) NSWindow *dropEditorWindow;
 @property (nonatomic, assign) BOOL terminationAlreadyHandled;
 @property (nonatomic, assign) BOOL hasFilesToOpenOnLaunch;
@@ -242,6 +243,283 @@
     if (!self.hasFilesToOpenOnLaunch) {
         [self presentMainWindow];
     }
+
+    // Configure native macOS menu polish: hide disabled Sparkle update item, normalize Redo (Cmd+Shift+Z),
+    // add Tab/Finder shortcuts, and install dynamic Services menu for embedded Mail/ShipTrack bridges.
+    [self setupDocCenterNativeMenus];
+
+    // Restore previously open local documents when launched directly (not via double-clicking a specific file).
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    if ([defaults objectForKey:@"DC_RestoreLastSession"] == nil) {
+        [defaults setBool:YES forKey:@"DC_RestoreLastSession"];
+    }
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.45 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        if (!self.hasFilesToOpenOnLaunch && [[NSUserDefaults standardUserDefaults] boolForKey:@"DC_RestoreLastSession"]) {
+            [self restoreLastSessionDocuments];
+        }
+    });
+}
+
+- (void)setupDocCenterNativeMenus {
+    if (self.updateMenuItem) {
+        [self.updateMenuItem setHidden:YES];
+    }
+
+    NSMenu *mainMenu = [NSApp mainMenu];
+    if (!mainMenu) return;
+
+    // 1. Update Edit -> Redo shortcut to standard macOS Cmd+Shift+Z
+    for (NSMenuItem *topItem in mainMenu.itemArray) {
+        NSMenu *sub = topItem.submenu;
+        if (!sub) continue;
+        for (NSMenuItem *mi in sub.itemArray) {
+            if (mi.action == @selector(redo:) || [[mi.keyEquivalent lowercaseString] isEqualToString:@"y"]) {
+                if (mi.action == @selector(redo:) || [mi.title.lowercaseString containsString:@"redo"] || [mi.title containsString:@"重做"]) {
+                    mi.keyEquivalent = @"Z";
+                    mi.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
+                }
+            }
+        }
+    }
+
+    // 2. Append macOS Tab & Session items into Window menu
+    NSMenuItem *windowTopItem = nil;
+    NSInteger windowIndex = -1;
+    for (NSInteger i = 0; i < (NSInteger)mainMenu.itemArray.count; i++) {
+        NSMenuItem *it = mainMenu.itemArray[i];
+        if (it.submenu && (it.submenu == [NSApp windowsMenu] || [it.title isEqualToString:@"Window"] || [it.title isEqualToString:@"窗口"])) {
+            windowTopItem = it;
+            windowIndex = i;
+            break;
+        }
+    }
+    if (windowTopItem.submenu) {
+        NSMenu *winMenu = windowTopItem.submenu;
+        [winMenu addItem:[NSMenuItem separatorItem]];
+
+        NSMenuItem *prevTab = [[NSMenuItem alloc] initWithTitle:@"上一标签页" action:@selector(onMenuPreviousTab:) keyEquivalent:@"["];
+        prevTab.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
+        prevTab.target = self;
+        [winMenu addItem:prevTab];
+
+        NSMenuItem *nextTab = [[NSMenuItem alloc] initWithTitle:@"下一标签页" action:@selector(onMenuNextTab:) keyEquivalent:@"]"];
+        nextTab.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
+        nextTab.target = self;
+        [winMenu addItem:nextTab];
+
+        NSMenuItem *reopenTab = [[NSMenuItem alloc] initWithTitle:@"重新打开关闭的标签页" action:@selector(onMenuReopenClosedTab:) keyEquivalent:@"T"];
+        reopenTab.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
+        reopenTab.target = self;
+        [winMenu addItem:reopenTab];
+
+        NSMenuItem *revealItem = [[NSMenuItem alloc] initWithTitle:@"在访达中显示当前文件" action:@selector(onMenuRevealInFinder:) keyEquivalent:@"R"];
+        revealItem.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
+        revealItem.target = self;
+        [winMenu addItem:revealItem];
+
+        [winMenu addItem:[NSMenuItem separatorItem]];
+
+        NSMenuItem *restoreToggle = [[NSMenuItem alloc] initWithTitle:@"启动时恢复上次打开的文档" action:@selector(onMenuToggleRestoreSession:) keyEquivalent:@""];
+        restoreToggle.target = self;
+        [winMenu addItem:restoreToggle];
+    }
+
+    // 3. Install top-level Services menu for Mail Radar (8793) & ShipTrack (8791) embedded bridges
+    if (!self.servicesStatusMenu) {
+        NSMenu *svcMenu = [[NSMenu alloc] initWithTitle:@"服务"];
+        svcMenu.delegate = self;
+        svcMenu.autoenablesItems = NO;
+        self.servicesStatusMenu = svcMenu;
+
+        NSMenuItem *svcTop = [[NSMenuItem alloc] initWithTitle:@"服务" action:nil keyEquivalent:@""];
+        svcTop.submenu = svcMenu;
+        NSInteger insertIdx = (windowIndex >= 0) ? windowIndex : MAX(0, (NSInteger)mainMenu.itemArray.count - 1);
+        [mainMenu insertItem:svcTop atIndex:insertIdx];
+    }
+}
+
+- (void)menuNeedsUpdate:(NSMenu *)menu {
+    if (menu != self.servicesStatusMenu) return;
+    [menu removeAllItems];
+
+    NSArray<NSDictionary *> *snaps = [[ASCPluginBridgeManager sharedInstance] serviceStatusSnapshots];
+    for (NSUInteger idx = 0; idx < snaps.count; idx++) {
+        NSDictionary *info = snaps[idx];
+        NSString *sid = info[@"id"] ?: @"";
+        NSString *name = info[@"name"] ?: sid;
+        BOOL running = [info[@"running"] boolValue];
+        NSInteger pid = [info[@"pid"] integerValue];
+        NSInteger port = [info[@"port"] integerValue];
+        NSInteger uptimeSec = [info[@"uptimeSec"] integerValue];
+
+        NSString *uptimeStr = @"";
+        if (running) {
+            if (uptimeSec >= 3600) {
+                uptimeStr = [NSString stringWithFormat:@" · 运行 %ldh%ldm", (long)(uptimeSec / 3600), (long)((uptimeSec % 3600) / 60)];
+            } else if (uptimeSec >= 60) {
+                uptimeStr = [NSString stringWithFormat:@" · 运行 %ldm", (long)(uptimeSec / 60)];
+            } else {
+                uptimeStr = [NSString stringWithFormat:@" · 运行 %lds", (long)uptimeSec];
+            }
+        }
+        NSString *statusTitle = running
+            ? [NSString stringWithFormat:@"● %@ (:%ld) — PID %ld%@", name, (long)port, (long)pid, uptimeStr]
+            : [NSString stringWithFormat:@"○ %@ (:%ld) — 未运行", name, (long)port];
+        NSMenuItem *statusItem = [[NSMenuItem alloc] initWithTitle:statusTitle action:nil keyEquivalent:@""];
+        statusItem.enabled = NO;
+        [menu addItem:statusItem];
+
+        NSMenuItem *restartItem = [[NSMenuItem alloc] initWithTitle:[NSString stringWithFormat:@"   重启 %@", name]
+                                                             action:@selector(onMenuRestartBridgeService:)
+                                                      keyEquivalent:@""];
+        restartItem.target = self;
+        restartItem.representedObject = sid;
+        restartItem.enabled = YES;
+        [menu addItem:restartItem];
+
+        NSMenuItem *logItem = [[NSMenuItem alloc] initWithTitle:[NSString stringWithFormat:@"   查看 %@ 日志", name]
+                                                         action:@selector(onMenuOpenBridgeLog:)
+                                                  keyEquivalent:@""];
+        logItem.target = self;
+        logItem.representedObject = sid;
+        logItem.enabled = YES;
+        [menu addItem:logItem];
+
+        if (idx + 1 < snaps.count) {
+            [menu addItem:[NSMenuItem separatorItem]];
+        }
+    }
+
+    [menu addItem:[NSMenuItem separatorItem]];
+    NSMenuItem *logsDirItem = [[NSMenuItem alloc] initWithTitle:@"在访达中打开日志目录"
+                                                         action:@selector(onMenuOpenBridgeLogsFolder:)
+                                                  keyEquivalent:@""];
+    logsDirItem.target = self;
+    logsDirItem.enabled = YES;
+    [menu addItem:logsDirItem];
+}
+
+- (void)onMenuRestartBridgeService:(NSMenuItem *)sender {
+    NSString *sid = [sender.representedObject isKindOfClass:[NSString class]] ? sender.representedObject : nil;
+    if (sid.length) {
+        [[ASCPluginBridgeManager sharedInstance] restartServiceWithId:sid];
+    }
+}
+
+- (void)onMenuOpenBridgeLog:(NSMenuItem *)sender {
+    NSString *sid = [sender.representedObject isKindOfClass:[NSString class]] ? sender.representedObject : nil;
+    if (!sid.length) return;
+    NSString *logPath = [[ASCPluginBridgeManager sharedInstance] logPathForServiceId:sid];
+    if ([[NSFileManager defaultManager] fileExistsAtPath:logPath]) {
+        [[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:logPath]];
+    } else {
+        NSString *logsDir = [logPath stringByDeletingLastPathComponent];
+        [[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:logsDir]];
+    }
+}
+
+- (void)onMenuOpenBridgeLogsFolder:(NSMenuItem *)sender {
+    NSString *logsDir = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Logs"];
+    [[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:logsDir]];
+}
+
+- (ASCCommonViewController *)_mainCommonController {
+    NSWindow *mainWin = [self getMainWindow];
+    if (mainWin && [mainWin.contentViewController isKindOfClass:[ASCCommonViewController class]]) {
+        return (ASCCommonViewController *)mainWin.contentViewController;
+    }
+    return nil;
+}
+
+- (void)onMenuPreviousTab:(NSMenuItem *)sender {
+    [[self _mainCommonController].tabsControl selectPreviouseTab];
+}
+
+- (void)onMenuNextTab:(NSMenuItem *)sender {
+    [[self _mainCommonController].tabsControl selectNextTab];
+}
+
+- (void)onMenuReopenClosedTab:(NSMenuItem *)sender {
+    [[self _mainCommonController] reopenLastClosedTab];
+}
+
+- (void)onMenuRevealInFinder:(NSMenuItem *)sender {
+    NSWindow *keyWindow = [NSApp keyWindow];
+    if ([keyWindow isKindOfClass:[ASCEditorWindow class]]) {
+        ASCEditorWindowController *ewc = (ASCEditorWindowController *)keyWindow.windowController;
+        if ([ewc respondsToSelector:@selector(menuShowInFolder:)]) {
+            [ewc performSelector:@selector(menuShowInFolder:) withObject:sender];
+            return;
+        }
+    }
+    [[self _mainCommonController] revealActiveFileInFinder];
+}
+
+- (void)onMenuToggleRestoreSession:(NSMenuItem *)sender {
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    BOOL current = [defaults boolForKey:@"DC_RestoreLastSession"];
+    [defaults setBool:!current forKey:@"DC_RestoreLastSession"];
+    [defaults synchronize];
+}
+
+- (void)onMenuOpenDockRecent:(NSMenuItem *)sender {
+    NSString *path = [sender.representedObject isKindOfClass:[NSString class]] ? sender.representedObject : nil;
+    if (!path.length || ![[NSFileManager defaultManager] fileExistsAtPath:path]) return;
+    [self presentMainWindow];
+    [[NSNotificationCenter defaultCenter] postNotificationName:CEFEventNameCreateTab
+                                                        object:nil
+                                                      userInfo:@{
+                                                          @"action": @(ASCTabActionOpenLocalFile),
+                                                          @"path": path,
+                                                          @"active": @(YES),
+                                                          @"external": @(YES)
+                                                      }];
+}
+
+- (void)saveCurrentSessionDocuments {
+    NSMutableArray<NSString *> *paths = [NSMutableArray array];
+    ASCCommonViewController *ctrl = [self _mainCommonController];
+    if (ctrl) {
+        for (NSString *p in [ctrl openLocalFilePaths]) {
+            if (p.length && ![paths containsObject:p]) [paths addObject:p];
+        }
+    }
+    for (ASCEditorWindowController *ewc in self.editorWindowControllers) {
+        if ([ewc respondsToSelector:@selector(documentFilePath)]) {
+            NSString *p = [ewc performSelector:@selector(documentFilePath)];
+            if ([p isKindOfClass:[NSString class]] && p.length && [[NSFileManager defaultManager] fileExistsAtPath:p] && ![paths containsObject:p]) {
+                [paths addObject:p];
+            }
+        }
+    }
+    [[NSUserDefaults standardUserDefaults] setObject:paths forKey:@"DC_LastOpenDocuments"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
+- (void)restoreLastSessionDocuments {
+    NSArray<NSString *> *saved = [[NSUserDefaults standardUserDefaults] stringArrayForKey:@"DC_LastOpenDocuments"];
+    if (saved.count == 0) return;
+    ASCCommonViewController *ctrl = [self _mainCommonController];
+    if (ctrl && ctrl.tabsControl.tabs.count > 0) return;
+
+    NSMutableArray<NSString *> *valid = [NSMutableArray array];
+    for (NSString *p in saved) {
+        if (p.length && [[NSFileManager defaultManager] fileExistsAtPath:p]) {
+            [valid addObject:p];
+        }
+    }
+    if (valid.count == 0) return;
+    [self presentMainWindow];
+    for (NSUInteger i = 0; i < valid.count; i++) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:CEFEventNameCreateTab
+                                                            object:nil
+                                                          userInfo:@{
+                                                              @"action": @(ASCTabActionOpenLocalFile),
+                                                              @"path": valid[i],
+                                                              @"active": @(i == valid.count - 1),
+                                                              @"external": @(YES)
+                                                          }];
+    }
 }
 
 /// If your delegate implements this method, AppKit does not call the application(_:openFile:)
@@ -387,6 +665,39 @@
     [itemNewDoc setTag: 3];
     [menu addItem: itemNewDoc];
 
+    // Append recent existing local documents for 1-click Dock access
+    NSMutableArray<NSString *> *recentPaths = [NSMutableArray array];
+    NSArray<NSString *> *storedRecent = [[NSUserDefaults standardUserDefaults] stringArrayForKey:@"DC_RecentDocumentPaths"] ?: @[];
+    for (NSString *p in storedRecent) {
+        if (p.length && [[NSFileManager defaultManager] fileExistsAtPath:p] && ![recentPaths containsObject:p]) {
+            [recentPaths addObject:p];
+        }
+        if (recentPaths.count >= 6) break;
+    }
+    if (recentPaths.count < 6) {
+        for (NSURL *u in [[NSDocumentController sharedDocumentController] recentDocumentURLs]) {
+            NSString *p = u.isFileURL ? u.path : nil;
+            if (p.length && [[NSFileManager defaultManager] fileExistsAtPath:p] && ![recentPaths containsObject:p]) {
+                [recentPaths addObject:p];
+            }
+            if (recentPaths.count >= 6) break;
+        }
+    }
+    if (recentPaths.count > 0) {
+        [menu addItem:[NSMenuItem separatorItem]];
+        NSMenuItem *hdr = [[NSMenuItem alloc] initWithTitle:@"最近打开的文档" action:nil keyEquivalent:@""];
+        hdr.enabled = NO;
+        [menu addItem:hdr];
+        for (NSString *p in recentPaths) {
+            NSMenuItem *ri = [[NSMenuItem alloc] initWithTitle:[p lastPathComponent]
+                                                        action:@selector(onMenuOpenDockRecent:)
+                                                 keyEquivalent:@""];
+            ri.target = self;
+            ri.representedObject = p;
+            [menu addItem:ri];
+        }
+    }
+
     return menu;
 }
 
@@ -416,6 +727,7 @@
     if (![self shouldTerminateApplication])
         return NSTerminateCancel;
     
+    [self saveCurrentSessionDocuments];
     self.terminationAlreadyHandled = YES;
     [[ASCPluginBridgeManager sharedInstance] stopAllServicesSynchronously];
     if (self.needsRestart) {
@@ -478,19 +790,60 @@
     }
     
     if (unsaved > 0) {
+        [self saveCurrentSessionDocuments];
         void (^showTerminationDialog)(void) = ^{
-        NSString * productName = [ASCHelper appName];
-        
         NSAlert *alert = [[NSAlert alloc] init];
-        [alert addButtonWithTitle:NSLocalizedString(@"Review Changes...", nil)];
-        [[alert addButtonWithTitle:NSLocalizedString(@"Cancel", nil)] setKeyEquivalent:@"\e"];
-        [alert addButtonWithTitle:NSLocalizedString(@"Delete and Quit", nil)];
-        [alert setMessageText:[NSString stringWithFormat:NSLocalizedString(@"You have %ld %@ documents with unconfirmed changes. Do you want to review these changes before quitting?", nil), (long)unsaved, productName]];
-        [alert setInformativeText:NSLocalizedString(@"If you don't review your documents, all your changeses will be lost.", nil)];
+        [alert addButtonWithTitle:@"全部保存并退出"];
+        [[alert addButtonWithTitle:@"取消"] setKeyEquivalent:@"\e"];
+        [alert addButtonWithTitle:@"逐个检查…"];
+        [alert addButtonWithTitle:@"放弃更改并退出"];
+        [alert setMessageText:[NSString stringWithFormat:@"当前有 %ld 个文档包含未保存的更改", (long)unsaved]];
+        [alert setInformativeText:@"选择「全部保存并退出」将保存已打开的本地文档后退出，避免丢失修改。"];
         [alert setAlertStyle:NSAlertStyleInformational];
         
         NSInteger result = [alert runModal];
         if (result == NSAlertFirstButtonReturn) {
+            // Save All & Quit
+            self.waitingForTerminateApp = YES;
+            NSInteger pendingLocalSaves = 0;
+            NSMutableArray<ASCTabView *> *untitledDirty = [NSMutableArray array];
+
+            if (controller) {
+                [controller.tabsWithChanges removeAllObjects];
+                NSArray * tabs = [NSArray arrayWithArray:controller.tabsControl.tabs];
+                for (ASCTabView * tab in tabs) {
+                    NSCefView * cefView = [controller cefViewWithTab:tab];
+                    if (cefView && ([cefView.data hasChanges] || [locked_uuids containsObject:tab.uuid])) {
+                        NSString *localPath = [tab.params[@"path"] isKindOfClass:[NSString class]] ? tab.params[@"path"] : nil;
+                        if (localPath.length > 0 && [[NSFileManager defaultManager] fileExistsAtPath:localPath]) {
+                            tab.params[@"shouldClose"] = @(YES);
+                            NSEditorApi::CAscMenuEvent * pEvent = new NSEditorApi::CAscMenuEvent(ASC_MENU_EVENT_TYPE_CEF_SAVE);
+                            [cefView apply:pEvent];
+                            pendingLocalSaves++;
+                        } else {
+                            [untitledDirty addObject:tab];
+                        }
+                    } else {
+                        [controller.tabsControl removeTab:tab selected:NO animated:NO];
+                    }
+                }
+                if (untitledDirty.count > 0) {
+                    controller.tabsWithChanges = untitledDirty;
+                    [controller safeCloseTabsWithChanges];
+                } else if (pendingLocalSaves == 0 && controller.tabsControl.tabs.count == 0) {
+                    [controller.view.window performClose:nil];
+                }
+            }
+
+            if (self.editorWindowControllers.count > 0 && pendingLocalSaves == 0 && untitledDirty.count == 0) {
+                [self safeCloseEditorWindows];
+            }
+        } else
+        if (result == NSAlertSecondButtonReturn) {
+            // Cancel
+            
+        } else
+        if (result == NSAlertThirdButtonReturn) {
             // Review Changes...
             self.waitingForTerminateApp = YES;
             
@@ -521,10 +874,6 @@
             if (tabs_count == 0) {
                 [self safeCloseEditorWindows];
             }
-            
-        } else
-        if (result == NSAlertSecondButtonReturn) {
-            // Cancel
             
         } else {
             // Delete and Quit
@@ -626,6 +975,17 @@
     } else if ([item action] == @selector(onMenuEULA:)) {
         return YES;
     } else if ([item action] == @selector(onPreferences:)) {
+        return YES;
+    } else if ([item action] == @selector(onMenuPreviousTab:) || [item action] == @selector(onMenuNextTab:)) {
+        return [self _mainCommonController].tabsControl.tabs.count > 1;
+    } else if ([item action] == @selector(onMenuReopenClosedTab:)) {
+        return [[self _mainCommonController] canReopenClosedTab];
+    } else if ([item action] == @selector(onMenuRevealInFinder:)) {
+        if ([keyWindow isKindOfClass:[ASCEditorWindow class]]) return YES;
+        return [[self _mainCommonController] activeDocumentFilePath].length > 0;
+    } else if ([item action] == @selector(onMenuToggleRestoreSession:)) {
+        BOOL on = [[NSUserDefaults standardUserDefaults] boolForKey:@"DC_RestoreLastSession"];
+        [item setState:on ? NSControlStateValueOn : NSControlStateValueOff];
         return YES;
     }
     
@@ -1717,6 +2077,23 @@
                         }
                     }
                 }
+            } else
+            if ( keyCode >= 49 && keyCode <= 57 && pData->get_IsCommandMac() && !pData->get_IsShift() && !pData->get_IsCtrl() && !pData->get_IsAlt() ) {
+                // Cmd+1..Cmd+9 switch tabs (Cmd+9 selects last tab)
+                [[self _mainCommonController] selectTabAtIndex:(NSUInteger)(keyCode - 49)];
+            } else
+            if ( (keyCode == 219 || keyCode == 221) && pData->get_IsCommandMac() && pData->get_IsShift() && !pData->get_IsCtrl() && !pData->get_IsAlt() ) {
+                // Cmd+Shift+[ / Cmd+Shift+] switch previous / next tab
+                ASCCommonViewController * controller = [self _mainCommonController];
+                if (keyCode == 219) {
+                    [controller.tabsControl selectPreviouseTab];
+                } else {
+                    [controller.tabsControl selectNextTab];
+                }
+            } else
+            if ( keyCode == 84 && pData->get_IsCommandMac() && pData->get_IsShift() && !pData->get_IsCtrl() && !pData->get_IsAlt() ) {
+                // Cmd+Shift+T reopen last closed tab
+                [[self _mainCommonController] reopenLastClosedTab];
             } else
             if ( keyCode == 87 ) { // W
                 // Handled by AppKit

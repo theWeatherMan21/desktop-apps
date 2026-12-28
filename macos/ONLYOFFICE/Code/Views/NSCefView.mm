@@ -49,6 +49,7 @@
 
 @interface NSCefView () {
     CCefViewWrapper* m_pCefView;
+    CGFloat _pinchZoomAccum;
 }
 @end
 
@@ -285,6 +286,33 @@
     CCefView * cef = [self cef];
     if (cef) {
         cef->SetParentWidgetInfo([jsonString stdwstring]);
+    }
+}
+
+- (void)magnifyWithEvent:(NSEvent *)event {
+    CCefView * cef = [self cef];
+    if (!cef || cef->GetType() != cvwtEditor) {
+        [super magnifyWithEvent:event];
+        return;
+    }
+
+    if (event.phase == NSEventPhaseBegan) {
+        _pinchZoomAccum = 0.0;
+    }
+
+    _pinchZoomAccum += event.magnification;
+
+    BOOL ended = (event.phase == NSEventPhaseEnded || event.phase == NSEventPhaseCancelled);
+    if (fabs(_pinchZoomAccum) >= 0.025 || (ended && fabs(_pinchZoomAccum) >= 0.008)) {
+        CGFloat delta = _pinchZoomAccum;
+        _pinchZoomAccum = 0.0;
+        if (delta > 0.35) delta = 0.35;
+        if (delta < -0.35) delta = -0.35;
+        NSString *param = [NSString stringWithFormat:@"%.4f", delta];
+        [self sendCommand:@"doccenter:zoom:delta" withParam:param];
+    }
+    if (ended) {
+        _pinchZoomAccum = 0.0;
     }
 }
 

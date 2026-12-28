@@ -59,9 +59,10 @@
     self.window.title = productName;
     
     [super windowDidLoad];
-    self.savedNormalFrame = [self.window frame];
 
+    [self.window setFrameUsingName:@"MainWindow"];
     [self.window setFrameAutosaveName:@"MainWindow"];
+    self.savedNormalFrame = [self.window frame];
     [self setShouldCascadeWindows:NO];
     if (@available(macOS 11.0, *)) {
         self.window.toolbarStyle = NSWindowToolbarStyleUnifiedCompact;

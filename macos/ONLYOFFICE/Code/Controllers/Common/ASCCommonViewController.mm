@@ -82,6 +82,7 @@
 @property (nonatomic) BOOL waitingForClose;
 @property (nonatomic, assign) id <ASCExternalDelegate> externalDelegate;
 @property (nonatomic) ASCTouchBarController *touchBarController;
+@property (nonatomic) NSMutableArray<NSString *> *closedTabPaths;
 @end
 
 @implementation ASCCommonViewController
@@ -90,6 +91,7 @@
     [super viewDidLoad];
     
     self.tabsWithChanges = @[].mutableCopy;
+    self.closedTabPaths = @[].mutableCopy;
     self.tabView.delegate = self;
     
     _externalDelegate = [[ASCExternalController shared] delegate];
@@ -349,6 +351,7 @@
 - (void)openPreferences {
     [self.tabView selectTabViewItemWithIdentifier:rootTabId];
     [self.tabsControl selectTab:nil];
+    [self updateWindowRepresentedURLForTab:nil];
     
     NSEditorApi::CAscExecCommandJS * pCommand = new NSEditorApi::CAscExecCommandJS;
     pCommand->put_Command(L"panel:select");
@@ -358,6 +361,115 @@
     pEvent->m_pData = pCommand;
     
     [self.cefStartPageView apply:pEvent];
+}
+
+- (NSString *)_localFilePathForTab:(ASCTabView *)tab {
+    if (!tab) return nil;
+    NSString *path = [tab.params[@"path"] isKindOfClass:[NSString class]] ? tab.params[@"path"] : nil;
+    if (!path.length) {
+        NSCefView *cefView = [self cefViewWithTab:tab];
+        if (cefView.data.path.length) {
+            path = cefView.data.path;
+        }
+        if (!path.length) {
+            NSString *orig = [cefView originalUrl];
+            if (orig.length) {
+                if ([orig hasPrefix:@"file://"]) {
+                    NSURL *u = [NSURL URLWithString:orig];
+                    path = u.path;
+                } else if ([orig hasPrefix:@"/"]) {
+                    path = orig;
+                }
+            }
+        }
+    }
+    if (path.length && [[NSFileManager defaultManager] fileExistsAtPath:path]) {
+        return path;
+    }
+    return nil;
+}
+
+- (void)_recordRecentDocumentPath:(NSString *)filePath {
+    if (!filePath.length || ![[NSFileManager defaultManager] fileExistsAtPath:filePath]) return;
+    NSURL *url = [NSURL fileURLWithPath:filePath];
+    if (url) {
+        [[NSDocumentController sharedDocumentController] noteNewRecentDocumentURL:url];
+    }
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSArray<NSString *> *existing = [defaults stringArrayForKey:@"DC_RecentDocumentPaths"] ?: @[];
+    NSMutableArray<NSString *> *updated = [NSMutableArray arrayWithObject:filePath];
+    for (NSString *p in existing) {
+        if (![p isEqualToString:filePath] && [[NSFileManager defaultManager] fileExistsAtPath:p]) {
+            [updated addObject:p];
+        }
+        if (updated.count >= 12) break;
+    }
+    [defaults setObject:updated forKey:@"DC_RecentDocumentPaths"];
+}
+
+- (void)updateWindowRepresentedURLForTab:(ASCTabView *)tab {
+    NSWindow *win = self.view.window;
+    if (!win) return;
+    NSString *path = [self _localFilePathForTab:tab];
+    if (path.length) {
+        win.representedURL = [NSURL fileURLWithPath:path];
+    } else {
+        win.representedURL = nil;
+    }
+}
+
+- (void)selectTabAtIndex:(NSUInteger)index {
+    NSArray *tabs = self.tabsControl.tabs;
+    if (tabs.count == 0) return;
+    NSUInteger targetIdx = (index == 8 || index >= tabs.count) ? (tabs.count - 1) : index;
+    ASCTabView *tab = tabs[targetIdx];
+    if (tab) {
+        [self.tabsControl selectTab:tab];
+    }
+}
+
+- (BOOL)canReopenClosedTab {
+    return self.closedTabPaths.count > 0;
+}
+
+- (void)reopenLastClosedTab {
+    while (self.closedTabPaths.count > 0) {
+        NSString *lastPath = [self.closedTabPaths lastObject];
+        [self.closedTabPaths removeLastObject];
+        if (lastPath.length && [[NSFileManager defaultManager] fileExistsAtPath:lastPath]) {
+            [[NSNotificationCenter defaultCenter] postNotificationName:CEFEventNameCreateTab
+                                                                object:nil
+                                                              userInfo:@{
+                                                                  @"action": @(ASCTabActionOpenLocalFile),
+                                                                  @"path": lastPath,
+                                                                  @"active": @(YES),
+                                                                  @"external": @(YES)
+                                                              }];
+            return;
+        }
+    }
+}
+
+- (NSString *)activeDocumentFilePath {
+    return [self _localFilePathForTab:[self.tabsControl selectedTab]];
+}
+
+- (void)revealActiveFileInFinder {
+    NSString *path = [self activeDocumentFilePath];
+    if (path.length && [[NSFileManager defaultManager] fileExistsAtPath:path]) {
+        [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:@[[NSURL fileURLWithPath:path]]];
+    }
+}
+
+- (NSArray<NSString *> *)openLocalFilePaths {
+    NSMutableArray<NSString *> *paths = [NSMutableArray array];
+    for (ASCTabView *tab in self.tabsControl.tabs) {
+        NSString *path = [self _localFilePathForTab:tab];
+        if (path.length && ![paths containsObject:path]) {
+            [paths addObject:path];
+        }
+    }
+    return [paths copy];
 }
 
 - (void)onOpenAppLink {
@@ -1279,6 +1391,7 @@
 
 - (void)tabs:(ASCTabsControl *)control didSelectTab:(ASCTabView *)tab {
     [[ASCSharedSettings sharedInstance] setSetting:tab forKey:kSettingsCurrentTab];
+    [self updateWindowRepresentedURLForTab:tab];
     
     if (tab) {
         [self.tabView selectTabViewItemWithIdentifier:tab.uuid];
@@ -1405,6 +1518,7 @@
                 
             case ASCTabActionOpenLocalFile: {
                 NSString * filePath = tab.params[@"path"];
+                [self _recordRecentDocumentPath:filePath];
                 
                 int fileFormatType = CCefViewEditor::GetFileFormat([filePath stdwstring]);
                 [cefView openFileWithName:filePath type:fileFormatType];
@@ -1494,6 +1608,14 @@
     BOOL isDetached = [tab.params[@"detached"] boolValue];
 
     if (!isDetached) {
+        NSString *closedPath = [self _localFilePathForTab:tab];
+        if (closedPath.length) {
+            [self.closedTabPaths removeObject:closedPath];
+            [self.closedTabPaths addObject:closedPath];
+            if (self.closedTabPaths.count > 20) {
+                [self.closedTabPaths removeObjectAtIndex:0];
+            }
+        }
         CAscApplicationManager * appManager = [NSAscApplicationWorker getAppManager];
         appManager->DestroyCefView([tab.uuid intValue]);
 

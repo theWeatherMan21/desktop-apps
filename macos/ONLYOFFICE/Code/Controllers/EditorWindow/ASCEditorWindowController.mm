@@ -111,6 +111,10 @@ typedef NS_ENUM(NSInteger, EditorHeaderLayout) {
     if (savedFrame) {
         [self.window setFrameFromString:savedFrame];
     }
+    NSString *docPath = [self documentFilePath];
+    if (docPath.length > 0 && [[NSFileManager defaultManager] fileExistsAtPath:docPath]) {
+        self.window.representedURL = [NSURL fileURLWithPath:docPath];
+    }
     
     void (^addObserverFor)(_Nullable NSNotificationName, SEL) = ^(_Nullable NSNotificationName name, SEL selector) {
         [[NSNotificationCenter defaultCenter] addObserver:self

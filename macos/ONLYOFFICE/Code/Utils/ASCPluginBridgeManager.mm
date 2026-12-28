@@ -611,4 +611,99 @@
     });
 }
 
+- (NSString *)logPathForServiceId:(NSString *)serviceId {
+    NSString *logsDir = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Logs"];
+    NSString *fileName = [NSString stringWithFormat:@"mcallister-doc-center-bridge-%@.log",
+                          [ASCPluginBridgeManager sanitizeIdentifier:serviceId]];
+    return [logsDir stringByAppendingPathComponent:fileName];
+}
+
+- (NSArray<NSDictionary *> *)serviceStatusSnapshots {
+    __block NSArray<NSDictionary *> *result = @[];
+    dispatch_sync(self.queue, ^{
+        NSArray<NSDictionary *> *defaults = @[
+            @{ @"id": @"mail-radar", @"name": @"Mail Radar Bridge", @"port": @(8793), @"guid": @"{4C91B7E2-3A58-4D16-9F20-7E6B2C18A5D4}" },
+            @{ @"id": @"shiptrack",  @"name": @"ShipTrack Bridge",  @"port": @(8791), @"guid": @"{8F4D2A19-6B3E-4C71-9E52-1D8A4F30C6B2}" },
+        ];
+        NSMutableArray<NSDictionary *> *out = [NSMutableArray array];
+        NSMutableSet<NSString *> *seen = [NSMutableSet set];
+
+        for (NSDictionary *def in defaults) {
+            NSString *sid = def[@"id"];
+            [seen addObject:sid];
+            ASCManagedPluginBridge *rec = self.services[sid];
+            BOOL running = (rec && rec.task && rec.task.isRunning);
+            pid_t pid = running ? rec.task.processIdentifier : 0;
+            NSInteger uptime = (running && rec.lastLaunchDate) ? (NSInteger)MAX(0, [[NSDate date] timeIntervalSinceDate:rec.lastLaunchDate]) : 0;
+            NSInteger port = (rec && rec.port > 0) ? rec.port : [def[@"port"] integerValue];
+            [out addObject:@{
+                @"id": sid,
+                @"name": def[@"name"],
+                @"guid": rec.guid ?: def[@"guid"],
+                @"running": @(running),
+                @"pid": @(pid),
+                @"port": @(port),
+                @"uptimeSec": @(uptime),
+                @"runtime": rec.runtimeMode ?: @"bundled",
+                @"activeViews": @(rec ? rec.activeViewIds.count : 0),
+                @"logPath": [self logPathForServiceId:sid],
+            }];
+        }
+
+        for (NSString *sid in self.services) {
+            if ([seen containsObject:sid]) continue;
+            ASCManagedPluginBridge *rec = self.services[sid];
+            BOOL running = (rec && rec.task && rec.task.isRunning);
+            pid_t pid = running ? rec.task.processIdentifier : 0;
+            NSInteger uptime = (running && rec.lastLaunchDate) ? (NSInteger)MAX(0, [[NSDate date] timeIntervalSinceDate:rec.lastLaunchDate]) : 0;
+            [out addObject:@{
+                @"id": sid,
+                @"name": sid,
+                @"guid": rec.guid ?: @"",
+                @"running": @(running),
+                @"pid": @(pid),
+                @"port": @(rec.port),
+                @"uptimeSec": @(uptime),
+                @"runtime": rec.runtimeMode ?: @"bundled",
+                @"activeViews": @(rec.activeViewIds.count),
+                @"logPath": [self logPathForServiceId:sid],
+            }];
+        }
+        result = [out copy];
+    });
+    return result;
+}
+
+- (void)restartServiceWithId:(NSString *)serviceId {
+    if (!serviceId.length) return;
+    dispatch_async(self.queue, ^{
+        if (self.terminatingAll) return;
+        ASCManagedPluginBridge *record = self.services[serviceId];
+        if (!record) {
+            // Allow manual start/restart from the Services menu even if no plugin tab has leased it yet.
+            NSString *guid = nil;
+            if ([serviceId isEqualToString:@"mail-radar"]) {
+                guid = @"{4C91B7E2-3A58-4D16-9F20-7E6B2C18A5D4}";
+            } else if ([serviceId isEqualToString:@"shiptrack"]) {
+                guid = @"{8F4D2A19-6B3E-4C71-9E52-1D8A4F30C6B2}";
+            }
+            if (!guid.length) return;
+            NSString *json = [NSString stringWithFormat:@"{\"id\":\"%@\",\"guid\":\"%@\"}", serviceId, guid];
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [self startServiceWithJson:json senderId:-1];
+            });
+            return;
+        }
+
+        if (record.activeViewIds.count == 0) {
+            [record.activeViewIds addObject:@(-1)];
+        }
+        record.stopGeneration += 1;
+        record.consecutiveCrashes = 0;
+        [self _terminateRecordLocked:record synchronous:YES];
+        record.stopping = NO;
+        [self _launchRecordLocked:record];
+    });
+}
+
 @end

@@ -29,6 +29,15 @@ NS_ASSUME_NONNULL_BEGIN
 /// Synchronously stop all managed plugin bridge processes (called on application termination).
 - (void)stopAllServicesSynchronously;
 
+/// Return live status snapshots for known embedded plugin bridge services (mail-radar, shiptrack, etc.).
+- (NSArray<NSDictionary *> *)serviceStatusSnapshots;
+
+/// Restart a managed plugin bridge service by its serviceId (e.g. "mail-radar" or "shiptrack").
+- (void)restartServiceWithId:(NSString *)serviceId;
+
+/// Return the log file path for a given serviceId (creating parent dir if needed).
+- (NSString *)logPathForServiceId:(NSString *)serviceId;
+
 @end
 
 NS_ASSUME_NONNULL_END

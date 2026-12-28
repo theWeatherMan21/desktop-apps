@@ -61,6 +61,14 @@
 - (void)openEULA;
 - (void)openPreferences;
 
+- (void)selectTabAtIndex:(NSUInteger)index;
+- (void)reopenLastClosedTab;
+- (BOOL)canReopenClosedTab;
+- (NSString *)activeDocumentFilePath;
+- (void)revealActiveFileInFinder;
+- (NSArray<NSString *> *)openLocalFilePaths;
+- (void)updateWindowRepresentedURLForTab:(ASCTabView *)tab;
+
 - (void)importUserTemplates:(NSArray<NSString *> *)filePaths;
 - (void)onAddUserTemplateFiles:(NSNotification *)notification;
 - (void)onAddUserTemplateFolder:(NSNotification *)notification;
