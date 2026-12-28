@@ -50,6 +50,9 @@
 @interface NSCefView () {
     CCefViewWrapper* m_pCefView;
     CGFloat _pinchZoomAccum;
+    CGFloat _rotateAccum;
+    BOOL _rotateFiredInGesture;
+    id _gestureMonitor;
 }
 @end
 
@@ -70,8 +73,60 @@
         [self setLayer:viewLayer];
 
         m_pCefView = new CCefViewMedia(self);
+        [self _installTrackpadGestureMonitor];
     }
     return self;
+}
+
+- (void)_installTrackpadGestureMonitor {
+    if (_gestureMonitor) return;
+    __weak typeof(self) weakSelf = self;
+    NSEventMask mask = NSEventMaskMagnify | NSEventMaskSmartMagnify | NSEventMaskRotate | NSEventMaskSwipe;
+    _gestureMonitor = [NSEvent addLocalMonitorForEventsMatchingMask:mask handler:^NSEvent * _Nullable(NSEvent *event) {
+        NSCefView *strongSelf = weakSelf;
+        if (!strongSelf || !strongSelf.window || strongSelf.isHiddenOrHasHiddenAncestor) {
+            return event;
+        }
+        if (event.window != strongSelf.window) {
+            return event;
+        }
+        CCefView *cef = [strongSelf cef];
+        if (!cef || cef->GetType() != cvwtEditor) {
+            return event;
+        }
+        NSPoint localPt = [strongSelf convertPoint:event.locationInWindow fromView:nil];
+        if (!NSPointInRect(localPt, strongSelf.bounds)) {
+            return event;
+        }
+
+        switch (event.type) {
+            case NSEventTypeMagnify:
+                [strongSelf _handleTrackpadMagnify:event];
+                return nil;
+            case NSEventTypeSmartMagnify:
+                [strongSelf sendCommand:@"doccenter:gesture:smartzoom" withParam:@""];
+                return nil;
+            case NSEventTypeRotate:
+                [strongSelf _handleTrackpadRotate:event];
+                return nil;
+            case NSEventTypeSwipe:
+                if (fabs(event.deltaX) > fabs(event.deltaY) && fabs(event.deltaX) > 0.1) {
+                    NSString *dir = (event.deltaX > 0) ? @"prev" : @"next";
+                    [strongSelf sendCommand:@"doccenter:gesture:swipe" withParam:dir];
+                    return nil;
+                }
+                return event;
+            default:
+                return event;
+        }
+    }];
+}
+
+- (void)_removeTrackpadGestureMonitor {
+    if (_gestureMonitor) {
+        [NSEvent removeMonitor:_gestureMonitor];
+        _gestureMonitor = nil;
+    }
 }
 
 - (void)dealloc {
@@ -83,6 +138,7 @@
 }
 
 - (void)internalClean {
+    [self _removeTrackpadGestureMonitor];
     if (NULL != m_pCefView) {
         if (m_pCefView->GetCefView()) {
             NSInteger viewId = m_pCefView->GetCefView()->GetId();
@@ -289,13 +345,7 @@
     }
 }
 
-- (void)magnifyWithEvent:(NSEvent *)event {
-    CCefView * cef = [self cef];
-    if (!cef || cef->GetType() != cvwtEditor) {
-        [super magnifyWithEvent:event];
-        return;
-    }
-
+- (void)_handleTrackpadMagnify:(NSEvent *)event {
     if (event.phase == NSEventPhaseBegan) {
         _pinchZoomAccum = 0.0;
     }
@@ -303,7 +353,7 @@
     _pinchZoomAccum += event.magnification;
 
     BOOL ended = (event.phase == NSEventPhaseEnded || event.phase == NSEventPhaseCancelled);
-    if (fabs(_pinchZoomAccum) >= 0.025 || (ended && fabs(_pinchZoomAccum) >= 0.008)) {
+    if (fabs(_pinchZoomAccum) >= 0.015 || (ended && fabs(_pinchZoomAccum) >= 0.006)) {
         CGFloat delta = _pinchZoomAccum;
         _pinchZoomAccum = 0.0;
         if (delta > 0.35) delta = 0.35;
@@ -314,6 +364,66 @@
     if (ended) {
         _pinchZoomAccum = 0.0;
     }
+}
+
+- (void)_handleTrackpadRotate:(NSEvent *)event {
+    if (event.phase == NSEventPhaseBegan) {
+        _rotateAccum = 0.0;
+        _rotateFiredInGesture = NO;
+    }
+    _rotateAccum += event.rotation;
+    // AppKit rotation: positive = counter-clockwise, negative = clockwise
+    if (!_rotateFiredInGesture && fabs(_rotateAccum) >= 32.0) {
+        _rotateFiredInGesture = YES;
+        NSString *deg = (_rotateAccum < 0) ? @"90" : @"-90";
+        _rotateAccum = 0.0;
+        [self sendCommand:@"doccenter:gesture:rotate" withParam:deg];
+    }
+    if (event.phase == NSEventPhaseEnded || event.phase == NSEventPhaseCancelled) {
+        _rotateAccum = 0.0;
+        _rotateFiredInGesture = NO;
+    }
+}
+
+- (void)magnifyWithEvent:(NSEvent *)event {
+    CCefView * cef = [self cef];
+    if (!cef || cef->GetType() != cvwtEditor) {
+        [super magnifyWithEvent:event];
+        return;
+    }
+    [self _handleTrackpadMagnify:event];
+}
+
+- (void)smartMagnifyWithEvent:(NSEvent *)event {
+    CCefView * cef = [self cef];
+    if (!cef || cef->GetType() != cvwtEditor) {
+        [super smartMagnifyWithEvent:event];
+        return;
+    }
+    [self sendCommand:@"doccenter:gesture:smartzoom" withParam:@""];
+}
+
+- (void)rotateWithEvent:(NSEvent *)event {
+    CCefView * cef = [self cef];
+    if (!cef || cef->GetType() != cvwtEditor) {
+        [super rotateWithEvent:event];
+        return;
+    }
+    [self _handleTrackpadRotate:event];
+}
+
+- (void)swipeWithEvent:(NSEvent *)event {
+    CCefView * cef = [self cef];
+    if (!cef || cef->GetType() != cvwtEditor) {
+        [super swipeWithEvent:event];
+        return;
+    }
+    if (fabs(event.deltaX) > fabs(event.deltaY) && fabs(event.deltaX) > 0.1) {
+        NSString *dir = (event.deltaX > 0) ? @"prev" : @"next";
+        [self sendCommand:@"doccenter:gesture:swipe" withParam:dir];
+        return;
+    }
+    [super swipeWithEvent:event];
 }
 
 - (void)sendCommand:(NSString *)command withParam:(NSString *)param {

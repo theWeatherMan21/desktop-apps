@@ -102,8 +102,22 @@
         NSString * nscntr = [NSString stringWithstdwstring:!wcntr.empty() ? wcntr : [[ASCLinguist appLanguageCode] stdwstring]];
         [_jsVariables setValue:nscntr forKey:@"country"];
 
-        NSDictionary * dcPrefs = [[NSUserDefaults standardUserDefaults] dictionaryForKey:kSettingsDocCenterPrefs];
+        NSUserDefaults * defaults = [NSUserDefaults standardUserDefaults];
+        NSDictionary * dcPrefs = [defaults dictionaryForKey:kSettingsDocCenterPrefs];
         if (dcPrefs) {
+            if (![defaults boolForKey:@"DC_MigratedRealtimeAutoSave"]) {
+                NSMutableDictionary * upgraded = [dcPrefs mutableCopy];
+                id curIv = upgraded[@"autoSaveInterval"];
+                id curEn = upgraded[@"autoSaveEnabled"];
+                if ((curEn == nil || [curEn boolValue]) && (!curIv || [[NSString stringWithFormat:@"%@", curIv] isEqualToString:@"5"])) {
+                    upgraded[@"autoSaveInterval"] = @"realtime";
+                    upgraded[@"autoSaveEnabled"] = @(YES);
+                    dcPrefs = [upgraded copy];
+                    [defaults setObject:dcPrefs forKey:kSettingsDocCenterPrefs];
+                }
+                [defaults setBool:YES forKey:@"DC_MigratedRealtimeAutoSave"];
+                [defaults synchronize];
+            }
             [_jsVariables setObject:dcPrefs forKey:@"docCenterPrefs"];
         }
     }

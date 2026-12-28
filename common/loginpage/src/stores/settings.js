@@ -128,7 +128,7 @@ export const defaultDocCenterPrefs = Object.freeze({
 
   // 8. Saving & Encoding
   autoSaveEnabled: true,
-  autoSaveInterval: "5",
+  autoSaveInterval: "realtime",
   defaultSaveDir: "",
   docCompatibleMode: "ooxml",
   csvEncoding: "65001",
@@ -208,6 +208,14 @@ batch(() => {
       setSettings(key, FONT_VALUE_MIGRATION[cur]);
     }
   }
+  try {
+    if (!window.localStorage.getItem("dc-migrated-autosave-realtime")) {
+      if (String(settings.autoSaveInterval) === "5" && settings.autoSaveEnabled !== false) {
+        setSettings("autoSaveInterval", "realtime");
+      }
+      window.localStorage.setItem("dc-migrated-autosave-realtime", "1");
+    }
+  } catch {}
 });
 
 export { settings, setSettings, defaultSettings };

@@ -7,6 +7,7 @@ import styles from "../general/index.module.css";
 
 export default function SavingSettings() {
   const intervalOptions = createMemo(() => [
+    { value: "realtime", label: t("settIntervalRealtime", "每次改动后自动保存（低开销智能防抖 · 推荐）") },
     { value: "1", label: t("settIntervalMin", "Every $1 minute").replace("$1", "1") },
     { value: "2", label: t("settIntervalMins", "Every $1 minutes").replace("$1", "2") },
     { value: "5", label: t("settIntervalMins", "Every $1 minutes").replace("$1", "5") },
@@ -49,7 +50,7 @@ export default function SavingSettings() {
             <label for="chb-autosave" class={styles.rowLabelBlock}>
               {t("settAutoSaveEnabled", "Enable AutoSave for local files")}
               <span class={styles.rowDesc}>
-                {t("settAutoSaveDesc", "Automatically saves modified existing local files on schedule without prompting for new unsaved documents.")}
+                {t("settAutoSaveDesc", "事件驱动低开销自动保存：改动停顿 1.5s 空闲帧落盘、连续编辑自动合并、避让单元格/输入法编辑态，切窗自动保底保存（仅针对已保存本地文件）。")}
               </span>
             </label>
             <Switch
