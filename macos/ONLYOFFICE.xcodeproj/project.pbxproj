@@ -144,6 +144,7 @@
 		FC0BD686258B63F700C47F95 /* NSView+Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = FC73E6DB207DE3C700EFFD2F /* NSView+Extensions.m */; };
 		FC0BD687258B63F700C47F95 /* ASCApplicationManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = FC3BFE0B1BBEBB7B0040C904 /* ASCApplicationManager.mm */; };
 		FC0BD688258B63F700C47F95 /* ASCSharedSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = FCA4502D1C2063460007134D /* ASCSharedSettings.m */; };
+		DC01A00126DD018B00000003 /* ASCPluginBridgeManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = DC01A00126DD018B00000002 /* ASCPluginBridgeManager.mm */; };
 		FC0BD689258B63F700C47F95 /* ASCDownloadCellView.m in Sources */ = {isa = PBXBuildFile; fileRef = FCAA9A3D1BBA802100F3C47F /* ASCDownloadCellView.m */; };
 		FC0BD68A258B63F700C47F95 /* ASCSavePanelWithFormatController.m in Sources */ = {isa = PBXBuildFile; fileRef = FCC77C73206CEE5A001B7837 /* ASCSavePanelWithFormatController.m */; };
 		FC0BD68B258B63F700C47F95 /* ASCCommonViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = FCA9A18F1BA6DC6000ABF3AB /* ASCCommonViewController.mm */; };
@@ -307,6 +308,7 @@
 		FCA3F30F2570EC9500DCAB12 /* file-htm.icns in Resources */ = {isa = PBXBuildFile; fileRef = FCA3F3052570EC9500DCAB12 /* file-htm.icns */; };
 		FCA3F3102570EC9500DCAB12 /* file-epub.icns in Resources */ = {isa = PBXBuildFile; fileRef = FCA3F3062570EC9500DCAB12 /* file-epub.icns */; };
 		FCA4502E1C2063460007134D /* ASCSharedSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = FCA4502D1C2063460007134D /* ASCSharedSettings.m */; };
+		DC01A00126DD018B00000004 /* ASCPluginBridgeManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = DC01A00126DD018B00000002 /* ASCPluginBridgeManager.mm */; };
 		FCA9A1901BA6DC6000ABF3AB /* ASCCommonViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = FCA9A18F1BA6DC6000ABF3AB /* ASCCommonViewController.mm */; };
 		FCA9A1951BA6DE2700ABF3AB /* ASCTitleBarController.mm in Sources */ = {isa = PBXBuildFile; fileRef = FCA9A1921BA6DE2700ABF3AB /* ASCTitleBarController.mm */; };
 		FCA9A1961BA6DE2700ABF3AB /* ASCTitleWindowController.mm in Sources */ = {isa = PBXBuildFile; fileRef = FCA9A1941BA6DE2700ABF3AB /* ASCTitleWindowController.mm */; };
@@ -318,6 +320,7 @@
 		FCB4C6BD26DD018B0012C20D /* NSView+Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = FC73E6DB207DE3C700EFFD2F /* NSView+Extensions.m */; };
 		FCB4C6BE26DD018B0012C20D /* ASCApplicationManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = FC3BFE0B1BBEBB7B0040C904 /* ASCApplicationManager.mm */; };
 		FCB4C6BF26DD018B0012C20D /* ASCSharedSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = FCA4502D1C2063460007134D /* ASCSharedSettings.m */; };
+		DC01A00126DD018B00000005 /* ASCPluginBridgeManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = DC01A00126DD018B00000002 /* ASCPluginBridgeManager.mm */; };
 		FCB4C6C026DD018B0012C20D /* ASCDownloadCellView.m in Sources */ = {isa = PBXBuildFile; fileRef = FCAA9A3D1BBA802100F3C47F /* ASCDownloadCellView.m */; };
 		FCB4C6C126DD018B0012C20D /* ASCSavePanelWithFormatController.m in Sources */ = {isa = PBXBuildFile; fileRef = FCC77C73206CEE5A001B7837 /* ASCSavePanelWithFormatController.m */; };
 		FCB4C6C226DD018B0012C20D /* ASCCommonViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = FCA9A18F1BA6DC6000ABF3AB /* ASCCommonViewController.mm */; };
@@ -1042,6 +1045,8 @@
 		FCA3F3062570EC9500DCAB12 /* file-epub.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = "file-epub.icns"; sourceTree = "<group>"; };
 		FCA4502C1C2063460007134D /* ASCSharedSettings.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASCSharedSettings.h; sourceTree = "<group>"; };
 		FCA4502D1C2063460007134D /* ASCSharedSettings.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ASCSharedSettings.m; sourceTree = "<group>"; };
+		DC01A00126DD018B00000001 /* ASCPluginBridgeManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASCPluginBridgeManager.h; sourceTree = "<group>"; };
+		DC01A00126DD018B00000002 /* ASCPluginBridgeManager.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = ASCPluginBridgeManager.mm; sourceTree = "<group>"; };
 		FCA9A18E1BA6DC6000ABF3AB /* ASCCommonViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASCCommonViewController.h; sourceTree = "<group>"; };
 		FCA9A18F1BA6DC6000ABF3AB /* ASCCommonViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = ASCCommonViewController.mm; sourceTree = "<group>"; };
 		FCA9A1911BA6DE2700ABF3AB /* ASCTitleBarController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ASCTitleBarController.h; sourceTree = "<group>"; };
@@ -1560,6 +1565,8 @@
 				FCD294651BB97C8B00318930 /* ASCMulticastDelegate.m */,
 				FCA4502C1C2063460007134D /* ASCSharedSettings.h */,
 				FCA4502D1C2063460007134D /* ASCSharedSettings.m */,
+				DC01A00126DD018B00000001 /* ASCPluginBridgeManager.h */,
+				DC01A00126DD018B00000002 /* ASCPluginBridgeManager.mm */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -2469,6 +2476,7 @@
 				FC0BD686258B63F700C47F95 /* NSView+Extensions.m in Sources */,
 				FC0BD687258B63F700C47F95 /* ASCApplicationManager.mm in Sources */,
 				FC0BD688258B63F700C47F95 /* ASCSharedSettings.m in Sources */,
+				DC01A00126DD018B00000003 /* ASCPluginBridgeManager.mm in Sources */,
 				FC0BD689258B63F700C47F95 /* ASCDownloadCellView.m in Sources */,
 				FC0BD68A258B63F700C47F95 /* ASCSavePanelWithFormatController.m in Sources */,
 				FC0BD68B258B63F700C47F95 /* ASCCommonViewController.mm in Sources */,
@@ -2554,6 +2562,7 @@
 				FCB4C6BD26DD018B0012C20D /* NSView+Extensions.m in Sources */,
 				FCB4C6BE26DD018B0012C20D /* ASCApplicationManager.mm in Sources */,
 				FCB4C6BF26DD018B0012C20D /* ASCSharedSettings.m in Sources */,
+				DC01A00126DD018B00000005 /* ASCPluginBridgeManager.mm in Sources */,
 				FCB4C6C026DD018B0012C20D /* ASCDownloadCellView.m in Sources */,
 				FCB4C6C126DD018B0012C20D /* ASCSavePanelWithFormatController.m in Sources */,
 				FCB4C6C226DD018B0012C20D /* ASCCommonViewController.mm in Sources */,
@@ -2639,6 +2648,7 @@
 				FC73E6DC207DE3C700EFFD2F /* NSView+Extensions.m in Sources */,
 				FC3BFE0D1BBEBB7B0040C904 /* ASCApplicationManager.mm in Sources */,
 				FCA4502E1C2063460007134D /* ASCSharedSettings.m in Sources */,
+				DC01A00126DD018B00000004 /* ASCPluginBridgeManager.mm in Sources */,
 				FCAA9A3E1BBA802100F3C47F /* ASCDownloadCellView.m in Sources */,
 				FCC77C7C206CEE5B001B7837 /* ASCSavePanelWithFormatController.m in Sources */,
 				FCA9A1901BA6DC6000ABF3AB /* ASCCommonViewController.mm in Sources */,

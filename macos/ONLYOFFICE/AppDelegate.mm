@@ -63,6 +63,7 @@
 #import "ASCExternalController.h"
 #import "ASCEditorJSVariables.h"
 #import "ASCThemesController.h"
+#import "ASCPluginBridgeManager.h"
 #import "ASCEventsController.h"
 #import "NSAlert+SynchronousSheet.h"
 #import "NSString+Extensions.h"
@@ -391,6 +392,7 @@
 
 - (void)applicationWillTerminate:(NSNotification *)aNotification {
     // Insert code here to tear down your application
+    [[ASCPluginBridgeManager sharedInstance] stopAllServicesSynchronously];
 
 #ifdef _PRODUCT_ONLYOFFICE
     [[AnalyticsHelper sharedInstance] handleApplicationWillClose];
@@ -415,6 +417,7 @@
         return NSTerminateCancel;
     
     self.terminationAlreadyHandled = YES;
+    [[ASCPluginBridgeManager sharedInstance] stopAllServicesSynchronously];
     if (self.needsRestart) {
         [ASCHelper restartApp];
     }

@@ -57,6 +57,7 @@
 #import "ASCEditorJSVariables.h"
 #import "ASCThemesController.h"
 #import "ASCProviders.h"
+#import "ASCPluginBridgeManager.h"
 
 #pragma mark -
 #pragma mark ========================================================
@@ -122,6 +123,9 @@ public:
                     }
                         
                     case ASC_MENU_EVENT_TYPE_CEF_ONCLOSE:
+                        if (senderId >= 0) {
+                            [[ASCPluginBridgeManager sharedInstance] releaseAllForViewId:senderId];
+                        }
                         break;
                         
                     case ASC_MENU_EVENT_TYPE_CEF_DOCUMENT_NAME: {
@@ -180,6 +184,9 @@ public:
                     }
                         
                     case ASC_MENU_EVENT_TYPE_CEF_ONBEFORECLOSE:
+                        if (senderId >= 0) {
+                            [[ASCPluginBridgeManager sharedInstance] releaseAllForViewId:senderId];
+                        }
                         break;
                         
                     case ASC_MENU_EVENT_TYPE_CEF_DOWNLOAD: {
@@ -1139,6 +1146,12 @@ public:
                                                                                          @"viewId": [NSString stringWithFormat:@"%d", senderId],
                                                                                          @"info": [NSString stringWithstdwstring:param]
                                                                                          }];
+                        } else if (cmd.compare(L"plugin:bridge:start") == 0) {
+                            [[ASCPluginBridgeManager sharedInstance] startServiceWithJson:[NSString stringWithstdwstring:param]
+                                                                                 senderId:senderId];
+                        } else if (cmd.compare(L"plugin:bridge:stop") == 0) {
+                            [[ASCPluginBridgeManager sharedInstance] stopServiceWithJson:[NSString stringWithstdwstring:param]
+                                                                                senderId:senderId];
                         } else if (cmd.compare(L"title:button") == 0 ) {
                             [[NSNotificationCenter defaultCenter] postNotificationName:CEFEventNameWebTitleChanged
                                                                                 object:nil

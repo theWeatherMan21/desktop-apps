@@ -42,6 +42,7 @@
 //
 
 #import "NSCefView.h"
+#import "ASCPluginBridgeManager.h"
 #import "NSString+Extensions.h"
 #import "mac_application.h"
 #import "mac_cefviewmedia.h"
@@ -83,6 +84,10 @@
 - (void)internalClean {
     if (NULL != m_pCefView) {
         if (m_pCefView->GetCefView()) {
+            NSInteger viewId = m_pCefView->GetCefView()->GetId();
+            if (viewId >= 0) {
+                [[ASCPluginBridgeManager sharedInstance] releaseAllForViewId:viewId];
+            }
             m_pCefView->GetCefView()->OnDestroyWidgetImpl();
         }
         
