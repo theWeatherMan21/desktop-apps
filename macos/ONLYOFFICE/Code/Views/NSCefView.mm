@@ -49,7 +49,8 @@
 
 @interface NSCefView () {
     CCefViewWrapper* m_pCefView;
-    CGFloat _pinchZoomAccum;
+    CGFloat _pinchScale;
+    CFTimeInterval _lastPinchSendTime;
     CGFloat _rotateAccum;
     BOOL _rotateFiredInGesture;
     id _gestureMonitor;
@@ -346,23 +347,33 @@
 }
 
 - (void)_handleTrackpadMagnify:(NSEvent *)event {
-    if (event.phase == NSEventPhaseBegan) {
-        _pinchZoomAccum = 0.0;
-    }
-
-    _pinchZoomAccum += event.magnification;
-
+    BOOL began = (event.phase == NSEventPhaseBegan || _pinchScale <= 0.0);
     BOOL ended = (event.phase == NSEventPhaseEnded || event.phase == NSEventPhaseCancelled);
-    if (fabs(_pinchZoomAccum) >= 0.015 || (ended && fabs(_pinchZoomAccum) >= 0.006)) {
-        CGFloat delta = _pinchZoomAccum;
-        _pinchZoomAccum = 0.0;
-        if (delta > 0.35) delta = 0.35;
-        if (delta < -0.35) delta = -0.35;
-        NSString *param = [NSString stringWithFormat:@"%.4f", delta];
-        [self sendCommand:@"doccenter:zoom:delta" withParam:param];
+
+    if (began) {
+        _pinchScale = 1.0;
+        _lastPinchSendTime = 0.0;
     }
+
+    if (event.magnification != 0.0) {
+        _pinchScale *= exp(event.magnification);
+        if (_pinchScale < 0.20) _pinchScale = 0.20;
+        if (_pinchScale > 5.00) _pinchScale = 5.00;
+    }
+
+    CFTimeInterval now = CACurrentMediaTime();
+    if (!began && !ended && (now - _lastPinchSendTime) < 0.015) {
+        return;
+    }
+    _lastPinchSendTime = now;
+
+    NSString *phaseStr = ended ? @"ended" : (began ? @"began" : @"changed");
+    NSString *param = [NSString stringWithFormat:@"{\"phase\":\"%@\",\"ratio\":%.4f}", phaseStr, _pinchScale];
+    [self sendCommand:@"doccenter:zoom:pinch" withParam:param];
+
     if (ended) {
-        _pinchZoomAccum = 0.0;
+        _pinchScale = 0.0;
+        _lastPinchSendTime = 0.0;
     }
 }
 
