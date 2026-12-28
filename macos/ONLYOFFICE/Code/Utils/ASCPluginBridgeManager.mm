@@ -15,6 +15,7 @@
 @property (nonatomic, copy) NSString *runtimeMode;
 @property (nonatomic, copy) NSString *nodePath;
 @property (nonatomic, assign) NSInteger port;
+@property (nonatomic, copy, nullable) NSDictionary<NSString *, NSString *> *extraEnv;
 @property (nonatomic, strong) NSMutableSet<NSNumber *> *activeViewIds;
 @property (nonatomic, strong, nullable) NSTask *task;
 @property (nonatomic, strong, nullable) NSPipe *stdinPipe;
@@ -294,6 +295,23 @@
     task.currentDirectoryURL = [NSURL fileURLWithPath:record.workingDir];
 
     NSMutableDictionary<NSString *, NSString *> *env = [NSMutableDictionary dictionaryWithDictionary:[[NSProcessInfo processInfo] environment]];
+    if (record.extraEnv.count > 0) {
+        NSString *home = NSHomeDirectory();
+        for (NSString *rawKey in record.extraEnv) {
+            if (![rawKey isKindOfClass:[NSString class]] || !rawKey.length) continue;
+            // Block dynamic loader injection variables from plugin manifests.
+            if ([rawKey hasPrefix:@"DYLD_"] || [rawKey hasPrefix:@"LD_"] || [rawKey isEqualToString:@"PATH"]) continue;
+            id rawVal = record.extraEnv[rawKey];
+            NSString *valStr = [rawVal isKindOfClass:[NSString class]] ? (NSString *)rawVal : [rawVal respondsToSelector:@selector(stringValue)] ? [rawVal stringValue] : nil;
+            if (!valStr) continue;
+            if ([valStr isEqualToString:@"~"]) {
+                valStr = home;
+            } else if ([valStr hasPrefix:@"~/"]) {
+                valStr = [home stringByAppendingPathComponent:[valStr substringFromIndex:2]];
+            }
+            env[rawKey] = valStr;
+        }
+    }
     env[@"DOC_CENTER_PARENT_WATCH"] = @"1";
     env[@"DOC_CENTER_PARENT_PID"] = [NSString stringWithFormat:@"%d", getpid()];
     env[@"DOC_CENTER_MANAGED_BY_HOST"] = @"1";
@@ -303,6 +321,8 @@
         env[@"DOC_CENTER_BRIDGE_PORT"] = portStr;
         if ([record.serviceId isEqualToString:@"mail-radar"]) {
             env[@"DOC_CENTER_MAIL_BRIDGE_PORT"] = portStr;
+        } else if ([record.serviceId isEqualToString:@"shiptrack"]) {
+            env[@"SHIPTRACK_PORT"] = portStr;
         }
     }
 
@@ -312,7 +332,7 @@
         env[@"PATH"] = [NSString stringWithFormat:@"/opt/homebrew/bin:/usr/local/bin:%@:%@", homeBin, existingPath];
     } else {
         NSString *bundledBinDir = [record.nodePath stringByDeletingLastPathComponent];
-        env[@"PATH"] = [NSString stringWithFormat:@"%@:%@", bundledBinDir, existingPath];
+        env[@"PATH"] = [NSString stringWithFormat:@"%@:/opt/homebrew/bin:/usr/local/bin:%@", bundledBinDir, existingPath];
     }
     task.environment = env;
 
@@ -515,6 +535,8 @@
             port = [payload[@"port"] integerValue];
         }
 
+        NSDictionary *extraEnv = [cfgService[@"env"] isKindOfClass:[NSDictionary class]] ? cfgService[@"env"] : nil;
+
         ASCManagedPluginBridge *record = self.services[serviceId];
         if (!record) {
             record = [[ASCManagedPluginBridge alloc] init];
@@ -527,6 +549,7 @@
         record.runtimeMode = runtimeLabel ?: @"bundled";
         record.nodePath = nodePath;
         record.port = port;
+        record.extraEnv = extraEnv;
         record.stopGeneration += 1; // cancel any pending idle stop
 
         if (senderId >= 0) {
