@@ -45,4 +45,5 @@
 
 @interface ASCTitleWindow : NSWindow
 @property (nonatomic) CGFloat titleBarHeight;
+- (void)applyWoGlassPrefs:(nullable NSDictionary *)prefs;
 @end

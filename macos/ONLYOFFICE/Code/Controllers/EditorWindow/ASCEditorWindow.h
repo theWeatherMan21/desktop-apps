@@ -44,4 +44,5 @@
 
 @interface ASCEditorWindow : NSWindow
 @property (nonatomic, weak) NSView *webView;
+- (void)applyWoGlassPrefs:(nullable NSDictionary *)prefs;
 @end

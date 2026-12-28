@@ -42,9 +42,11 @@
 
 #import "ASCEditorWindow.h"
 #import "ASCConstants.h"
+#import "ASCThemesController.h"
 
 @interface ASCEditorWindow()
 @property (strong) NSTitlebarAccessoryViewController *dummyTitlebarAccessoryViewController;
+@property (strong) NSView *woTitlebarGlassView;
 @end
 
 @implementation ASCEditorWindow
@@ -97,6 +99,66 @@
         self.titlebarAppearsTransparent = true;
         self.titleVisibility = NSWindowTitleHidden;
         self.toolbar = customToolbar;
+    }
+}
+
+- (void)applyWoGlassPrefs:(NSDictionary *)prefs {
+    NSString *scope = [prefs[@"woGlassScope"] isKindOfClass:[NSString class]] ? prefs[@"woGlassScope"] : @"sidebar";
+    NSString *material = [prefs[@"woGlassMaterial"] isKindOfClass:[NSString class]] ? prefs[@"woGlassMaterial"] : @"liquid-glass";
+    NSInteger intensity = prefs[@"woGlassIntensity"] ? [prefs[@"woGlassIntensity"] integerValue] : 32;
+    if (intensity < 0) intensity = 0;
+    if (intensity > 80) intensity = 80;
+    BOOL enabled = ![scope isEqualToString:@"off"] && intensity > 0;
+
+    if (self.woTitlebarGlassView) {
+        [self.woTitlebarGlassView removeFromSuperview];
+        self.woTitlebarGlassView = nil;
+    }
+
+    if (!enabled) {
+        self.opaque = YES;
+        self.alphaValue = 1.0;
+        self.backgroundColor = [ASCThemesController currentThemeColor:windowBackgroundColor];
+        return;
+    }
+
+    NSView *titlebar = [[self standardWindowButton:NSWindowCloseButton] superview];
+    if (titlebar) {
+        NSView *glassView = nil;
+        if ([material isEqualToString:@"liquid-glass"] || [material isEqualToString:@"liquid-clear"]) {
+            if (@available(macOS 26.0, *)) {
+                NSGlassEffectView *g = [[NSGlassEffectView alloc] initWithFrame:titlebar.bounds];
+                g.style = [material isEqualToString:@"liquid-clear"] ? NSGlassEffectViewStyleClear : NSGlassEffectViewStyleRegular;
+                g.cornerRadius = 0.0;
+                g.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+                glassView = g;
+            }
+        }
+        if (!glassView) {
+            NSVisualEffectView *vev = [[NSVisualEffectView alloc] initWithFrame:titlebar.bounds];
+            vev.blendingMode = NSVisualEffectBlendingModeBehindWindow;
+            vev.state = NSVisualEffectStateActive;
+            if ([material isEqualToString:@"header"]) vev.material = NSVisualEffectMaterialHeaderView;
+            else if ([material isEqualToString:@"under-window"] || [material isEqualToString:@"liquid-clear"]) vev.material = NSVisualEffectMaterialUnderWindowBackground;
+            else if ([material isEqualToString:@"popover"]) vev.material = NSVisualEffectMaterialPopover;
+            else vev.material = NSVisualEffectMaterialTitlebar;
+            vev.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+            glassView = vev;
+        }
+        if (glassView) {
+            [titlebar addSubview:glassView positioned:NSWindowBelow relativeTo:nil];
+            self.woTitlebarGlassView = glassView;
+        }
+    }
+
+    if ([scope isEqualToString:@"window"]) {
+        CGFloat winAlpha = 1.0 - (intensity * 0.00125);
+        self.opaque = NO;
+        self.alphaValue = MAX(0.90, MIN(0.99, winAlpha));
+        self.backgroundColor = [NSColor clearColor];
+    } else {
+        self.opaque = YES;
+        self.alphaValue = 1.0;
     }
 }
 

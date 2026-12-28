@@ -5,6 +5,7 @@ import "./services/noconnect-init.js";
 import { initLocale } from "./services/l10n";
 import { initDisplay } from "./services/display";
 import { onNativeMessage, dropOfficeFiles, openLocal } from "./sdk";
+import "./styles/wo-theme.css";
 import "./styles/sprites/toolicons@1.25x.css";
 import "./styles/sprites/toolicons@1.5x.css";
 import "./styles/sprites/toolicons@1.75x.css";

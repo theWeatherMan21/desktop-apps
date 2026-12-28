@@ -53,7 +53,13 @@ export const defaultDocCenterPrefs = Object.freeze({
   fontCacheMode: true,
   unit: "cm",
 
-  // 2. Appearance, Ribbon & Quick Access Toolbar
+  // 2. Appearance, WO Theme, Glass, Animations, Ribbon & Quick Access Toolbar
+  woPalette: "hermes",
+  woAccent: "nous",
+  woGlassScope: "sidebar",
+  woGlassMaterial: "liquid-glass",
+  woGlassIntensity: "32",
+  woAnimations: true,
   defaultZoom: "100",
   darkContentCanvas: false,
   compactToolbar: false,

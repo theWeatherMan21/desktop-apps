@@ -173,6 +173,7 @@
     
     addObserverFor(ASCEventNameChangedUITheme, @selector(onUIThemeChanged:));
     addObserverFor(ASCEventNameChangedSystemTheme, @selector(onSystemThemeChanged:));
+    addObserverFor(@"DCAppearanceDidChangeNotification", @selector(onWoAppearanceChanged:));
     addObserverFor(CEFEventNameCreateTab, @selector(onCEFCreateTab:));
     addObserverFor(CEFEventNameStartSaveDialog, @selector(onCEFStartSave:));
     addObserverFor(CEFEventNameSaveLocal, @selector(onCEFSaveLocalFile:));
@@ -1304,9 +1305,35 @@
 #pragma mark -
 #pragma mark Notification handlers
 
+- (void)refreshAllWindowsWoGlass:(NSDictionary *)prefs {
+    NSDictionary *effective = [prefs isKindOfClass:[NSDictionary class]]
+        ? prefs
+        : [[NSUserDefaults standardUserDefaults] dictionaryForKey:kSettingsDocCenterPrefs];
+    for (NSWindow *win in [NSApp windows]) {
+        if ([win isKindOfClass:[ASCTitleWindow class]]) {
+            [(ASCTitleWindow *)win applyWoGlassPrefs:effective];
+            ASCCommonViewController *vc = (ASCCommonViewController *)win.contentViewController;
+            if ([vc isKindOfClass:[ASCCommonViewController class]]) {
+                for (ASCTabView *tab in vc.tabsControl.tabs) {
+                    [tab setNeedsDisplay:YES];
+                }
+            }
+        } else if ([win isKindOfClass:[ASCEditorWindow class]]) {
+            [(ASCEditorWindow *)win applyWoGlassPrefs:effective];
+        }
+    }
+}
+
+- (void)onWoAppearanceChanged:(NSNotification *)notification {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self refreshAllWindowsWoGlass:notification.userInfo];
+    });
+}
+
 - (void)onSystemThemeChanged:(NSNotification *)notification {
     if (notification && notification.userInfo) {
         [self updateAppAppearance];
+        [self refreshAllWindowsWoGlass:nil];
         
         NSDictionary * info = (NSDictionary *)notification.userInfo;
         NSString * mode = info[@"mode"];
@@ -1362,6 +1389,7 @@
 - (void)onUIThemeChanged:(NSNotification *)notification {
     if (notification && notification.userInfo) {
         [self updateAppAppearance];
+        [self refreshAllWindowsWoGlass:nil];
         
         NSDictionary * params = (NSDictionary *)notification.userInfo;
         std::wstring wtheme = [params[@"uitheme"] stdwstring];

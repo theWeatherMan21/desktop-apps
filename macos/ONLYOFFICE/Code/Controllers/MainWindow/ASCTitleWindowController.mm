@@ -44,6 +44,7 @@
 #import "ASCTitleWindowController.h"
 #import "ASCTitleWindow.h"
 #import "ASCConstants.h"
+#import "ASCSharedSettings.h"
 #import "ASCCommonViewController.h"
 #import "ASCHelper.h"
 
@@ -68,6 +69,8 @@
         self.window.toolbarStyle = NSWindowToolbarStyleUnifiedCompact;
     }
     [self setupToolbar];
+    NSDictionary *savedPrefs = [[NSUserDefaults standardUserDefaults] dictionaryForKey:kSettingsDocCenterPrefs];
+    [(ASCTitleWindow *)self.window applyWoGlassPrefs:savedPrefs];
     
     [[NSNotificationCenter defaultCenter] postNotificationName:ASCEventNameMainWindowLoaded
                                                         object:self];

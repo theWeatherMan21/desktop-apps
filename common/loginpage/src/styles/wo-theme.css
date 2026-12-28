@@ -1,0 +1,597 @@
+/* ============================================================================
+ * McAllister Doc Center — Unified Weather Observatory (Hermes Portal) Design System
+ * 11 Curated Palettes · 8 Hermes Accent Swatches · Glass & Translucency · Motion
+ * ============================================================================ */
+
+:root {
+  --wo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wo-fast: 140ms;
+  --wo-normal: 220ms;
+  --wo-slow: 320ms;
+  --wo-radius-sm: 6px;
+  --wo-radius-md: 10px;
+  --wo-radius-lg: 14px;
+  --wo-glass-keep: 68%;
+
+  /* Hermes Portal Accent Swatches (default: Nous Blue #0000f2) */
+  --wo-accent: #0000f2;
+  --wo-accent-on: #f2f2f2;
+  --wo-accent-ink-light: #0000f2;
+  --wo-accent-ink-dark: #8585ff;
+  --wo-accent-ink: var(--wo-accent-ink-light);
+
+  --wo-shadow-panel: 0 2px 10px rgb(18 20 38 / 8%), 0 18px 40px rgb(18 20 38 / 14%);
+  --wo-shadow-card: 0 1px 3px rgb(18 20 38 / 5%), 0 6px 20px rgb(18 20 38 / 5%);
+  --wo-shadow-pill: 0 2px 8px rgb(18 20 38 / 8%), 0 10px 24px rgb(18 20 38 / 12%);
+}
+
+:root[data-theme-appearance="dark"] {
+  --wo-accent-ink: var(--wo-accent-ink-dark);
+  --wo-shadow-panel: 0 12px 34px rgb(0 0 0 / 50%), inset 0 1px 0 rgb(255 255 255 / 7%);
+  --wo-shadow-card: 0 4px 18px rgb(0 0 0 / 32%), inset 0 1px 0 rgb(255 255 255 / 5%);
+  --wo-shadow-pill: 0 6px 20px rgb(0 0 0 / 48%), inset 0 1px 0 rgb(255 255 255 / 8%);
+}
+
+/* ── 8 Hermes Accent Swatches ──────────────────────────────────────────────── */
+:root[data-hermes-accent="violet"] {
+  --wo-accent: #6d28d9;
+  --wo-accent-on: #f2f2f2;
+  --wo-accent-ink-light: #6d28d9;
+  --wo-accent-ink-dark: #b79cff;
+}
+:root[data-hermes-accent="pink"] {
+  --wo-accent: #b0124f;
+  --wo-accent-on: #f2f2f2;
+  --wo-accent-ink-light: #b0124f;
+  --wo-accent-ink-dark: #ff80b0;
+}
+:root[data-hermes-accent="red"] {
+  --wo-accent: #c40d0d;
+  --wo-accent-on: #f2f2f2;
+  --wo-accent-ink-light: #b00c0c;
+  --wo-accent-ink-dark: #ff8080;
+}
+:root[data-hermes-accent="orange"] {
+  --wo-accent: #a33f00;
+  --wo-accent-on: #f2f2f2;
+  --wo-accent-ink-light: #a33f00;
+  --wo-accent-ink-dark: #ff9a52;
+}
+:root[data-hermes-accent="yellow"] {
+  --wo-accent: #f2f200;
+  --wo-accent-on: #0b0b24;
+  --wo-accent-ink-light: #666000;
+  --wo-accent-ink-dark: #f2f200;
+}
+:root[data-hermes-accent="green"] {
+  --wo-accent: #00f279;
+  --wo-accent-on: #0b0b24;
+  --wo-accent-ink-light: #086b36;
+  --wo-accent-ink-dark: #3fd68a;
+}
+:root[data-hermes-accent="cyan"] {
+  --wo-accent: #00f2f2;
+  --wo-accent-on: #0b0b24;
+  --wo-accent-ink-light: #00696b;
+  --wo-accent-ink-dark: #00f2f2;
+}
+
+/* ── 11 Weather Observatory Color Palettes (Light & Dark) ──────────────────── */
+:root[data-theme-palette="hermes"][data-theme-appearance="light"] {
+  --wo-canvas: #ffffff;
+  --wo-sidebar: #eef0f8;
+  --wo-panel: #f6f7fc;
+  --wo-text: #121322;
+  --wo-muted: #565878;
+  --wo-border: rgb(18 20 38 / 11%);
+  --wo-primary: var(--wo-accent);
+  --wo-primary-on: var(--wo-accent-on);
+  --wo-selected: color-mix(in srgb, var(--wo-accent) 12%, #ffffff);
+  --wo-nav: rgb(18 20 38 / 7%);
+}
+:root[data-theme-palette="hermes"][data-theme-appearance="dark"] {
+  --wo-canvas: #0d0d1c;
+  --wo-sidebar: #0a0a17;
+  --wo-panel: #141428;
+  --wo-text: #f2f2f2;
+  --wo-muted: #9b9cb8;
+  --wo-border: rgb(255 255 255 / 11%);
+  --wo-primary: var(--wo-accent);
+  --wo-primary-on: var(--wo-accent-on);
+  --wo-selected: color-mix(in srgb, var(--wo-accent) 26%, #13132b);
+  --wo-nav: rgb(255 255 255 / 9%);
+}
+
+:root[data-theme-palette="pine"][data-theme-appearance="light"] {
+  --wo-canvas: #ffffff;
+  --wo-sidebar: #ececef;
+  --wo-panel: #f8f8fa;
+  --wo-text: #1d1d1f;
+  --wo-muted: #6e6e73;
+  --wo-border: #d8d8dc;
+  --wo-primary: #007aff;
+  --wo-primary-on: #ffffff;
+  --wo-selected: #e5f1ff;
+  --wo-nav: rgb(0 0 0 / 7%);
+}
+:root[data-theme-palette="pine"][data-theme-appearance="dark"] {
+  --wo-canvas: #1e1e1e;
+  --wo-sidebar: #252527;
+  --wo-panel: #242426;
+  --wo-text: #f5f5f7;
+  --wo-muted: #98989d;
+  --wo-border: rgb(255 255 255 / 11%);
+  --wo-primary: #0a84ff;
+  --wo-primary-on: #ffffff;
+  --wo-selected: #13335a;
+  --wo-nav: rgb(255 255 255 / 11%);
+}
+
+:root[data-theme-palette="github"][data-theme-appearance="light"] {
+  --wo-canvas: #ffffff;
+  --wo-sidebar: #f6f8fa;
+  --wo-panel: #ffffff;
+  --wo-text: #1f2328;
+  --wo-muted: #57606a;
+  --wo-border: #d0d7de;
+  --wo-primary: #0969da;
+  --wo-primary-on: #ffffff;
+  --wo-selected: #ddedff;
+  --wo-nav: #e4edf7;
+}
+:root[data-theme-palette="github"][data-theme-appearance="dark"] {
+  --wo-canvas: #0d1117;
+  --wo-sidebar: #010409;
+  --wo-panel: #161b22;
+  --wo-text: #e6edf3;
+  --wo-muted: #9da7b3;
+  --wo-border: #30363d;
+  --wo-primary: #58a6ff;
+  --wo-primary-on: #0d1117;
+  --wo-selected: #172b46;
+  --wo-nav: #18263a;
+}
+
+:root[data-theme-palette="vscode"][data-theme-appearance="light"] {
+  --wo-canvas: #ffffff;
+  --wo-sidebar: #f8f8f8;
+  --wo-panel: #ffffff;
+  --wo-text: #1f1f1f;
+  --wo-muted: #616161;
+  --wo-border: #e5e5e5;
+  --wo-primary: #005fb8;
+  --wo-primary-on: #ffffff;
+  --wo-selected: #e5ebf1;
+  --wo-nav: #e8e8e8;
+}
+:root[data-theme-palette="vscode"][data-theme-appearance="dark"] {
+  --wo-canvas: #1f1f1f;
+  --wo-sidebar: #181818;
+  --wo-panel: #252526;
+  --wo-text: #cccccc;
+  --wo-muted: #adadad;
+  --wo-border: #383838;
+  --wo-primary: #4ea6f0;
+  --wo-primary-on: #080d12;
+  --wo-selected: #04395e;
+  --wo-nav: #313137;
+}
+
+:root[data-theme-palette="dracula"][data-theme-appearance="light"] {
+  --wo-canvas: #fffbeb;
+  --wo-sidebar: #f2e9d2;
+  --wo-panel: #fff6df;
+  --wo-text: #1f1f1f;
+  --wo-muted: #625c44;
+  --wo-border: #ded5be;
+  --wo-primary: #644ac9;
+  --wo-primary-on: #ffffff;
+  --wo-selected: #eae2fa;
+  --wo-nav: #ece3d0;
+}
+:root[data-theme-palette="dracula"][data-theme-appearance="dark"] {
+  --wo-canvas: #282a36;
+  --wo-sidebar: #21222c;
+  --wo-panel: #2c2e3b;
+  --wo-text: #f8f8f2;
+  --wo-muted: #c1c4da;
+  --wo-border: #494b5e;
+  --wo-primary: #bd93f9;
+  --wo-primary-on: #282a36;
+  --wo-selected: #44475a;
+  --wo-nav: #3c3950;
+}
+
+:root[data-theme-palette="catppuccin"][data-theme-appearance="light"] {
+  --wo-canvas: #eff1f5;
+  --wo-sidebar: #e6e9ef;
+  --wo-panel: #f7f8fb;
+  --wo-text: #4c4f69;
+  --wo-muted: #5c5f77;
+  --wo-border: #ccd0da;
+  --wo-primary: #8839ef;
+  --wo-primary-on: #ffffff;
+  --wo-selected: #e8def7;
+  --wo-nav: #dce0e8;
+}
+:root[data-theme-palette="catppuccin"][data-theme-appearance="dark"] {
+  --wo-canvas: #1e1e2e;
+  --wo-sidebar: #181825;
+  --wo-panel: #242437;
+  --wo-text: #cdd6f4;
+  --wo-muted: #bac2de;
+  --wo-border: #45475a;
+  --wo-primary: #cba6f7;
+  --wo-primary-on: #1e1e2e;
+  --wo-selected: #36334d;
+  --wo-nav: #313244;
+}
+
+:root[data-theme-palette="solarized"][data-theme-appearance="light"] {
+  --wo-canvas: #fdf6e3;
+  --wo-sidebar: #eee8d5;
+  --wo-panel: #fdf6e3;
+  --wo-text: #073642;
+  --wo-muted: #455e65;
+  --wo-border: #d8d0bb;
+  --wo-primary: #006c75;
+  --wo-primary-on: #ffffff;
+  --wo-selected: #e9ede0;
+  --wo-nav: #e7e5d5;
+}
+:root[data-theme-palette="solarized"][data-theme-appearance="dark"] {
+  --wo-canvas: #002b36;
+  --wo-sidebar: #00242e;
+  --wo-panel: #073642;
+  --wo-text: #fdf6e3;
+  --wo-muted: #9cb1b1;
+  --wo-border: #2b4b56;
+  --wo-primary: #63c7c8;
+  --wo-primary-on: #002b36;
+  --wo-selected: #164651;
+  --wo-nav: #123e48;
+}
+
+:root[data-theme-palette="nord"][data-theme-appearance="light"] {
+  --wo-canvas: #eceff4;
+  --wo-sidebar: #e5e9f0;
+  --wo-panel: #f8f9fb;
+  --wo-text: #2e3440;
+  --wo-muted: #4c566a;
+  --wo-border: #c4ccd8;
+  --wo-primary: #426580;
+  --wo-primary-on: #ffffff;
+  --wo-selected: #d9e5f0;
+  --wo-nav: #d8dee9;
+}
+:root[data-theme-palette="nord"][data-theme-appearance="dark"] {
+  --wo-canvas: #2e3440;
+  --wo-sidebar: #252a33;
+  --wo-panel: #3b4252;
+  --wo-text: #eceff4;
+  --wo-muted: #c5cedc;
+  --wo-border: #4c566a;
+  --wo-primary: #88c0d0;
+  --wo-primary-on: #2e3440;
+  --wo-selected: #414f65;
+  --wo-nav: #3b495d;
+}
+
+:root[data-theme-palette="tokyo"][data-theme-appearance="light"] {
+  --wo-canvas: #e1e2e7;
+  --wo-sidebar: #d5d6db;
+  --wo-panel: #e7e8ed;
+  --wo-text: #343b58;
+  --wo-muted: #4d5579;
+  --wo-border: #b9bdcf;
+  --wo-primary: #2959aa;
+  --wo-primary-on: #ffffff;
+  --wo-selected: #d4dff7;
+  --wo-nav: #cbd2e5;
+}
+:root[data-theme-palette="tokyo"][data-theme-appearance="dark"] {
+  --wo-canvas: #1a1b26;
+  --wo-sidebar: #16161e;
+  --wo-panel: #202231;
+  --wo-text: #c0caf5;
+  --wo-muted: #a9b1d6;
+  --wo-border: #383d57;
+  --wo-primary: #7aa2f7;
+  --wo-primary-on: #1a1b26;
+  --wo-selected: #283456;
+  --wo-nav: #252e48;
+}
+
+:root[data-theme-palette="blue"][data-theme-appearance="light"] {
+  --wo-canvas: #fcfdff;
+  --wo-sidebar: #edf3fa;
+  --wo-panel: #ffffff;
+  --wo-text: #17263a;
+  --wo-muted: #4c6076;
+  --wo-border: #d6e2ef;
+  --wo-primary: #285b90;
+  --wo-primary-on: #ffffff;
+  --wo-selected: #e6effb;
+  --wo-nav: #dfeaf8;
+}
+:root[data-theme-palette="blue"][data-theme-appearance="dark"] {
+  --wo-canvas: #101725;
+  --wo-sidebar: #151f30;
+  --wo-panel: #1b273a;
+  --wo-text: #eaf2ff;
+  --wo-muted: #afbed4;
+  --wo-border: #334563;
+  --wo-primary: #a7caff;
+  --wo-primary-on: #162744;
+  --wo-selected: #223a59;
+  --wo-nav: #233b5c;
+}
+
+:root[data-theme-palette="sand"][data-theme-appearance="light"] {
+  --wo-canvas: #fffdf8;
+  --wo-sidebar: #f6eee0;
+  --wo-panel: #fffaf0;
+  --wo-text: #30251e;
+  --wo-muted: #695647;
+  --wo-border: #e6d8c6;
+  --wo-primary: #814b31;
+  --wo-primary-on: #ffffff;
+  --wo-selected: #f5e8d7;
+  --wo-nav: #f0e0cd;
+}
+:root[data-theme-palette="sand"][data-theme-appearance="dark"] {
+  --wo-canvas: #1b1613;
+  --wo-sidebar: #231c17;
+  --wo-panel: #2b221c;
+  --wo-text: #f4ece2;
+  --wo-muted: #c9b8a9;
+  --wo-border: #4a3a30;
+  --wo-primary: #f0bb94;
+  --wo-primary-on: #322117;
+  --wo-selected: #423022;
+  --wo-nav: #493327;
+}
+
+/* ── Map WO Tokens onto Loginpage / Settings Theme Variables ───────────────── */
+:root[data-theme-palette] body {
+  --background-normal: var(--wo-sidebar);
+  --background-normal-element: var(--wo-panel);
+  --background-normal-element-light: var(--wo-panel);
+  --background-tabbar: var(--wo-sidebar);
+  --background-action-panel: var(--wo-canvas);
+  --background-primary-button: var(--wo-primary);
+  --background-accent-button: var(--wo-primary);
+  --background-scroll-thumb: color-mix(in srgb, var(--wo-text) 18%, transparent);
+  --background-icon-normal: var(--wo-text);
+
+  --highlight-button-hover: var(--wo-nav);
+  --highlight-button-pressed: var(--wo-selected);
+  --highlight-button-pressed-hover: var(--wo-selected);
+  --highlight-primary-button-hover: color-mix(in srgb, var(--wo-primary) 88%, #ffffff);
+  --highlight-primary-button-pressed: color-mix(in srgb, var(--wo-primary) 82%, #000000);
+  --highlight-accent-button-hover: color-mix(in srgb, var(--wo-primary) 88%, #ffffff);
+  --highlight-accent-button-pressed: color-mix(in srgb, var(--wo-primary) 82%, #000000);
+  --highlight-sidebar-item-pressed: var(--wo-panel);
+  --highlight-text-select: color-mix(in srgb, var(--wo-primary) 30%, transparent);
+  --highlight-scroll-thumb-hover: color-mix(in srgb, var(--wo-text) 32%, transparent);
+  --highlight-scroll-track-hover: color-mix(in srgb, var(--wo-text) 4%, transparent);
+  --highlight-toolbar-tab-underline-document: var(--wo-primary);
+
+  --border-tabbar: var(--wo-border);
+  --border-divider: var(--wo-border);
+  --border-regular-control: color-mix(in srgb, var(--wo-text) 18%, transparent);
+  --border-control-focus: var(--wo-primary);
+  --border-sidebar: transparent;
+  --border-radius-sidebar-item: 10px;
+  --border-radius-list-files-item: 8px;
+
+  --text-normal: var(--wo-text);
+  --text-normal-pressed: var(--wo-text);
+  --text-secondary: var(--wo-muted);
+  --text-tertiary: color-mix(in srgb, var(--wo-muted) 78%, transparent);
+  --text-link: var(--wo-accent-ink, var(--wo-primary));
+  --text-inverse: var(--wo-primary-on);
+  --text-contrast-background: var(--wo-primary-on);
+
+  --icon-normal: var(--wo-text);
+  --icon-blue: var(--wo-primary);
+
+  --font-family-base: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Atmospheric Background + Frosted Glass Surfaces ───────────────────────── */
+:root[data-theme-palette] #wrap,
+:root[data-theme-palette] #root {
+  background:
+    radial-gradient(640px 420px at 0% 0%, color-mix(in srgb, var(--wo-primary) 9%, transparent), transparent 70%),
+    radial-gradient(520px 360px at 100% 100%, color-mix(in srgb, var(--wo-primary) 6%, transparent), transparent 72%),
+    var(--wo-sidebar) !important;
+}
+
+:root[data-theme-palette][data-wo-glass] .col-center > div {
+  border-radius: var(--wo-radius-lg) !important;
+  border: 1px solid var(--wo-border);
+  background: color-mix(in srgb, var(--wo-canvas) 92%, transparent) !important;
+  box-shadow: var(--wo-shadow-panel);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+:root[data-theme-palette][data-wo-glass][data-wo-glass-scope="window"] .col-center > div {
+  background: color-mix(in srgb, var(--wo-canvas) var(--wo-glass-keep, 72%), transparent) !important;
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+}
+
+/* Luminous glass pill on active sidebar icon (Hermes Portal signature) */
+:root[data-theme-palette] .tool-menu > .menu-item a,
+:root[data-theme-palette] .tool-menu > .menu-item .menu-btn {
+  border-radius: 10px !important;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--wo-fast) var(--wo-ease),
+    transform var(--wo-fast) var(--wo-ease),
+    border-color var(--wo-fast) var(--wo-ease),
+    box-shadow var(--wo-fast) var(--wo-ease);
+}
+
+:root[data-theme-palette] .tool-menu > .menu-item a:hover,
+:root[data-theme-palette] .tool-menu > .menu-item .menu-btn:hover {
+  background-color: var(--wo-nav) !important;
+}
+
+:root[data-theme-palette] .tool-menu > .menu-item a.selected,
+:root[data-theme-palette] .tool-menu > .menu-item .menu-btn.selected {
+  background: color-mix(in srgb, var(--wo-primary) 14%, var(--wo-panel)) !important;
+  border-color: color-mix(in srgb, var(--wo-primary) 28%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 55%),
+    0 2px 10px color-mix(in srgb, var(--wo-primary) 16%, transparent);
+  color: var(--wo-primary);
+}
+
+:root[data-theme-palette][data-theme-appearance="dark"] .tool-menu > .menu-item a.selected,
+:root[data-theme-palette][data-theme-appearance="dark"] .tool-menu > .menu-item .menu-btn.selected {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    0 4px 14px rgb(0 0 0 / 35%);
+}
+
+/* Hermes spectrum bottom hairline on focused search boxes */
+:root[data-theme-palette="hermes"] .wb-search-wrap,
+:root[data-theme-palette="hermes"] [class*="searchBox"] {
+  position: relative;
+}
+:root[data-theme-palette="hermes"] .wb-search-wrap:focus-within::after,
+:root[data-theme-palette="hermes"] [class*="searchBox"]:focus-within::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--wo-accent), #8585ff, #c026d3, #f27900, #ddd61c);
+  pointer-events: none;
+}
+
+/* Accent-synced Home pills & service badges */
+:root[data-theme-palette] .wb-pill {
+  transition:
+    background-color var(--wo-fast) var(--wo-ease),
+    border-color var(--wo-fast) var(--wo-ease),
+    color var(--wo-fast) var(--wo-ease),
+    transform var(--wo-fast) var(--wo-ease);
+}
+:root[data-theme-palette] .wb-pill.is-active {
+  background: var(--wo-primary) !important;
+  border-color: var(--wo-primary) !important;
+  color: var(--wo-primary-on) !important;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--wo-primary) 32%, transparent);
+}
+:root[data-theme-palette] .wb-search-input {
+  background: color-mix(in srgb, var(--wo-panel) 84%, transparent);
+  transition:
+    border-color var(--wo-fast) var(--wo-ease),
+    box-shadow var(--wo-fast) var(--wo-ease),
+    background-color var(--wo-fast) var(--wo-ease);
+}
+:root[data-theme-palette] .wb-search-input:focus {
+  border-color: var(--wo-primary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wo-primary) 16%, transparent);
+}
+:root[data-theme-palette] .wb-service-pill {
+  background: color-mix(in srgb, var(--wo-panel) 78%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all var(--wo-fast) var(--wo-ease);
+}
+
+/* Frosted glass popovers, selects, menus, dialogs & toasts */
+:root[data-theme-palette] [role="listbox"],
+:root[data-theme-palette] [role="menu"],
+:root[data-theme-palette] [role="dialog"] {
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow: var(--wo-shadow-panel);
+}
+
+/* ── Micro-Animations (toggleable via data-wo-animations="true") ───────────── */
+@keyframes woFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes woPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes woPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgb(22 163 74 / 20%);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(22 163 74 / 8%);
+  }
+}
+
+:root[data-wo-animations="true"] .col-center section {
+  animation: woFadeSlideUp var(--wo-normal) var(--wo-ease) both;
+}
+:root[data-wo-animations="true"] .col-center section:nth-child(2) { animation-delay: 35ms; }
+:root[data-wo-animations="true"] .col-center section:nth-child(3) { animation-delay: 70ms; }
+:root[data-wo-animations="true"] .col-center section:nth-child(4) { animation-delay: 105ms; }
+
+:root[data-wo-animations="true"] [role="listbox"],
+:root[data-wo-animations="true"] [role="menu"],
+:root[data-wo-animations="true"] [role="dialog"] {
+  animation: woPopIn var(--wo-fast) var(--wo-ease) both;
+}
+
+:root[data-wo-animations="true"] .wb-service-pill.is-online .wb-dot {
+  animation: woPulseGlow 2.4s ease-in-out infinite;
+}
+
+:root[data-wo-animations="true"] button:not(:disabled):active,
+:root[data-wo-animations="true"] .tool-menu > .menu-item a:active {
+  transform: scale(0.975);
+}
+
+:root[data-wo-animations="false"] *,
+:root[data-wo-animations="false"] *::before,
+:root[data-wo-animations="false"] *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme-palette][data-wo-glass] .col-center > div,
+  :root[data-theme-palette] [role="listbox"],
+  :root[data-theme-palette] [role="menu"],
+  :root[data-theme-palette] [role="dialog"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--wo-canvas) !important;
+  }
+}

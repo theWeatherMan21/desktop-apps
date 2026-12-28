@@ -57,6 +57,68 @@ const relevant_theme_id = (id) => {
   return id;
 };
 
+const WO_ACCENT_HEX = {
+  nous: "#0000f2",
+  violet: "#6d28d9",
+  pink: "#b0124f",
+  red: "#c40d0d",
+  orange: "#a33f00",
+  yellow: "#f2f200",
+  green: "#00f279",
+  cyan: "#00f2f2",
+};
+
+function resolveAppearanceMode(themeId) {
+  const resolved = relevant_theme_id(themeId || settings.theme || "theme-system");
+  return themesMap[resolved]?.type === "dark" ? "dark" : "light";
+}
+
+export function applyWoAppearanceToDom(opts = {}) {
+  const palette = String(opts.woPalette ?? settings.woPalette ?? "hermes");
+  const accent = String(opts.woAccent ?? settings.woAccent ?? "nous");
+  const glassScope = String(opts.woGlassScope ?? settings.woGlassScope ?? "sidebar");
+  const glassMaterial = String(opts.woGlassMaterial ?? settings.woGlassMaterial ?? "liquid-glass");
+  const rawIntensity = Number(opts.woGlassIntensity ?? settings.woGlassIntensity ?? 32);
+  const glassIntensity = Number.isFinite(rawIntensity) ? Math.max(0, Math.min(80, Math.round(rawIntensity))) : 32;
+  const animations = (opts.woAnimations ?? settings.woAnimations) !== false;
+  const appearance = resolveAppearanceMode(opts.theme ?? settings.theme);
+
+  const root = document.documentElement;
+  root.dataset.themePalette = palette;
+  root.dataset.themeAppearance = appearance;
+  root.dataset.hermesAccent = accent;
+  root.dataset.woAnimations = animations ? "true" : "false";
+  root.classList.toggle("dark", appearance === "dark");
+
+  const glassActive = glassScope !== "off" && glassIntensity > 0;
+  if (!glassActive) {
+    delete root.dataset.woGlass;
+    delete root.dataset.woGlassScope;
+    root.style.removeProperty("--wo-glass-keep");
+  } else {
+    root.dataset.woGlass = "";
+    root.dataset.woGlassScope = glassScope;
+    root.style.setProperty("--wo-glass-keep", `${Math.max(24, 100 - glassIntensity)}%`);
+  }
+
+  const snapshot = {
+    woPalette: palette,
+    woAccent: accent,
+    woAccentHex: WO_ACCENT_HEX[accent] || "#0000f2",
+    woGlassScope: glassScope,
+    woGlassMaterial: glassMaterial,
+    woGlassIntensity: String(glassIntensity),
+    woAnimations: animations,
+    appearance,
+  };
+  try {
+    localStorage.setItem("dc-wo-appearance", JSON.stringify(snapshot));
+  } catch {
+    /* ignore */
+  }
+  return snapshot;
+}
+
 function applyThemeToDom(id) {
   if (id) {
     const theme_id = relevant_theme_id(id);
@@ -64,6 +126,7 @@ function applyThemeToDom(id) {
     el.className = el.className.replace(/theme-[\w-]+/gi, "").trim();
     el.classList.add(theme_id, `theme-type-${themesMap[theme_id] ? themesMap[theme_id].type : "light"}`);
   }
+  applyWoAppearanceToDom({ theme: id });
 }
 
 function checkScaling() {
@@ -244,6 +307,22 @@ export function initSettingsSync() {
   };
 
   createEffect(() => setPendingApplyText(getTranslationFor(settings.lang, "setBtnApply")));
+
+  createEffect(() => {
+    const snap = applyWoAppearanceToDom({
+      theme: settings.theme,
+      woPalette: settings.woPalette,
+      woAccent: settings.woAccent,
+      woGlassScope: settings.woGlassScope,
+      woGlassMaterial: settings.woGlassMaterial,
+      woGlassIntensity: settings.woGlassIntensity,
+      woAnimations: settings.woAnimations,
+    });
+    if (initialized) {
+      applyThemeToDom(settings.theme);
+      command("doccenter:appearance:preview", JSON.stringify(snap));
+    }
+  });
 
   createEffect(() => {
     settings.lang;

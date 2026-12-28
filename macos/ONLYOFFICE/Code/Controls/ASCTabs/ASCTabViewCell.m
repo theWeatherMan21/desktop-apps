@@ -48,6 +48,38 @@
 #import "ASCButtonCell.h"
 #import "NSApplication+Extensions.h"
 #import "ASCThemesController.h"
+#import "ASCConstants.h"
+#import "ASCSharedSettings.h"
+
+static NSColor *dcWoAccentColorFromDefaults(void) {
+    NSDictionary *prefs = [[NSUserDefaults standardUserDefaults] dictionaryForKey:kSettingsDocCenterPrefs];
+    NSString *palette = [prefs[@"woPalette"] isKindOfClass:[NSString class]] ? prefs[@"woPalette"] : @"hermes";
+    NSString *accent = [prefs[@"woAccent"] isKindOfClass:[NSString class]] ? prefs[@"woAccent"] : @"nous";
+    BOOL isDark = [ASCThemesController isCurrentThemeDark];
+    unsigned int rgb = isDark ? 0x8585ff : 0x0000f2;
+    if ([palette isEqualToString:@"hermes"]) {
+        if ([accent isEqualToString:@"violet"]) rgb = isDark ? 0xb79cff : 0x6d28d9;
+        else if ([accent isEqualToString:@"pink"]) rgb = isDark ? 0xff80b0 : 0xb0124f;
+        else if ([accent isEqualToString:@"red"]) rgb = isDark ? 0xff8080 : 0xc40d0d;
+        else if ([accent isEqualToString:@"orange"]) rgb = isDark ? 0xff9a52 : 0xa33f00;
+        else if ([accent isEqualToString:@"yellow"]) rgb = isDark ? 0xf2f200 : 0xb59f00;
+        else if ([accent isEqualToString:@"green"]) rgb = isDark ? 0x3fd68a : 0x089e52;
+        else if ([accent isEqualToString:@"cyan"]) rgb = isDark ? 0x00f2f2 : 0x008b8d;
+    } else if ([palette isEqualToString:@"pine"]) rgb = isDark ? 0x0a84ff : 0x007aff;
+    else if ([palette isEqualToString:@"github"]) rgb = isDark ? 0x58a6ff : 0x0969da;
+    else if ([palette isEqualToString:@"vscode"]) rgb = isDark ? 0x4ea6f0 : 0x005fb8;
+    else if ([palette isEqualToString:@"dracula"]) rgb = isDark ? 0xbd93f9 : 0x644ac9;
+    else if ([palette isEqualToString:@"catppuccin"]) rgb = isDark ? 0xcba6f7 : 0x8839ef;
+    else if ([palette isEqualToString:@"solarized"]) rgb = isDark ? 0x63c7c8 : 0x006c75;
+    else if ([palette isEqualToString:@"nord"]) rgb = isDark ? 0x88c0d0 : 0x426580;
+    else if ([palette isEqualToString:@"tokyo"]) rgb = isDark ? 0x7aa2f7 : 0x2959aa;
+    else if ([palette isEqualToString:@"blue"]) rgb = isDark ? 0xa7caff : 0x285b90;
+    else if ([palette isEqualToString:@"sand"]) rgb = isDark ? 0xf0bb94 : 0x814b31;
+    return [NSColor colorWithSRGBRed:((rgb >> 16) & 0xFF) / 255.0
+                               green:((rgb >> 8) & 0xFF) / 255.0
+                                blue:(rgb & 0xFF) / 255.0
+                               alpha:1.0];
+}
 
 @interface ASCTabViewCell()
 @property (nonatomic) NSImageView * animatedImageView;
@@ -195,28 +227,53 @@
 
     self.parentView = controlView;
 
-    CGFloat rectangleCornerRadius = 6;
+    CGFloat rectangleCornerRadius = 8;
     CGFloat tabSpacing = 2;
     
     // Color Declarations
     NSColor * color;
+    BOOL isDarkApp = [ASCThemesController isCurrentThemeDark];
     
     if (self.state) {
-        color = (self.isHover) ? self.activeColor : self.activeColor;
+        color = isDarkApp
+            ? [NSColor colorWithSRGBRed:1.0 green:1.0 blue:1.0 alpha:0.13]
+            : [NSColor colorWithSRGBRed:1.0 green:1.0 blue:1.0 alpha:0.78];
     } else {
-        color = (self.isHover) ? self.hoverInactiveColor : self.inactiveColor;
-//        (self.isHover) ? NSLog(@"Hover %@ TRUE", [self className]) : NSLog(@"Hover %@ FALSE", [self className]);
+        color = (self.isHover)
+            ? (isDarkApp ? [NSColor colorWithSRGBRed:1.0 green:1.0 blue:1.0 alpha:0.07]
+                         : [NSColor colorWithSRGBRed:0.07 green:0.08 blue:0.15 alpha:0.07])
+            : self.inactiveColor;
     }
 
-    self.isLight = [color isLight] || ([ASCThemesController isDarkWindowAppearance] ? false : [color alphaComponent] < 0.5);
+    self.isLight = !isDarkApp;
 
-    // Rounded Rectangle Drawing
-    NSRect rectangleRect = NSInsetRect(cellFrame, tabSpacing, 0);
+    // Luminous glass pill drawing (Hermes Portal style)
+    NSRect rectangleRect = NSInsetRect(cellFrame, tabSpacing, 2);
     NSBezierPath* rectanglePath = [NSBezierPath bezierPathWithRoundedRect: rectangleRect
                                                                   xRadius: rectangleCornerRadius
                                                                   yRadius: rectangleCornerRadius];
     [color setFill];
     [rectanglePath fill];
+
+    if (self.state) {
+        NSColor *borderStroke = isDarkApp
+            ? [NSColor colorWithSRGBRed:1.0 green:1.0 blue:1.0 alpha:0.16]
+            : [NSColor colorWithSRGBRed:0.07 green:0.08 blue:0.15 alpha:0.10];
+        [borderStroke setStroke];
+        rectanglePath.lineWidth = 0.75;
+        [rectanglePath stroke];
+
+        // Crisp Hermes accent underline inside active tab
+        NSColor *accentColor = dcWoAccentColorFromDefaults();
+        CGFloat lineW = MAX(18.0, NSWidth(rectangleRect) - 24.0);
+        NSRect accentRect = NSMakeRect(NSMinX(rectangleRect) + (NSWidth(rectangleRect) - lineW) * 0.5,
+                                       NSMaxY(rectangleRect) - 2.2,
+                                       lineW,
+                                       2.0);
+        NSBezierPath *accentPath = [NSBezierPath bezierPathWithRoundedRect:accentRect xRadius:1.0 yRadius:1.0];
+        [accentColor setFill];
+        [accentPath fill];
+    }
 
     if (self.title) {
         [self drawTitle:[self attributedTitle] withFrame:cellFrame inView:controlView];

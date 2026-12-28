@@ -816,6 +816,9 @@ public:
                                         [[ASCEditorJSVariables instance] apply];
 
                                         // Live-broadcast updated Doc Center preferences to all open editor windows/tabs
+                                        [[NSNotificationCenter defaultCenter] postNotificationName:@"DCAppearanceDidChangeNotification"
+                                                                                            object:nil
+                                                                                          userInfo:dcPrefs];
                                         NSDictionary * livePayload = @{@"docCenterPrefs": dcPrefs};
                                         std::wstring dcParams = [[livePayload jsonString] stdwstring];
                                         for (int uuid : appManager->GetViewsId()) {
@@ -841,6 +844,12 @@ public:
                                                                                         object:nil
                                                                                       userInfo:nil];
                                 }
+                            }
+                        } else if (cmd.find(L"doccenter:appearance:preview") != std::wstring::npos) {
+                            if (NSDictionary *preview = [[NSString stringWithstdwstring:param] dictionary]) {
+                                [[NSNotificationCenter defaultCenter] postNotificationName:@"DCAppearanceDidChangeNotification"
+                                                                                    object:nil
+                                                                                  userInfo:preview];
                             }
                         } else if (cmd.find(L"encrypt:isneedbuild") != std::wstring::npos) {
                             bool isFragmented = pData->get_Param() == L"true" ? true : false;

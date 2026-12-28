@@ -46,6 +46,7 @@
 #import "ASCHeaderButton.h"
 #import "AppDelegate.h"
 #import "ASCConstants.h"
+#import "ASCSharedSettings.h"
 #import "AnalyticsHelper.h"
 #import "ASCHelper.h"
 #import "NSCefView.h"
@@ -106,6 +107,8 @@ typedef NS_ENUM(NSInteger, EditorHeaderLayout) {
         self.window.toolbarStyle = NSWindowToolbarStyleUnifiedCompact;
     }
     [self setupToolbar];
+    NSDictionary *savedPrefs = [[NSUserDefaults standardUserDefaults] dictionaryForKey:kSettingsDocCenterPrefs];
+    [(ASCEditorWindow *)self.window applyWoGlassPrefs:savedPrefs];
 
     NSString *savedFrame = [[NSUserDefaults standardUserDefaults] stringForKey:@"ASCEditorWindowFrame"];
     if (savedFrame) {
