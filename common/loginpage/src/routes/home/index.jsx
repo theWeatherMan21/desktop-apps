@@ -17,6 +17,7 @@ import {
   openRecoveryFile,
   appReady,
 } from "@/sdk";
+import { openShortcutsModal } from "@/components/shortcuts-modal/ShortcutsModal";
 import { DocTypeGrid } from "./components/DocTypeGrid.jsx";
 import { RecentList } from "./components/RecentList.jsx";
 import { RecoverList } from "./components/RecoverList.jsx";
@@ -310,6 +311,19 @@ export default function Index() {
             <span>
               {t("wbShipService", "ShipTrack")} · {shipStatus().online ? t("wbServiceOnline", "Online") : t("wbServiceOffline", "Offline")}
             </span>
+          </button>
+          <button
+            type="button"
+            class="wb-service-pill"
+            onClick={openShortcutsModal}
+            title="键盘快捷键 · ⌘/"
+            aria-label="键盘快捷键"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
+            </svg>
+            <span>快捷键 ⌘/</span>
           </button>
         </div>
       </div>

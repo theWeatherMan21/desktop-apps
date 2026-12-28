@@ -363,6 +363,18 @@
     [self.cefStartPageView apply:pEvent];
 }
 
+- (void)toggleStartPageShortcutsOverlay {
+    if (!self.cefStartPageView) return;
+    NSEditorApi::CAscExecCommandJS * pCommand = new NSEditorApi::CAscExecCommandJS;
+    pCommand->put_Command(L"doccenter:shortcuts:toggle");
+    pCommand->put_Param(L"");
+
+    NSEditorApi::CAscMenuEvent* pEvent = new NSEditorApi::CAscMenuEvent(ASC_MENU_EVENT_TYPE_CEF_EXECUTE_COMMAND_JS);
+    pEvent->m_pData = pCommand;
+
+    [self.cefStartPageView apply:pEvent];
+}
+
 - (NSString *)_localFilePathForTab:(ASCTabView *)tab {
     if (!tab) return nil;
     NSString *path = [tab.params[@"path"] isKindOfClass:[NSString class]] ? tab.params[@"path"] : nil;

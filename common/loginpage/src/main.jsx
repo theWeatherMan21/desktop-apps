@@ -5,6 +5,7 @@ import "./services/noconnect-init.js";
 import { initLocale } from "./services/l10n";
 import { initDisplay } from "./services/display";
 import { onNativeMessage, dropOfficeFiles, openLocal } from "./sdk";
+import { toggleShortcutsModal } from "./components/shortcuts-modal/ShortcutsModal";
 import "./styles/wo-theme.css";
 import "./styles/sprites/toolicons@1.25x.css";
 import "./styles/sprites/toolicons@1.5x.css";
@@ -39,6 +40,8 @@ onNativeMessage((cmd, param) => {
     if (mask) mask.style.display = "none";
   } else if (cmd === "panel:select" && param === "settings") {
     window.location.hash = "#/settings/general";
+  } else if (cmd === "doccenter:shortcuts:toggle") {
+    toggleShortcutsModal();
   }
 });
 

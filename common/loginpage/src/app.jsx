@@ -3,6 +3,7 @@ import { HashRouter, Navigate, useLocation } from "@solidjs/router";
 import Sidebar from "./shell/Sidebar";
 import About from "./routes/about/index.jsx";
 import { PluginModal } from "@/components/plugin-modal/PluginModal";
+import { ShortcutsModal } from "@/components/shortcuts-modal/ShortcutsModal";
 import Toast from "@/components/toast/Toast";
 import HomePanel from "./routes/home/index.jsx";
 import { AiPanel } from "@/components/ai-panel";
@@ -81,6 +82,7 @@ function Shell(props) {
       </Show>
       <About />
       <PluginModal />
+      <ShortcutsModal />
       <Toast />
     </div>
   );

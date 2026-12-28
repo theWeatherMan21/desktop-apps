@@ -60,6 +60,7 @@
 - (void)openAcknowledgments;
 - (void)openEULA;
 - (void)openPreferences;
+- (void)toggleStartPageShortcutsOverlay;
 
 - (void)selectTabAtIndex:(NSUInteger)index;
 - (void)reopenLastClosedTab;

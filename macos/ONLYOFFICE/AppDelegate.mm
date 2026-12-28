@@ -261,29 +261,70 @@
     });
 }
 
+static void dcClearMenuKeyEquivalentsRecursively(NSMenu *menu) {
+    if (!menu) return;
+    for (NSMenuItem *mi in menu.itemArray) {
+        if (mi.keyEquivalent.length > 0) {
+            mi.keyEquivalent = @"";
+            mi.keyEquivalentModifierMask = 0;
+        }
+        if (mi.submenu) {
+            dcClearMenuKeyEquivalentsRecursively(mi.submenu);
+        }
+    }
+}
+
 - (void)setupDocCenterNativeMenus {
     if (self.updateMenuItem) {
+        // Clear Cmd+U before hiding so AppKit never steals Underline (Cmd+U)
+        self.updateMenuItem.keyEquivalent = @"";
+        self.updateMenuItem.keyEquivalentModifierMask = 0;
         [self.updateMenuItem setHidden:YES];
     }
 
     NSMenu *mainMenu = [NSApp mainMenu];
     if (!mainMenu) return;
 
-    // 1. Update Edit -> Redo shortcut to standard macOS Cmd+Shift+Z
+    // 1. Resolve all macOS native menu shortcut conflicts against MS Office for Mac:
+    //    - Normalize Edit -> Redo to Cmd+Shift+Z (leaving Cmd+Y free for sdkjs Redo too)
+    //    - Strip dead AppKit Format / Edit->Find / Edit->Spelling / Page Setup / Show Toolbar shortcuts
+    //      that otherwise steal Cmd+U, Cmd+T, Cmd+;, Cmd+:, Cmd+E, Cmd+J, Cmd+G, Cmd+Shift+C, Cmd+Shift+P, Cmd+Opt+T
+    NSMenuItem *helpTopItem = nil;
     for (NSMenuItem *topItem in mainMenu.itemArray) {
         NSMenu *sub = topItem.submenu;
         if (!sub) continue;
+        NSString *topTitle = [topItem.title lowercaseString] ?: @"";
+        if ([topTitle isEqualToString:@"format"] || [topTitle isEqualToString:@"格式"]) {
+            dcClearMenuKeyEquivalentsRecursively(sub);
+            topItem.hidden = YES;
+            continue;
+        }
+        if ([topTitle isEqualToString:@"help"] || [topTitle isEqualToString:@"帮助"]) {
+            helpTopItem = topItem;
+        }
         for (NSMenuItem *mi in sub.itemArray) {
+            NSString *t = [mi.title lowercaseString] ?: @"";
             if (mi.action == @selector(redo:) || [[mi.keyEquivalent lowercaseString] isEqualToString:@"y"]) {
-                if (mi.action == @selector(redo:) || [mi.title.lowercaseString containsString:@"redo"] || [mi.title containsString:@"重做"]) {
+                if (mi.action == @selector(redo:) || [t containsString:@"redo"] || [mi.title containsString:@"重做"]) {
                     mi.keyEquivalent = @"Z";
                     mi.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
                 }
+            } else if (mi.action == @selector(runPageLayout:) ||
+                       mi.action == @selector(pasteAsPlainText:)) {
+                mi.keyEquivalent = @"";
+                mi.keyEquivalentModifierMask = 0;
+            } else if (mi.action == @selector(toggleToolbarShown:)) {
+                mi.keyEquivalent = @"";
+                mi.keyEquivalentModifierMask = 0;
+                mi.hidden = YES;
+            } else if (mi.submenu && ([t containsString:@"find"] || [mi.title containsString:@"查找"] ||
+                                      [t containsString:@"spelling"] || [mi.title containsString:@"拼写"])) {
+                dcClearMenuKeyEquivalentsRecursively(mi.submenu);
             }
         }
     }
 
-    // 2. Append macOS Tab & Session items into Window menu
+    // 2. Append macOS Tab & Session items into Window menu (zero conflict with MS Office)
     NSMenuItem *windowTopItem = nil;
     NSInteger windowIndex = -1;
     for (NSInteger i = 0; i < (NSInteger)mainMenu.itemArray.count; i++) {
@@ -313,8 +354,9 @@
         reopenTab.target = self;
         [winMenu addItem:reopenTab];
 
-        NSMenuItem *revealItem = [[NSMenuItem alloc] initWithTitle:@"在访达中显示当前文件" action:@selector(onMenuRevealInFinder:) keyEquivalent:@"R"];
-        revealItem.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
+        // Use Ctrl+Cmd+R instead of Cmd+Shift+R so Excel Fill Right / Table Summary Row is never shadowed
+        NSMenuItem *revealItem = [[NSMenuItem alloc] initWithTitle:@"在访达中显示当前文件" action:@selector(onMenuRevealInFinder:) keyEquivalent:@"r"];
+        revealItem.keyEquivalentModifierMask = NSEventModifierFlagControl | NSEventModifierFlagCommand;
         revealItem.target = self;
         [winMenu addItem:revealItem];
 
@@ -323,6 +365,15 @@
         NSMenuItem *restoreToggle = [[NSMenuItem alloc] initWithTitle:@"启动时恢复上次打开的文档" action:@selector(onMenuToggleRestoreSession:) keyEquivalent:@""];
         restoreToggle.target = self;
         [winMenu addItem:restoreToggle];
+    }
+
+    // 3. Add Keyboard Shortcuts cheat sheet (Cmd+/) in Help menu matching Weather Observatory
+    if (helpTopItem.submenu) {
+        NSMenuItem *scItem = [[NSMenuItem alloc] initWithTitle:@"键盘快捷键" action:@selector(onMenuShowShortcuts:) keyEquivalent:@"/"];
+        scItem.keyEquivalentModifierMask = NSEventModifierFlagCommand;
+        scItem.target = self;
+        [helpTopItem.submenu insertItem:scItem atIndex:0];
+        [helpTopItem.submenu insertItem:[NSMenuItem separatorItem] atIndex:1];
     }
 
     // 3. Install top-level Services menu for Mail Radar (8793) & ShipTrack (8791) embedded bridges
@@ -454,6 +505,15 @@
         }
     }
     [[self _mainCommonController] revealActiveFileInFinder];
+}
+
+- (void)onMenuShowShortcuts:(NSMenuItem *)sender {
+    NSCefView *cefView = [self cefViewFromKeyWindow];
+    if (cefView) {
+        [cefView sendCommand:@"doccenter:shortcuts:toggle" withParam:@""];
+        return;
+    }
+    [[self _mainCommonController] toggleStartPageShortcutsOverlay];
 }
 
 - (void)onMenuToggleRestoreSession:(NSMenuItem *)sender {
@@ -984,6 +1044,8 @@
     } else if ([item action] == @selector(onMenuRevealInFinder:)) {
         if ([keyWindow isKindOfClass:[ASCEditorWindow class]]) return YES;
         return [[self _mainCommonController] activeDocumentFilePath].length > 0;
+    } else if ([item action] == @selector(onMenuShowShortcuts:)) {
+        return YES;
     } else if ([item action] == @selector(onMenuToggleRestoreSession:)) {
         BOOL on = [[NSUserDefaults standardUserDefaults] boolForKey:@"DC_RestoreLastSession"];
         [item setState:on ? NSControlStateValueOn : NSControlStateValueOff];
@@ -2106,9 +2168,9 @@
                     }
                 }
             } else
-            if ( keyCode >= 49 && keyCode <= 57 && pData->get_IsCommandMac() && !pData->get_IsShift() && !pData->get_IsCtrl() && !pData->get_IsAlt() ) {
-                // Cmd+1..Cmd+9 switch tabs (Cmd+9 selects last tab)
-                [[self _mainCommonController] selectTabAtIndex:(NSUInteger)(keyCode - 49)];
+            if ( keyCode == 191 && pData->get_IsCommandMac() && !pData->get_IsShift() && !pData->get_IsCtrl() && !pData->get_IsAlt() ) {
+                // Cmd+/ toggle WO-style Keyboard Shortcuts cheat sheet (zero conflict with MS Office)
+                [self onMenuShowShortcuts:nil];
             } else
             if ( (keyCode == 219 || keyCode == 221) && pData->get_IsCommandMac() && pData->get_IsShift() && !pData->get_IsCtrl() && !pData->get_IsAlt() ) {
                 // Cmd+Shift+[ / Cmd+Shift+] switch previous / next tab
